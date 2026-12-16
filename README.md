@@ -10,14 +10,14 @@ JavaScript, no build step), hosted free on GitHub Pages.
 index.html            Home
 paintings.html        All paintings, with filters
 painting.html         One painting (template: painting.html#<painting-id>)
-series.html           One series of paintings (template: series.html#<series-id>)
+painting-series.html  One series of paintings (template: painting-series.html#<series-id>)
 photography.html      Photographs and sets
 journal.html          Journal feed and entries (journal.html#<entry-id>)
 library.html          Bookshelf
 about.html            About
 engineering.html      Engineering overview
 projects.html         All engineering projects
-project-*.html        One page per engineering project
+project-pages/        One page per engineering project (project-*.html)
 publications.html     Papers and patent
 
 assets/
@@ -73,7 +73,7 @@ an entry to `BOOKS` in `assets/js/data.js`.
 
 **Start a new series of paintings.** Add an entry to `SERIES` in
 `assets/js/data.js` with a new `id`, then add that id to the `series` list of
-each painting in it. The series gets its own page at `series.html#<id>`.
+each painting in it. The series gets its own page at `painting-series.html#<id>`.
 
 **Change a colour everywhere.** Edit the value in `:root` at the top of
 `assets/css/main.css` (for example `--red`).

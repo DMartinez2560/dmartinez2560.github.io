@@ -1,12 +1,13 @@
 /*
  * data.js - paintings, painting series and the Library bookshelf.
  * Read by app.js (home, Paintings, series, painting and Library pages) and by
- * journal.js (to link journal posts to paintings). Images are in assets/img/.
+ * journal.js (to link journal posts to paintings).
+ * Painting images are in assets/img/paintings/, book covers in assets/img/books/.
  */
 
 /*
  * PAINTINGS - one entry per painting. To add one, copy an entry, paste it,
- * change the values, and put the image in assets/img/. Order doesn't matter:
+ * change the values, and put the image in assets/img/paintings/. Order doesn't matter:
  * the list is sorted by date (newest first) at the bottom of this file.
  *
  *   id            unique, lowercase-with-hyphens; the page is painting.html#<id>
@@ -17,7 +18,7 @@
  *   series        ids from SERIES below, e.g. ['moments-worth-the-distance'], or []
  *   location      where it was painted, or ''
  *   people        names, e.g. ['Mathieu'], or []
- *   image         file name in assets/img/
+ *   image         file name in assets/img/paintings/
  *   Optional:
  *   stagedImage   photo of the painting in a room (shown on series pages)
  *   seriesOrder   1, 2, 3 ... order within a series whose "ordered" is true
@@ -290,7 +291,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig123-1.jpg',
+    image: 'p-3-hour-pose-atlanta-artists-center.jpg',
   },
   {
     id: 'edward-mixing',
@@ -444,7 +445,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig041-1.jpg',
+    image: 'p-eve.jpg',
     medium: 'Oil on wooden dresser',
     size: '51″ x 35″',
   },
@@ -457,7 +458,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Abri'],
-    image: 'ig/ig040-1.jpg',
+    image: 'p-abri.jpg',
     medium: 'Oil on Canvas',
     size: 'F6',
   },
@@ -492,7 +493,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig038-1.jpg',
+    image: 'p-what-is-love.jpg',
     medium: 'Oil on F12 canvas',
   },
   {
@@ -504,7 +505,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig035-1.jpg',
+    image: 'p-one-side-of-solitude-ii.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -516,7 +517,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Mariana'],
-    image: 'ig/ig034-1.jpg',
+    image: 'p-mariana.jpg',
     medium: 'Oil on Canvas',
     size: '16″ x 20″',
   },
@@ -529,7 +530,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Emma'],
-    image: 'ig/ig033-1.jpg',
+    image: 'p-emma.jpg',
     medium: 'Oil on Canvas',
     size: '16″ x 20″',
   },
@@ -542,7 +543,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig032-1.jpg',
+    image: 'p-shall-we-dance.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -554,7 +555,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Jack Harlow'],
-    image: 'ig/ig031-1.jpg',
+    image: 'p-whats-poppin.jpg',
     medium: 'Oil on canvas',
     size: '16″x20″',
   },
@@ -567,7 +568,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig030-1.jpg',
+    image: 'p-hug.jpg',
     medium: 'Oil on canvas',
     size: '11″x14″',
   },
@@ -580,7 +581,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig029-1.jpg',
+    image: 'p-a-new-light.jpg',
     medium: 'Oil on canvas',
     size: '16″x20″',
   },
@@ -593,7 +594,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Isabelle'],
-    image: 'ig/ig027-1.jpg',
+    image: 'p-isabelle.jpg',
     medium: 'Oil on Canvas',
     size: '16x20',
   },
@@ -606,7 +607,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Doug'],
-    image: 'ig/ig028-1.jpg',
+    image: 'p-untitled-doug.jpg',
   },
   {
     id: 'confidence',
@@ -617,7 +618,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig037-1.jpg',
+    image: 'p-confidence.jpg',
     medium: 'Oil on canvas',
     size: '8″x8″',
   },
@@ -652,7 +653,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig024-1.jpg',
+    image: 'p-peach-study.jpg',
     medium: 'Oil on canvas',
     size: '8x8',
   },
@@ -676,7 +677,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig022-1.jpg',
+    image: 'p-i-ve-just-started-to-get-to-know-you.jpg',
     medium: 'Oil on canvas',
     size: '11″x14″',
   },
@@ -689,7 +690,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig020-1.jpg',
+    image: 'p-days-with-you.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -712,7 +713,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig019-1.jpg',
+    image: 'p-lazy-day.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -724,7 +725,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig018-1.jpg',
+    image: 'p-winter-wanes.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -747,7 +748,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig015-1.jpg',
+    image: 'p-the-spring-is-yet-to-come.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -759,7 +760,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Rocio'],
-    image: 'ig/ig014-1.jpg',
+    image: 'p-rocio.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -771,7 +772,7 @@ window.PAINTINGS = [
     series: [],
     location: 'Miami Beach',
     people: [],
-    image: 'ig/ig012-1.jpg',
+    image: 'p-miami-beach.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -794,7 +795,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig011-1.jpg',
+    image: 'p-blue-daze.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -817,7 +818,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig013-1.jpg',
+    image: 'p-all-smiles.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -829,7 +830,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig009-1.jpg',
+    image: 'p-blood-orange.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -841,7 +842,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Self-portrait'],
-    image: 'ig/ig008-1.jpg',
+    image: 'p-self-portrait-title-to-confirm.jpg',
     medium: 'Oil on Canvas',
   },
   {
@@ -853,7 +854,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig006-1.jpg',
+    image: 'p-purple-passion.jpg',
     medium: 'Oil on canvas',
   },
   {
@@ -865,7 +866,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: ['Self-portrait'],
-    image: 'ig/ig005-1.jpg',
+    image: 'p-self-portrait-almas-2.jpg',
     medium: 'Acrylic on paper',
   },
   {
@@ -877,7 +878,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig004-1.jpg',
+    image: 'p-the-archivist.jpg',
     medium: 'Watercolor on paper',
   },
   {
@@ -889,7 +890,7 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig002-1.jpg',
+    image: 'p-nimbus.jpg',
     medium: 'Watercolor on paper',
   },
   {
@@ -901,13 +902,13 @@ window.PAINTINGS = [
     series: [],
     location: '',
     people: [],
-    image: 'ig/ig001-1.jpg',
+    image: 'p-almas.jpg',
     medium: 'Watercolor on paper',
   },
 ];
 
 /*
- * SERIES - groups of paintings; each has its own page: series.html#<id>.
+ * SERIES - groups of paintings; each has its own page: painting-series.html#<id>.
  * A painting joins a series by listing the series id in its "series" field.
  *
  *   id            unique, lowercase-with-hyphens
@@ -970,7 +971,7 @@ window.SERIES = [
  *   author        author and publisher
  *   subject       used by the Library filter, e.g. 'Design', 'Art', 'Architecture'
  *   status        e.g. 'Reading', 'To read', 'Read'
- *   image         photo of the cover in assets/img/
+ *   image         photo of the cover in assets/img/books/
  */
 window.BOOKS = [
   {

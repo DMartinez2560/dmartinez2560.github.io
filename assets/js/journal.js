@@ -1,7 +1,7 @@
 /*
  * journal.js - the Journal page and the "From the journal" block on painting pages.
  *
- * Data comes from journal-data.js (window.JOURNAL); images are in assets/img/ig/.
+ * Data comes from journal-data.js (window.JOURNAL); images are in assets/img/journal/.
  * journal.html shows the feed; journal.html#<entry-id> opens one entry.
  * On painting.html, posts whose "painting" field matches the painting are listed.
  */
@@ -10,7 +10,7 @@
     .slice()
     .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
   const PT = window.PAINTINGS || [];
-  const IMG = 'assets/img/ig/';
+  const IMG = 'assets/img/journal/';
   const esc = (s) =>
     String(s ?? '').replace(
       /[&<>"']/g,
@@ -127,7 +127,7 @@
       ${e.images.length > 1 ? `<div class="galnav"><button type="button" data-d="-1" aria-label="Previous photo">←</button><button type="button" data-d="1" aria-label="Next photo">→</button><span class="muted">Scroll or use the arrows</span></div>` : ''}
       <div class="ebody">
         <div class="etext"><p class="kicker m-0 mb-6">Caption, as posted</p>${e.caption && e.caption.trim() ? `<p class="cap">${esc(e.caption)}</p>` : '<p class="muted">No caption.</p>'}</div>
-        <aside class="eside glass">${p ? `<p class="kicker m-0 mb-8">${others.length ? 'The paintings' : 'The painting'}</p><a class="pl" href="painting.html#${p.id}"><img src="assets/img/${esc(p.image)}" alt=""><b>${esc(p.title)}</b><span>Open the painting page →</span></a>${others.map((o) => `<a class="pl mt-14" href="painting.html#${o.id}"><img src="assets/img/${esc(o.image)}" alt=""><b>${esc(o.title)}</b><span>Open the painting page →</span></a>`).join('')}` : `<p class="kicker m-0 mb-8">${esc(e.type)}</p><p class="muted">From the ${e.type === 'Sketchbook' ? 'sketchbooks' : e.type.toLowerCase()}, ${e.date.slice(0, 4)}.</p>`}</aside>
+        <aside class="eside glass">${p ? `<p class="kicker m-0 mb-8">${others.length ? 'The paintings' : 'The painting'}</p><a class="pl" href="painting.html#${p.id}"><img src="assets/img/paintings/${esc(p.image)}" alt=""><b>${esc(p.title)}</b><span>Open the painting page →</span></a>${others.map((o) => `<a class="pl mt-14" href="painting.html#${o.id}"><img src="assets/img/paintings/${esc(o.image)}" alt=""><b>${esc(o.title)}</b><span>Open the painting page →</span></a>`).join('')}` : `<p class="kicker m-0 mb-8">${esc(e.type)}</p><p class="muted">From the ${e.type === 'Sketchbook' ? 'sketchbooks' : e.type.toLowerCase()}, ${e.date.slice(0, 4)}.</p>`}</aside>
       </div>
       <nav class="enav">${newer ? `<a class="pill glass" href="#${newer.id}">← Newer: ${esc(newer.title.slice(0, 40))}</a>` : '<span></span>'}${older ? `<a class="pill glass" href="#${older.id}">Older: ${esc(older.title.slice(0, 40))} →</a>` : ''}</nav>`;
       const g = document.querySelector('#j-entry .gal');

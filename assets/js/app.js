@@ -3,7 +3,7 @@
  *
  * Every page sets <body data-page="..."> and this file runs only the block
  * for that page. Paintings and series come from data.js (window.PAINTINGS and
- * window.SERIES); images are in assets/img/.
+ * window.SERIES); images are in assets/img/paintings/ and assets/img/books/.
  *
  * Painting and series pages are single templates: the part of the address
  * after "#" picks what to show, e.g. painting.html#ammoudi-bay.
@@ -12,7 +12,8 @@
   const P = window.PAINTINGS,
     S = window.SERIES,
     B = window.BOOKS;
-  const IMG = 'assets/img/';
+  const IMG = 'assets/img/paintings/'; // painting images
+  const BOOK_IMG = 'assets/img/books/'; // book covers
   // Escape text before inserting it as HTML.
   const esc = (v) =>
     String(v ?? '').replace(
@@ -40,7 +41,7 @@
 
   // One series card (cover image, name, count) linking to its series page.
   const seriesCard = (x) =>
-    `<a class="scard" href="series.html#${x.id}"><img src="${IMG + x.coverImage}" alt=""><span class="row"><span><b>${esc(x.title)}</b><span class="muted">${inSeries(x.id).length} paintings · ${esc(x.when)}</span></span><span class="go" aria-hidden="true">→</span></span></a>`;
+    `<a class="scard" href="painting-series.html#${x.id}"><img src="${IMG + x.coverImage}" alt=""><span class="row"><span><b>${esc(x.title)}</b><span class="muted">${inSeries(x.id).length} paintings · ${esc(x.when)}</span></span><span class="go" aria-hidden="true">→</span></span></a>`;
 
   const page = document.body.dataset.page;
 
@@ -146,8 +147,8 @@
     draw();
   }
 
-  /* ---------- Series (series.html#<series-id>): header, notes, facts and each painting in turn ---------- */
-  if (page === 'series') {
+  /* ---------- Painting series (painting-series.html#<series-id>): header, notes, facts and each painting in turn ---------- */
+  if (page === 'painting-series') {
     const show = () => {
       const x = ser(location.hash.slice(1)) || S[0];
       const list = inSeries(x.id);
@@ -213,7 +214,7 @@
         `<span class="pill solid">${esc(p.approach)}</span>`,
         p.location ? `<span class="pill glass">${esc(p.location)}</span>` : '',
         ...p.series.map(
-          (s) => `<a class="pill red" href="series.html#${s}">${esc(ser(s).title)}</a>`,
+          (s) => `<a class="pill red" href="painting-series.html#${s}">${esc(ser(s).title)}</a>`,
         ),
       ].join('');
       document.getElementById('p-facts').innerHTML = [
@@ -253,7 +254,7 @@
       const groups = [];
       for (const s of p.series) {
         const l = pick(inSeries(s));
-        if (l.length) groups.push(['From the series ' + ser(s).title, l, `series.html#${s}`]);
+        if (l.length) groups.push(['From the series ' + ser(s).title, l, `painting-series.html#${s}`]);
       }
       if (p.location) {
         const c = city(p.location);
@@ -294,7 +295,7 @@
       const list = B.filter((b) => cur === 'All' || b.subject === cur);
       document.getElementById('count').textContent = list.length;
       document.getElementById('shelf').innerHTML =
-        `<div class="grid alt">${list.map((b) => `<div class="tile"><div class="box"><span class="frame"><img src="${IMG + b.image}" alt="Cover of ${esc(b.title)}" loading="lazy"></span></div><div class="lab"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><span>${esc(b.subject)} · ${esc(b.status)}</span></div></div>`).join('')}</div>`;
+        `<div class="grid alt">${list.map((b) => `<div class="tile"><div class="box"><span class="frame"><img src="${BOOK_IMG + b.image}" alt="Cover of ${esc(b.title)}" loading="lazy"></span></div><div class="lab"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><span>${esc(b.subject)} · ${esc(b.status)}</span></div></div>`).join('')}</div>`;
     };
     f.addEventListener('click', (e) => {
       const b = e.target.closest('button');

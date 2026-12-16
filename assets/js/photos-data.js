@@ -1,13 +1,13 @@
 /*
  * photos-data.js - photographs for the Photography page, read by photos.js.
  * To add one, copy an entry, change the values, and put the image in
- * assets/img/photo/. Newest are shown first, whatever the order here.
+ * assets/img/photography/. Newest are shown first, whatever the order here.
  *
  *   id         unique
  *   date       'YYYY-MM-DD'
  *   title      shown on the print; '' for an untitled photo (date only)
  *   caption    text shown in the enlarged view; may be ''
- *   image      file name in assets/img/photo/
+ *   image      file name in assets/img/photography/
  *   source     'Film', 'Digital' or 'Phone'
  *   subjects   used by the subject filter, e.g. ['People', 'Night']
  *   Optional:

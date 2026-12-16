@@ -3,12 +3,12 @@
  * and shown on a painting's page when linked to it.
  * Newest are shown first, whatever the order here.
  *
- *   id             unique; also used for image names: assets/img/ig/<id>-1.jpg ...
+ *   id             unique; also used for image names: assets/img/journal/<id>-1.jpg ...
  *   date           'YYYY-MM-DD'
  *   type           'Paintings', 'Sketchbook', 'Notebooks and ideas', 'Life drawing' or 'Studio'
  *   title          shown on the card; may be ''
  *   caption        text shown when the entry is opened; may be ''
- *   images         image file names in assets/img/ig/, in order
+ *   images         image file names in assets/img/journal/, in order
  *   Optional:
  *   location       where it was made
  *   painting       id of a painting in data.js, to link the two

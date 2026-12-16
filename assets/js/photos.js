@@ -1,7 +1,7 @@
 /*
  * photos.js - the Photography page.
  *
- * Data comes from photos-data.js (window.PHOTOS); images are in assets/img/photo/.
+ * Data comes from photos-data.js (window.PHOTOS); images are in assets/img/photography/.
  * Each photo hangs as a framed print. Photos that share a "group" form a set,
  * opened at photography.html#set=<name>. Clicking a print opens a larger view
  * with its caption and camera, film and lab details.
@@ -10,7 +10,7 @@
   const PH = (window.PHOTOS || [])
     .slice()
     .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-  const DIR = 'assets/img/photo/';
+  const DIR = 'assets/img/photography/';
   const esc = (s) =>
     String(s ?? '').replace(
       /[&<>"']/g,
