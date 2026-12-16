@@ -1,0 +1,130 @@
+/*
+ * Single painting page (painting.html).
+ * Loaded after main.css, so rules here can adjust the shared styles for this page only.
+ */
+
+/* The painting, large, beside its title */
+.stage {
+  position: relative;
+  padding: 28px 0 48px;
+  display: flex;
+  justify-content: center;
+}
+.stage .blob {
+  width: 420px;
+  height: 420px;
+}
+.frame.big {
+  padding: 12px;
+  border-radius: 24px;
+}
+.frame.big img {
+  border-radius: 12px;
+  max-height: min(78vh, 900px);
+  max-width: min(100%, 1100px);
+}
+.ph.big {
+  width: min(560px, 90%);
+  aspect-ratio: 4/5;
+}
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 56px;
+  padding: 8px 0 24px;
+}
+.info .story {
+  flex: 999 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.info h1 {
+  font-size: clamp(36px, 5.4vw, 72px);
+}
+.story p {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* Facts list (date, approach, location...) */
+.facts {
+  flex: 1 1 300px;
+  margin: 0;
+  padding: 28px;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ice);
+}
+.facts div:last-child {
+  border: 0;
+  padding: 0;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+}
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+.more img {
+  width: min(100%, 560px);
+  border-radius: 28px;
+  border: 8px solid var(--frame);
+  box-shadow: var(--shadow);
+}
+
+/* Previous / next painting links */
+.pnav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 32px 0;
+}
+
+/* Related paintings rows */
+.rel {
+  padding-top: 56px;
+}
+.relhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+/* Positions of the coloured background shapes on this page */
+.page > .blob.blob-1 {
+  top: -200px;
+  right: -240px;
+  width: 640px;
+  height: 640px;
+  opacity: 0.9;
+}
+.page > .blob.blob-2 {
+  top: 520px;
+  left: -300px;
+  width: 520px;
+  height: 520px;
+}
+.intro-note {
+  margin: -4px 0 20px;
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Photography page. The prints, sets and enlarged view are drawn by assets/js/photos.js from assets/js/photos-data.js. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photography · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="Photographs by Daniel Enrique Martinez: people, places and fleeting moments."
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/photography.css" />
+    <link rel="stylesheet" href="assets/css/utilities.css" />
+  </head>
+  <body data-page="photography">
+    <div class="page">
+      <span class="blob r blob-1"></span>
+      <span class="blob b blob-2"></span>
+      <header class="top">
+        <nav class="nav glass" aria-label="Main">
+          <a class="logo" href="index.html">Daniel Enrique Martinez</a>
+          <div class="links">
+            <a href="engineering.html">Engineering</a>
+            <a href="publications.html">Publications</a>
+            <a href="paintings.html">Paintings</a>
+            <a href="photography.html" aria-current="page">Photography</a>
+            <a href="library.html">Library</a>
+            <a href="journal.html">Journal</a>
+            <a href="about.html">About</a>
+          </div>
+        </nav>
+      </header>
+      <main class="wrap">
+        <section class="hero">
+          <div class="t">
+            <h1>Photography</h1>
+            <p class="lead">
+              Photography is another way in which I practice observation. I am drawn to fleeting
+              moments, the character of everyday spaces, and the ways in which people inhabit them.
+            </p>
+            <p>
+              These images are fragments of the places, people, and experiences that have shaped my
+              way of seeing the world.
+            </p>
+          </div>
+        </section>
+        <div id="wall-top"></div>
+        <div class="sethead" id="set-head" hidden></div>
+        <div class="fb glass" id="ph-sub"></div>
+        <p class="muted count">
+          <b id="ph-count"></b>
+          shown · click a print to open it
+        </p>
+        <section aria-label="Photographs"><div class="wall" id="wall"></div></section>
+        <section class="section" aria-labelledby="gh" data-all>
+          <div class="head"><h2 id="gh">Sets</h2></div>
+          <div class="sets" id="ph-groups"></div>
+        </section>
+        <section class="section" aria-labelledby="ph" data-all>
+          <div class="head"><h2 id="ph">Still to come</h2></div>
+          <div class="plans">
+            <div class="panel glass plan">
+              <b>Features</b>
+              <span>Portrait and place shoots that pair with Journal articles.</span>
+            </div>
+            <div class="panel glass plan">
+              <b>Double exposures</b>
+              <span>The double-exposure series, once it is shot.</span>
+            </div>
+            <div class="panel glass plan">
+              <b>Paintings, photographed</b>
+              <span>Staged and detail shots of paintings, shared with the Paintings pages.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+      <div class="lctl">
+        <button type="button" class="pv" aria-label="Previous">←</button>
+        <button type="button" class="nx" aria-label="Next">→</button>
+        <button type="button" class="x" aria-label="Close">✕</button>
+      </div>
+      <div class="lbox">
+        <div class="lim"></div>
+        <div class="ltx"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <p>What does it mean to be human?</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="engineering.html">Engineering</a>
+          <a href="publications.html">Publications</a>
+          <a href="paintings.html">Paintings</a>
+          <a href="photography.html">Photography</a>
+          <a href="library.html">Library</a>
+          <a href="journal.html">Journal</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/photos-data.js"></script>
+    <script src="assets/js/photos.js"></script>
+  </body>
+</html>

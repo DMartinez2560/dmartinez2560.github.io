@@ -1,0 +1,149 @@
+/*
+ * Paintings page (paintings.html).
+ * Loaded after main.css, so rules here can adjust the shared styles for this page only.
+ */
+
+/* Title and intro */
+.hero {
+  padding: 56px 0 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 64px;
+  align-items: end;
+  justify-content: space-between;
+}
+.hero .t {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hero p.lead {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* Series, subject and year panels */
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.ways > .panel:first-child {
+  flex: 2 1 600px;
+}
+.ways .side {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.ways h3 {
+  margin-bottom: 18px;
+}
+
+/* Subject tiles (People, Places, Landscape, Expressive); s0-s3 are their colours */
+.stiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.stile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  min-height: 96px;
+  border-radius: 28px 28px 28px 8px;
+}
+.stile span {
+  font-size: 13px;
+}
+.s0 {
+  background: var(--red);
+  color: #fff;
+}
+.s1 {
+  background: var(--blue);
+  color: #fff;
+}
+.s2 {
+  background: var(--ice);
+}
+.s3 {
+  background: #f6d3cf;
+  color: #330428;
+}
+.s0:hover,
+.s1:hover {
+  color: #fff;
+}
+
+/* Year buttons */
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ybtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.ybtn span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* "By year" view of the gallery */
+.yrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  margin-bottom: 56px;
+}
+.yrow .grid {
+  flex: 999 1 560px;
+}
+.ycol {
+  flex: 0 0 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.yball {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+/* Positions of the coloured background shapes on this page */
+.page > .blob.blob-1 {
+  top: -220px;
+  right: -180px;
+  width: 760px;
+  height: 760px;
+  opacity: 0.9;
+}
+.page > .blob.blob-2 {
+  top: 760px;
+  left: -300px;
+  width: 560px;
+  height: 560px;
+}

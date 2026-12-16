@@ -1,0 +1,314 @@
+/*
+ * Photography page (photography.html).
+ * Loaded after main.css, so rules here can adjust the shared styles for this page only.
+ */
+
+/* Title and intro */
+.hero {
+  padding: 56px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 64px;
+  align-items: end;
+  justify-content: space-between;
+}
+.hero .t {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hero p.lead {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* Subject filter bar */
+.fb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 28px;
+  margin: 0 0 28px;
+}
+.fb small {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--blue);
+  margin-right: 4px;
+}
+.chip .n {
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 4px;
+}
+.chip[aria-pressed='true'] .n {
+  color: #c9d2e0;
+}
+/* prints on a wall */
+
+/* The wall: prints in columns */
+.wall {
+  columns: 3 300px;
+  column-gap: 40px;
+}
+
+/* One framed print (tilt comes from --t, set in photos.js) */
+.print {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 44px;
+  border: 0;
+  padding: 16px 16px 14px;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgba(51, 4, 40, 0.12),
+    0 14px 34px rgba(51, 4, 40, 0.13);
+  transform: rotate(var(--t));
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+  position: relative;
+}
+.print:hover,
+.print:focus-visible {
+  transform: rotate(0) translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(51, 4, 40, 0.12),
+    0 24px 50px rgba(51, 4, 40, 0.2);
+}
+.print:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.mat {
+  display: block;
+  position: relative;
+  background: #f1f1ee;
+}
+.mat img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Title and date under each print */
+.hand {
+  display: block;
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 14px 2px 2px;
+  color: var(--ink);
+}
+.hand.big {
+  font-size: 26px;
+  margin: 0;
+}
+.when {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 2px;
+}
+.mat + .when {
+  margin-top: 12px;
+}
+.count {
+  margin: -18px 4px 20px;
+  font-size: 14px;
+}
+/* sets */
+
+/* Set cards */
+.sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 28px;
+}
+.setcard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 14px 14px 18px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 14px 34px rgba(51, 4, 40, 0.12);
+  transition: transform 0.25s;
+}
+.setcard:hover {
+  transform: translateY(-4px);
+}
+.setcard .mat img {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.setcard b {
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  margin-top: 8px;
+}
+
+/* Header shown when one set is open */
+.sethead {
+  margin: 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.sethead h2 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+/* "Still to come" cards */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 32px;
+}
+.plan b {
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 500;
+  font-size: 19px;
+}
+.plan span {
+  color: var(--muted);
+}
+/* lightbox */
+
+/* Enlarged view (lightbox) */
+#lb {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(51, 4, 40, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#lb[hidden] {
+  display: none;
+}
+.lbox {
+  background: var(--bg);
+  border-radius: 28px;
+  max-width: 1200px;
+  width: 100%;
+  max-height: 92vh;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+.lim {
+  flex: 2 1 520px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 22px;
+}
+.lim img {
+  max-width: 100%;
+  max-height: 84vh;
+  display: block;
+  box-shadow: 0 10px 30px rgba(51, 4, 40, 0.15);
+}
+.ltx {
+  flex: 1 1 300px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ltx .cap {
+  white-space: pre-line;
+}
+
+/* Camera, film and lab details in the enlarged view */
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(51, 4, 40, 0.12);
+  font-size: 14px;
+}
+.meta dt {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.meta dd {
+  margin: 0;
+}
+
+/* Close / previous / next buttons */
+.lctl {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 101;
+}
+.lctl button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: #330428;
+}
+
+/* Phones: one column */
+@media (max-width: 700px) {
+  .wall {
+    columns: 1;
+  }
+  .print {
+    margin-bottom: 32px;
+  }
+}
+
+/* Positions of the coloured background shapes on this page */
+.page > .blob.blob-1 {
+  top: -320px;
+  right: -380px;
+  width: 640px;
+  height: 640px;
+}
+.page > .blob.blob-2 {
+  top: 1500px;
+  left: -380px;
+  width: 520px;
+  height: 520px;
+}
+.set-kicker {
+  margin: 18px 0 6px;
+}

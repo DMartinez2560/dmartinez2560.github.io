@@ -1,0 +1,72 @@
+/*
+ * Library page (library.html).
+ * Loaded after main.css, so rules here can adjust the shared styles for this page only.
+ */
+
+/* Title and intro */
+.hero {
+  padding: 56px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  align-items: end;
+  justify-content: space-between;
+}
+.hero p {
+  flex: 0 1 460px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+/* "From my travels" photo and text */
+.haul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 56px;
+  align-items: center;
+}
+.haul .t {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.haul figure {
+  flex: 2 1 560px;
+  margin: 0;
+}
+.haul figure img {
+  width: 100%;
+  display: block;
+  border-radius: 40px;
+  border: 10px solid var(--frame);
+  box-shadow: 0 30px 60px rgba(51, 4, 40, 0.2);
+}
+
+/* "Currently reading" */
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 56px;
+  align-items: center;
+}
+.now .t {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Positions of the coloured background shapes on this page */
+.page > .blob.blob-1 {
+  top: -460px;
+  right: -470px;
+  width: 700px;
+  height: 700px;
+}
+.page > .blob.blob-2 {
+  top: 700px;
+  left: -300px;
+  width: 540px;
+  height: 540px;
+}
