@@ -192,10 +192,6 @@ p {
   background: var(--red);
   color: #fff;
 }
-.pill.ink {
-  background: var(--ink);
-  color: var(--bg);
-}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -397,7 +393,8 @@ p {
   margin-right: 4px;
 }
 
-/* Pop-out view (assets/js/lightbox.js), used on Photography, Paintings, Home and Engineering.
+/* Pop-out view (assets/js/lightbox.js), used on Photography, Paintings, Home, Journal,
+   Chronicles and Engineering.
    .lim holds the large picture and .ltx the text beside it; .lpage is a single scrolling
    column (used for engineering projects). */
 .lb {
@@ -482,40 +479,36 @@ p {
 .meta dd {
   margin: 0;
 }
-/* A painting's pop-out view: two cards on the plum. The framed painting on the left stays in
-   place; the details card on the right scrolls through the details and journal posts.
-   lightbox.js adds .lb-paint, which makes the outer box see-through. */
-.lb-paint .lbox {
+/* Card pop-out (paintings and journal entries; Lightbox.cards in lightbox.js): on the plum,
+   the framed picture with a title card beside it, and a story card below that peeks up from
+   the bottom so it's clear there is more to scroll to. lightbox.js adds .lb-cards, which
+   makes the outer box see-through. */
+.lb-cards .lbox {
   background: transparent;
-  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.75) transparent;
 }
-.lb-paint .lbox::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
+.lb-cards .lbox::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.75);
   background-clip: padding-box;
 }
-.ppop {
+.cpop {
+  /* One column as wide as the picture and title card; the story card matches it */
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-/* The painting's column is as tall as the pop-out, so the painting stays centred
-   vertically while the details card scrolls beside it */
-.ppop .pside {
-  position: sticky;
-  top: 0;
-  height: 92vh;
-  display: flex;
-  align-items: center;
+  grid-template-columns: fit-content(100%);
   justify-content: center;
+  gap: 18px;
+  padding: 0 6px 6px 0;
 }
-/* A short details card is centred too; a long one starts at the top and scrolls */
-.ppop .ltx {
-  align-self: center;
+.ctop {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
 }
 .pframe {
   display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
   line-height: 0;
   padding: 10px;
   background: var(--frame);
@@ -524,32 +517,122 @@ p {
 }
 .pframe img {
   max-width: 100%;
-  max-height: calc(92vh - 20px);
+  /* Leaves about 120px at the bottom of the screen for the top of the story card */
+  max-height: calc(92vh - 140px);
   border-radius: 9px;
 }
-.ppop .ltx {
+.ccard {
   background: var(--bg);
   border-radius: 24px;
-  margin-right: 6px;
-}
-.lposts {
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 14px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(51, 4, 40, 0.12);
+  gap: 10px;
 }
-.lposts h3 {
+.cside {
+  flex: 0 0 260px;
+  justify-content: center;
+}
+.cside h2 {
+  font-size: clamp(22px, 2.2vw, 28px);
+}
+/* Long titles (many journal titles are the start of the caption) */
+.cside h2.long {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.cside .meta {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+.cside .meta dd {
+  margin-bottom: 6px;
+}
+.cstory {
+  /* Takes the column's width (set by the picture and title card) without widening it */
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.cstory .cap {
+  white-space: pre-line;
+  max-width: 70ch;
+}
+/* Photos in two columns (Lightbox.photos): painting story cards and journal entries */
+.cimgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.cimgs > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cimgs img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #fff;
+}
+/* A journal entry: one card, title and caption on top, then the photos */
+.jpop {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
+  gap: 12px;
+}
+.jpop h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+.jpop h2.long {
   font-size: 20px;
+  line-height: 1.3;
 }
+.jpop .cap {
+  white-space: pre-line;
+  margin: 4px 0 8px;
+}
+.cpls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+/* Linked paintings in a journal entry */
+.cpl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.cpl img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.cpl span {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.cpl em {
+  font-style: normal;
+  color: var(--blue);
+  font-size: 13px;
+}
+/* Journal posts inside a painting's story card */
 .lpost {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px;
-  border-radius: 24px;
-  background: var(--card);
+}
+.lpost + .lpost {
+  margin-top: 18px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(51, 4, 40, 0.12);
 }
 .lpm {
   font-size: 14px;
@@ -558,29 +641,18 @@ p {
 .lpm b {
   color: var(--blue);
 }
-.lpost .cap {
-  white-space: pre-line;
-  font-size: 15px;
-}
-.lpimgs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  align-items: start;
-}
-.lpimgs img {
-  display: block;
-  width: 100%;
-  border-radius: 12px;
-  background: #fff;
-}
 @media (max-width: 860px) {
-  .ppop {
+  /* Phones: picture, then title card, then story, all full width */
+  .cpop {
     grid-template-columns: 1fr;
   }
-  .ppop .pside {
-    position: static;
-    height: auto;
+  .ctop {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cside {
+    flex-basis: auto;
+    align-self: stretch;
   }
   .pframe img {
     max-height: 70vh;
@@ -634,9 +706,6 @@ p {
   flex: 0 1 460px;
   align-self: center;
   margin: 0;
-}
-.hero-photo.tall {
-  flex-basis: 300px;
 }
 .hero-photo img {
   display: block;

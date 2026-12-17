@@ -53,33 +53,32 @@
     ].filter(([, v]) => v);
     const day = (e) =>
       `${MONTHS[+e.date.slice(5, 7) - 1]} ${+e.date.slice(8, 10)}, ${e.date.slice(0, 4)}`;
-    // Two cards on the plum. Left: the framed painting, which stays in place while scrolling.
-    // Right: its details, then each journal post about it (caption, then its photos).
-    return `<div class="ppop">
-    <div class="pside">${p.image ? `<span class="pframe"><img src="${IMG + esc(p.image)}" alt="${esc(p.title)}"></span>` : '<span class="ph">Image to add</span>'}</div>
-    <div class="ltx"><p class="kicker m-0">Painting</p><h2>${esc(p.title)}</h2>
-    <p class="muted">${monthOf(p)} · ${esc(p.approach)}</p>
-    <dl class="meta">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-    ${
-      posts.length
-        ? `<section class="lposts"><h3>From the journal</h3>${posts
+    // Idea 2 layout (Lightbox.cards): the framed painting with its details beside it, and
+    // below, each journal post about it (date, caption, then its photos in two columns).
+    return Lightbox.cards({
+      img: p.image ? IMG + esc(p.image) : '',
+      alt: esc(p.title),
+      side: `<p class="kicker m-0">Painting</p><h2>${esc(p.title)}</h2>
+      <dl class="meta">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`,
+      story: posts.length
+        ? `<p class="kicker m-0">From the journal</p>${posts
             .map(
               (e) => `<article class="lpost">
               <p class="lpm"><b>${day(e)}</b>${e.location ? ' · ' + esc(e.location) : ''}</p>
               ${e.caption && e.caption.trim() ? `<p class="cap">${esc(e.caption)}</p>` : ''}
-              <div class="lpimgs">${e.images.map((f) => `<img src="assets/img/journal/${esc(f)}" alt="" loading="lazy">`).join('')}</div>
+              ${Lightbox.photos(e.images.map((f) => 'assets/img/journal/' + esc(f)))}
               <a class="pill glass self-start" href="${entryUrl(e)}">Open the post →</a></article>`,
             )
-            .join('')}</section>`
-        : ''
-    }</div></div>`;
+            .join('')}`
+        : '',
+    });
   };
   // Opens the pop-out for any painting tile inside `host`, stepping through `getList()`.
   const popOut = (host, getList) => {
     let seq = [];
     const lb = Lightbox({
       label: 'Painting',
-      className: 'lb-paint',
+      className: 'lb-cards',
       count: () => seq.length,
       render: (i) => paintingView(seq[i]),
     });

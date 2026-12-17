@@ -14,7 +14,8 @@ paintings.html        All paintings, filtered by subject and year; a painting op
 photography.html      Sets (one per category), Highlights, then all photographs with a
                       category filter; a set opens at photography.html#set=<category>.
                       The one dark page (colours set at the end of photography.css)
-journal.html          Journal: sketchbook and notebook entries (journal.html#<entry-id>)
+journal.html          Journal: sketchbook and notebook entries, each opening in a pop-out
+                      (journal.html#<entry-id> opens one directly)
 blog.html             Chronicles: painting, life drawing and studio posts
                       (blog.html#<entry-id>; the file keeps its old name so links work)
 library.html          Bookshelf
@@ -30,7 +31,8 @@ assets/
   js/journal-data.js  Journal entries
   js/app.js           Draws the Paintings page, the painting pop-out, the home page's
                       recent paintings and the Library from data.js
-  js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Engineering
+  js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Journal,
+                      Chronicles and Engineering
   js/engineering.js   Engineering page: project pop-outs and the section menu
   js/photos.js        Draws the Photography page
   js/journal.js       Draws the Journal and Chronicles pages and the home page's journal picks

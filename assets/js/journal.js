@@ -2,8 +2,9 @@
  * journal.js - the Journal and Chronicles pages and the home page's journal picks.
  *
  * Data comes from journal-data.js (window.JOURNAL); images are in assets/img/journal/.
- * journal.html (sketchbooks and notebooks) and blog.html, the Chronicles page (everything else), each show a feed;
- * adding #<entry-id> to either address opens one entry.
+ * journal.html (sketchbooks and notebooks) and blog.html, the Chronicles page (everything
+ * else), each show a feed; clicking a card, or adding #<entry-id> to either address, opens
+ * that entry in the pop-out view (lightbox.js).
  * On the home page, entries marked featured: true are shown under "From the Journal".
  */
 {
@@ -22,7 +23,7 @@
     const [y, m, dd] = d.split('-');
     return `${MON[+m - 1]} ${+dd}, ${y}`;
   };
-  // Colour used for each post type (filter chips, card labels).
+  // Colour used for each post type (card labels and entry pop-outs).
   const TC = {
     Paintings: 'var(--red)',
     Sketchbook: 'var(--blue)',
@@ -39,7 +40,7 @@
     return first.length > 70 ? c : i < 0 ? '' : c.slice(i + 1).trim();
   };
 
-  /* ---------- Journal and Chronicles pages: masonry feed and single-entry view ----------
+  /* ---------- Journal and Chronicles pages: feed, and entries in the pop-out ----------
      journal.html shows the types in window.JOURNAL_TYPES (sketchbook, notebooks);
      blog.html shows all the other types (paintings, life drawing, studio). */
   if (page === 'journal' || page === 'blog') {
@@ -71,42 +72,34 @@
       f.innerHTML = c.map((x) => `<div class="col">${x.join('')}</div>`).join('');
     };
     addEventListener('resize', () => layout());
-    // One entry: photo gallery, caption, linked paintings, newer/older links.
-    const drawEntry = (e) => {
-      const i = JL.indexOf(e),
-        newer = JL[i - 1],
-        older = JL[i + 1];
-      const p = e.painting && PT.find((x) => x.id === e.painting);
-      const others = (e.morePaintings || []).map((s) => PT.find((x) => x.id === s)).filter(Boolean);
-      document.getElementById('j-entry').innerHTML = `
-      <p><a class="pill glass" href="#">← All entries</a></p>
-      <header class="eh"><p class="kicker m-0" style="color:${TC[e.type]}">${esc(e.type)}</p><h1>${esc(e.title)}</h1>
-      <p class="muted">${fmt(e.date)}${e.location ? ' · ' + esc(e.location) : ''} · ${e.images.length} photo${e.images.length === 1 ? '' : 's'}</p></header>
-      <div class="gal" tabindex="0" aria-label="Photos">${e.images.map((f, k) => `<figure><span class="frame"><img src="${IMG + f}" alt="${esc(e.title)}, photo ${k + 1}"></span></figure>`).join('')}</div>
-      ${e.images.length > 1 ? `<div class="galnav"><button type="button" data-d="-1" aria-label="Previous photo">←</button><button type="button" data-d="1" aria-label="Next photo">→</button><span class="muted">Scroll or use the arrows</span></div>` : ''}
-      <div class="ebody">
-        <div class="etext"><p class="kicker m-0 mb-6">Caption, as posted</p>${e.caption && e.caption.trim() ? `<p class="cap">${esc(e.caption)}</p>` : '<p class="muted">No caption.</p>'}</div>
-        <aside class="eside glass">${p ? `<p class="kicker m-0 mb-8">${others.length ? 'The paintings' : 'The painting'}</p><a class="pl" href="paintings.html#p=${p.id}"><img src="assets/img/paintings/${esc(p.image)}" alt=""><b>${esc(p.title)}</b><span>See the painting →</span></a>${others.map((o) => `<a class="pl mt-14" href="paintings.html#p=${o.id}"><img src="assets/img/paintings/${esc(o.image)}" alt=""><b>${esc(o.title)}</b><span>See the painting →</span></a>`).join('')}` : `<p class="kicker m-0 mb-8">${esc(e.type)}</p><p class="muted">From the ${e.type === 'Sketchbook' ? 'sketchbooks' : e.type.toLowerCase()}, ${e.date.slice(0, 4)}.</p>`}</aside>
-      </div>
-      <nav class="enav">${newer ? `<a class="pill glass" href="#${newer.id}">← Newer: ${esc(newer.title.slice(0, 40))}</a>` : '<span></span>'}${older ? `<a class="pill glass" href="#${older.id}">Older: ${esc(older.title.slice(0, 40))} →</a>` : ''}</nav>`;
-      const g = document.querySelector('#j-entry .gal');
-      for (const b of document.querySelectorAll('#j-entry .galnav button'))
-        b.onclick = () =>
-          g.scrollBy({ left: g.clientWidth * 0.8 * +b.dataset.d, behavior: 'smooth' });
-      g.addEventListener('keydown', (ev) => {
-        if (ev.key === 'ArrowRight') g.scrollBy({ left: g.clientWidth * 0.8 });
-        if (ev.key === 'ArrowLeft') g.scrollBy({ left: -g.clientWidth * 0.8 });
-      });
+    // One entry in the pop-out: a single card with the type, title, date and place (and any
+    // linked paintings), the caption, then all the photos in two columns.
+    const entryView = (e) => {
+      const ps = [e.painting, ...(e.morePaintings || [])]
+        .map((s) => PT.find((x) => x.id === s))
+        .filter(Boolean);
+      const cap = e.caption && e.caption.trim();
+      return `<article class="ccard jpop">
+      <p class="kicker m-0" style="color:${TC[e.type]}">${esc(e.type)}</p><h2${e.title.length > 40 ? ' class="long"' : ''}>${esc(e.title)}</h2>
+      <p class="muted">${fmt(e.date)}${e.location ? ' · ' + esc(e.location) : ''} · ${e.images.length} photo${e.images.length === 1 ? '' : 's'}</p>
+      ${ps.length ? `<div class="cpls">${ps.map((p) => `<a class="cpl" href="paintings.html#p=${p.id}"><img src="assets/img/paintings/${esc(p.image)}" alt=""><span><b>${esc(p.title)}</b><em>See the painting →</em></span></a>`).join('')}</div>` : ''}
+      ${cap ? `<p class="cap">${esc(e.caption)}</p>` : ''}
+      ${Lightbox.photos(e.images.map((f) => IMG + f), esc(e.title))}
+      </article>`;
     };
-    // Shows the feed, or one entry when the address ends in #<entry-id>.
+    // The address shows the open entry (#<entry-id>), so an entry can be linked to.
+    const lb = Lightbox({
+      label: 'Journal entry',
+      className: 'lb-cards',
+      count: () => JL.length,
+      render: (i) => entryView(JL[i]),
+      onOpen: (i) => history.replaceState(null, '', '#' + JL[i].id),
+      onClose: () => history.replaceState(null, '', location.pathname + location.search),
+    });
+    // Opens the entry named in the address, if any (clicking a card sets the address).
     const route = () => {
-      const e = JL.find((x) => x.id === location.hash.slice(1));
-      document.getElementById('j-list').hidden = !!e;
-      document.getElementById('j-entry').hidden = !e;
-      if (e) {
-        drawEntry(e);
-        window.scrollTo(0, 0);
-      }
+      const i = JL.findIndex((x) => x.id === location.hash.slice(1));
+      if (i >= 0) lb.open(i);
     };
     drawList();
     addEventListener('hashchange', route);

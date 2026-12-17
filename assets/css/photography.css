@@ -52,15 +52,20 @@
 
 /* The wall: prints in columns */
 .wall {
-  columns: 3 300px;
-  column-gap: 40px;
+  /* photos.js deals the prints into these columns */
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+.wall .col {
+  flex: 1;
+  min-width: 0;
 }
 
 /* One framed print (tilt comes from --t, set in photos.js) */
 .print {
   display: block;
   width: 100%;
-  break-inside: avoid;
   margin: 0 0 44px;
   border: 0;
   /* A clear blue frame: tinted glass with a thin bright edge */
@@ -119,10 +124,6 @@
   line-height: 1.25;
   margin: 14px 2px 2px;
   color: var(--ink);
-}
-.hand.big {
-  font-size: 26px;
-  margin: 0;
 }
 .when {
   display: block;
@@ -218,9 +219,6 @@
   margin-top: 10px;
   opacity: 0.8;
 }
-.setlayout.in-set .wall {
-  columns: 2 280px;
-}
 
 /* Header shown when one set is open */
 .sethead {
@@ -258,10 +256,6 @@
 
 /* Phones: one column */
 @media (max-width: 700px) {
-  .wall,
-  .setlayout.in-set .wall {
-    columns: 1;
-  }
   /* The category menu becomes a scrolling row at the top */
   .setlayout.in-set {
     grid-template-columns: 1fr;

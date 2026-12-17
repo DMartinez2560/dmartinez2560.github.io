@@ -99,10 +99,24 @@
     );
     const cat = setName || (subj !== 'All' && subj);
     if (cat) list = ordered(cat, list);
-    wall.innerHTML =
-      list.map(print).join('') || '<p class="muted">No photographs in this subject yet.</p>';
     document.getElementById('ph-count').textContent = list.length;
+    deal(true);
   };
+  // Deals the prints into fixed columns (1-3, by the wall's width). Unlike CSS columns, a
+  // print never moves to another column when the photos above it finish loading.
+  let cols = 0;
+  const deal = (force) => {
+    const max = setName ? 2 : 3;
+    const n = Math.max(1, Math.min(max, Math.floor((wall.clientWidth + 40) / 340)));
+    if (!force && n === cols) return;
+    cols = n;
+    const c = Array.from({ length: n }, () => []);
+    list.forEach((p, i) => c[i % n].push(print(p)));
+    wall.innerHTML = list.length
+      ? c.map((x) => `<div class="col">${x.join('')}</div>`).join('')
+      : '<p class="muted">No photographs in this category yet.</p>';
+  };
+  addEventListener('resize', () => deal());
   fEl.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (b) {

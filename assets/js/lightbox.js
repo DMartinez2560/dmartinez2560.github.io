@@ -1,5 +1,6 @@
 /*
- * lightbox.js - the pop-out view shared by Photography, Paintings, Home and Engineering.
+ * lightbox.js - the pop-out view shared by Photography, Paintings, Home, Journal, Chronicles
+ * and Engineering.
  *
  * A page creates one with
  *   const lb = Lightbox({ label: 'Painting', count: () => list.length, render: (i) => '<html>' });
@@ -7,8 +8,13 @@
  * click outside closes it, and clicking a link inside closes it before following the link
  * (links that open in a new tab leave it open).
  * Optional: onOpen(i) and onClose() run when it opens/steps and closes; className adds a
- * class to the pop-out (e.g. 'lb-paint' for the painting layout).
+ * class to the pop-out (e.g. 'lb-cards' for the card layout below).
  * Styles are in main.css under "Pop-out view".
+ *
+ * Lightbox.cards(...) builds the painting layout: the framed painting with a title card
+ * beside it, and a story card below that peeks up from the bottom and scrolls (journal
+ * posts, each with its photos in two columns). Journal entries use one card instead
+ * (journal.js): title and caption on top, then all the photos in two columns.
  */
 window.Lightbox = (opts) => {
   const lb = document.createElement('div');
@@ -71,3 +77,26 @@ window.Lightbox = (opts) => {
   });
   return { open, close, isOpen: () => !lb.hidden };
 };
+
+// Photos in two columns, dealt left/right in order, so a long set stays easy to scroll
+// through (used in painting and journal pop-outs). `srcs` are image addresses.
+window.Lightbox.photos = (srcs, alt = '') =>
+  `<div class="cimgs">${[0, 1]
+    .map(
+      (c) =>
+        `<div>${srcs
+          .filter((_, i) => i % 2 === c)
+          .map((s) => `<img src="${s}" alt="${alt}" loading="lazy">`)
+          .join('')}</div>`,
+    )
+    .join('')}</div>`;
+
+// Card layout for paintings (see the note at the top).
+//   img    picture shown in the white frame ('' for none)
+//   alt    its description
+//   side   HTML for the title card beside it
+//   story  HTML for the card below; leave '' to show no card
+window.Lightbox.cards = ({ img, alt, side, story }) => `<div class="cpop">
+  <div class="ctop">${img ? `<span class="pframe"><img src="${img}" alt="${alt}"></span>` : ''}<div class="ccard cside">${side}</div></div>
+  ${story ? `<div class="ccard cstory">${story}</div>` : ''}
+</div>`;
