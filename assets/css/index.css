@@ -244,46 +244,81 @@ a.late:hover b {
   font-size: 14px;
 }
 
-/* Doors: the coloured cards linking to each section */
-.doors {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 16px;
-}
-.door {
+/* Wander rows: one long card per section with a short invitation and an image, the
+   image alternating right and left */
+.wrows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  border-radius: 32px;
-  min-height: 170px;
-  justify-content: space-between;
+  gap: 20px;
 }
-.door {
+.wrow {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: stretch;
+  min-height: 260px;
+  border-radius: 32px;
+  overflow: hidden;
   transition: transform 0.2s;
 }
-.door:hover {
+.wrow:hover {
   transform: translateY(-3px);
 }
-.door b {
+.wrow:nth-child(even) .wt {
+  order: 2;
+}
+.wt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(24px, 4vw, 48px);
+}
+.wt b {
   font-family: 'Fredoka Expanded', sans-serif;
   font-weight: 500;
-  font-size: 22px;
+  font-size: clamp(26px, 3vw, 38px);
 }
-/* Photography's card is blue */
-.door.dk {
-  background: var(--blue);
-  color: #fff;
+.wt span {
+  max-width: 42ch;
+  line-height: 1.55;
 }
-.door.dk:hover {
-  color: #fff;
+.wt em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
 }
-.door.rd {
-  background: var(--red);
-  color: #fff;
+.wrow img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  max-height: 340px;
+  object-fit: cover;
+  display: block;
 }
-.door.rd:hover {
-  color: #fff;
+/* Button into the Wander page, in the dark plum */
+.wander-go {
+  margin: 36px 0 0;
+  text-align: center;
+}
+.btn.plum {
+  background: #330428;
+  min-height: 56px;
+  padding: 0 30px;
+  font-size: 17px;
+}
+@media (max-width: 760px) {
+  /* Phones: image on top, text below */
+  .wrow {
+    grid-template-columns: 1fr;
+  }
+  .wrow .wt,
+  .wrow:nth-child(even) .wt {
+    order: 2;
+  }
+  .wrow img {
+    min-height: 0;
+    height: 220px;
+  }
 }
 
 /* Positions of the coloured background shapes on this page: both meet the visitor at the top */

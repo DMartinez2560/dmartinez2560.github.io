@@ -73,19 +73,25 @@
     };
     addEventListener('resize', () => layout());
     // One entry in the pop-out: a single card with the type, title, date and place (and any
-    // linked paintings), the caption, then all the photos in two columns.
+    // linked paintings), the caption, then all the photos in two columns. The close button
+    // and arrows sit beside it and follow as you scroll, as on paintings.
     const entryView = (e) => {
       const ps = [e.painting, ...(e.morePaintings || [])]
         .map((s) => PT.find((x) => x.id === s))
         .filter(Boolean);
       const cap = e.caption && e.caption.trim();
-      return `<article class="ccard jpop">
+      return `<div class="jwrap"><article class="ccard jpop">
       <p class="kicker m-0" style="color:${TC[e.type]}">${esc(e.type)}</p><h2${e.title.length > 40 ? ' class="long"' : ''}>${esc(e.title)}</h2>
       <p class="muted">${fmt(e.date)}${e.location ? ' · ' + esc(e.location) : ''} · ${e.images.length} photo${e.images.length === 1 ? '' : 's'}</p>
       ${ps.length ? `<div class="cpls">${ps.map((p) => `<a class="cpl" href="paintings.html#p=${p.id}"><img src="assets/img/paintings/${esc(p.image)}" alt=""><span><b>${esc(p.title)}</b><em>See the painting →</em></span></a>`).join('')}</div>` : ''}
       ${cap ? `<p class="cap">${esc(e.caption)}</p>` : ''}
       ${Lightbox.photos(e.images.map((f) => IMG + f), esc(e.title))}
-      </article>`;
+      </article>
+      <div class="pnav">
+        <button type="button" data-close aria-label="Close">✕</button>
+        <button type="button" data-step="-1" aria-label="Previous entry">←</button>
+        <button type="button" data-step="1" aria-label="Next entry">→</button>
+      </div></div>`;
     };
     // The address shows the open entry (#<entry-id>), so an entry can be linked to.
     const lb = Lightbox({
@@ -95,6 +101,12 @@
       render: (i) => entryView(JL[i]),
       onOpen: (i) => history.replaceState(null, '', '#' + JL[i].id),
       onClose: () => history.replaceState(null, '', location.pathname + location.search),
+    });
+    // The entry's own close button and arrows, beside the card (the shared ones are hidden).
+    lb.box.addEventListener('click', (e) => {
+      const st = e.target.closest('[data-step]');
+      if (st) lb.step(+st.dataset.step);
+      else if (e.target.closest('[data-close]')) lb.close();
     });
     // Opens the entry named in the address, if any (clicking a card sets the address).
     const route = () => {

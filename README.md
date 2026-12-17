@@ -19,6 +19,8 @@ journal.html          Journal: sketchbook and notebook entries, each opening in 
 blog.html             Chronicles: painting, life drawing and studio posts
                       (blog.html#<entry-id>; the file keeps its old name so links work)
 library.html          Bookshelf
+wander.html           Wander: every painting, photo, journal page and Chronicles picture
+                      hung on one dark wall, no labels (drawn by js/wander.js)
 engineering.html      One scrolling page: overview, projects (each opens in a pop-out
                       view; engineering.html#project-<name>), experience, publications, talks
 
@@ -34,6 +36,7 @@ assets/
   js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Journal,
                       Chronicles and Engineering
   js/engineering.js   Engineering page: project pop-outs and the section menu
+  js/wander.js        Wander page: mixes and sizes the pieces on the wall
   js/photos.js        Draws the Photography page
   js/journal.js       Draws the Journal and Chronicles pages and the home page's journal picks
   img/                Images in folders: paintings/, books/, about/, engineering/,

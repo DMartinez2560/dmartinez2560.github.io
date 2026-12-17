@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Wander page: everything hung on one dark wall, with no labels or categories: paintings,
+  photographs, journal pages and Chronicles images, mixed and in different sizes. The wall
+  and the pop-out are drawn by assets/js/wander.js from the data files; styles are in
+  assets/css/wander.css (a dark room like Photography).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wander · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="Wander through the paintings, photographs, journal pages and stories of Daniel Enrique Martinez, all on one wall."
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/wander.css" />
+    <link rel="stylesheet" href="assets/css/utilities.css" />
+  </head>
+  <body data-page="wander">
+    <div class="page">
+      <header class="top">
+        <nav class="nav glass" aria-label="Main">
+          <a class="logo" href="index.html" title="Home">Daniel Enrique Martinez</a>
+          <div class="links">
+            <a href="paintings.html">Paintings</a>
+            <a href="photography.html">Photography</a>
+            <a href="journal.html">Journal</a>
+            <a href="blog.html">Chronicles</a>
+            <a href="library.html">Library</a>
+            <a href="engineering.html">Engineering</a>
+          </div>
+        </nav>
+      </header>
+      <main>
+        <h1 class="sr-only">Wander</h1>
+        <div class="wall-hang" id="hang"></div>
+      </main>
+    </div>
+    <footer>
+      <div class="wrap">
+        <p>What does it mean to be human?</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="paintings.html">Paintings</a>
+          <a href="photography.html">Photography</a>
+          <a href="journal.html">Journal</a>
+          <a href="blog.html">Chronicles</a>
+          <a href="library.html">Library</a>
+          <a href="engineering.html">Engineering</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/photos-data.js"></script>
+    <script src="assets/js/journal-data.js"></script>
+    <script src="assets/js/wander.js"></script>
+  </body>
+</html>

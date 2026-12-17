@@ -1,0 +1,111 @@
+/* Wander page (wander.html): one dark wall with everything hung on it.
+   The pieces are placed by wander.js in staggered columns: different sizes, leaning left,
+   centre or right, with plenty of room between them, like a salon hang rather than a grid. */
+
+/* Dark room: the same colours as Photography */
+body[data-page='wander'] {
+  --bg: #120c14;
+  --ink: #f1ecf2;
+  --muted: #b0a5b4;
+  --card: #1f1724;
+  --glass: rgba(34, 25, 40, 0.7);
+  --ice: #2d2336;
+  color-scheme: dark;
+}
+body[data-page='wander'] footer {
+  background: #330428;
+  color: #edf2f6;
+}
+body[data-page='wander'] footer a {
+  color: #edf2f6;
+}
+
+/* Hidden page title, for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wall-hang {
+  display: flex;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: flex-start;
+  padding: 20px clamp(20px, 6vw, 96px) 140px;
+}
+/* A column of pieces; wander.js sets each piece's width, side and the gap above it */
+.hcol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Every piece in the same frame as the photographs: tinted blue glass, rounded corners */
+.hung {
+  display: block;
+  border: 0;
+  padding: 12px;
+  background: rgba(124, 156, 255, 0.12);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(124, 156, 255, 0.55),
+    0 14px 34px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+.hung:hover,
+.hung:focus-visible {
+  transform: translateY(-4px);
+  background: rgba(124, 156, 255, 0.2);
+}
+.hung img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Pop-out: the piece as large as the screen allows, on black */
+.lb-wall {
+  background: rgba(0, 0, 0, 0.94);
+}
+.lb-wall .lbox {
+  background: transparent;
+  max-width: none;
+  max-height: 96vh;
+  overflow: visible;
+  justify-content: center;
+}
+.wfull {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.wfull img {
+  /* Fills the screen (scaling smaller images up), keeping the piece's proportions */
+  width: 94vw;
+  height: calc(96vh - 44px);
+  object-fit: contain;
+}
+.wfull a {
+  font-size: 14px;
+  color: #b0a5b4;
+}
+.wfull a:hover {
+  color: #f1ecf2;
+}
+@media (max-width: 700px) {
+  .wall-hang {
+    gap: 18px;
+    padding-inline: 16px;
+  }
+  .hung {
+    padding: 7px;
+  }
+}

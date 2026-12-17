@@ -53,25 +53,36 @@
     ].filter(([, v]) => v);
     const day = (e) =>
       `${MONTHS[+e.date.slice(5, 7) - 1]} ${+e.date.slice(8, 10)}, ${e.date.slice(0, 4)}`;
-    // Idea 2 layout (Lightbox.cards): the framed painting with its details beside it, and
-    // below, each journal post about it (date, caption, then its photos in two columns).
-    return Lightbox.cards({
-      img: p.image ? IMG + esc(p.image) : '',
-      alt: esc(p.title),
-      side: `<p class="kicker m-0">Painting</p><h2>${esc(p.title)}</h2>
-      <dl class="meta">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`,
-      story: posts.length
-        ? `<p class="kicker m-0">From the journal</p>${posts
-            .map(
-              (e) => `<article class="lpost">
-              <p class="lpm"><b>${day(e)}</b>${e.location ? ' · ' + esc(e.location) : ''}</p>
-              ${e.caption && e.caption.trim() ? `<p class="cap">${esc(e.caption)}</p>` : ''}
-              ${Lightbox.photos(e.images.map((f) => 'assets/img/journal/' + esc(f)))}
-              <a class="pill glass self-start" href="${entryUrl(e)}">Open the post →</a></article>`,
-            )
-            .join('')}`
-        : '',
-    });
+    // The painting as large as the screen allows. Below it, the "Beyond the canvas" card
+    // peeks up from the bottom of the screen with the painting's name; it holds the details,
+    // then each journal post about the painting with its photos in two columns. The close
+    // button, arrows and a blue ↓ (scrolls down to the card) sit to the right and follow as
+    // you scroll.
+    return `<div class="ppop">
+      ${p.image ? `<span class="pframe"><img src="${IMG + esc(p.image)}" alt="${esc(p.title)}"></span>` : ''}
+      <div class="pnav">
+        <button type="button" data-close aria-label="Close">✕</button>
+        <button type="button" data-step="-1" aria-label="Previous painting">←</button>
+        <button type="button" data-step="1" aria-label="Next painting">→</button>
+        <button type="button" class="bdown" data-down aria-label="Scroll down to Beyond the canvas">↓</button>
+      </div>
+      <article class="ccard beyond">
+        <div class="bbar">
+          <b>${esc(p.title)}</b>
+          <span>Beyond the canvas</span>
+        </div>
+        <dl class="meta bfacts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        ${posts
+          .map(
+            (e) => `<section class="lpost">
+            <p class="lpm"><b>${day(e)}</b>${e.location ? ' · ' + esc(e.location) : ''}</p>
+            ${e.caption && e.caption.trim() ? `<p class="cap">${esc(e.caption)}</p>` : ''}
+            ${Lightbox.photos(e.images.map((f) => 'assets/img/journal/' + esc(f)))}
+            <a class="pill glass self-start" href="${entryUrl(e)}">Open the post →</a></section>`,
+          )
+          .join('')}
+      </article>
+    </div>`;
   };
   // Opens the pop-out for any painting tile inside `host`, stepping through `getList()`.
   const popOut = (host, getList) => {
@@ -81,6 +92,34 @@
       className: 'lb-cards',
       count: () => seq.length,
       render: (i) => paintingView(seq[i]),
+    });
+    // Scale each painting to fill its row, including images smaller than the screen: the
+    // largest size that fits both limits set on .pframe img in main.css.
+    lb.box.addEventListener(
+      'load',
+      (e) => {
+        const img = e.target;
+        if (!img.matches('.ppop > .pframe img')) return;
+        const cs = getComputedStyle(img);
+        // On phones the width limit is 100% of the frame's column
+        const maxW = cs.maxWidth.endsWith('%')
+          ? img.closest('.ppop').clientWidth - 20
+          : parseFloat(cs.maxWidth);
+        const k = Math.min(
+          maxW / img.naturalWidth,
+          parseFloat(cs.maxHeight) / img.naturalHeight,
+        );
+        if (k > 0) img.style.width = Math.floor(img.naturalWidth * k) + 'px';
+      },
+      true,
+    );
+    // The painting's own arrows and close button (the shared ones are hidden for paintings).
+    lb.box.addEventListener('click', (e) => {
+      const st = e.target.closest('[data-step]');
+      if (st) lb.step(+st.dataset.step);
+      else if (e.target.closest('[data-close]')) lb.close();
+      else if (e.target.closest('[data-down]'))
+        lb.box.querySelector('.beyond').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     const openId = (id) => {
       seq = getList();

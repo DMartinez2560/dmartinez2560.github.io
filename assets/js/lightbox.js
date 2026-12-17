@@ -1,6 +1,6 @@
 /*
- * lightbox.js - the pop-out view shared by Photography, Paintings, Home, Journal, Chronicles
- * and Engineering.
+ * lightbox.js - the pop-out view shared by Photography, Paintings, Home, Journal, Chronicles,
+ * Engineering and Wander.
  *
  * A page creates one with
  *   const lb = Lightbox({ label: 'Painting', count: () => list.length, render: (i) => '<html>' });
@@ -11,10 +11,10 @@
  * class to the pop-out (e.g. 'lb-cards' for the card layout below).
  * Styles are in main.css under "Pop-out view".
  *
- * Lightbox.cards(...) builds the painting layout: the framed painting with a title card
- * beside it, and a story card below that peeks up from the bottom and scrolls (journal
- * posts, each with its photos in two columns). Journal entries use one card instead
- * (journal.js): title and caption on top, then all the photos in two columns.
+ * Paintings (app.js) show the painting as large as the screen allows, with a small card
+ * beside it; its "Beyond the canvas" button swaps in one long card with the details,
+ * journal posts and photos. Journal entries (journal.js) use one card: title and caption
+ * on top, then all the photos in two columns (Lightbox.photos).
  */
 window.Lightbox = (opts) => {
   const lb = document.createElement('div');
@@ -44,6 +44,9 @@ window.Lightbox = (opts) => {
     cur = i;
     paint();
     lb.hidden = false;
+    // Start at the top. (paint() also does this, but a hidden box keeps its old scroll
+    // position, so it has to be reset again once the pop-out is showing.)
+    box.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     lb.querySelector('.x').focus();
   };
@@ -75,7 +78,8 @@ window.Lightbox = (opts) => {
     if (e.key === 'ArrowRight' && opts.count() > 1) step(1);
     if (e.key === 'ArrowLeft' && opts.count() > 1) step(-1);
   });
-  return { open, close, isOpen: () => !lb.hidden };
+  // redraw() shows the current item again (e.g. after switching what render() draws).
+  return { open, close, step, redraw: paint, box, current: () => cur, isOpen: () => !lb.hidden };
 };
 
 // Photos in two columns, dealt left/right in order, so a long set stays easy to scroll
@@ -90,13 +94,3 @@ window.Lightbox.photos = (srcs, alt = '') =>
           .join('')}</div>`,
     )
     .join('')}</div>`;
-
-// Card layout for paintings (see the note at the top).
-//   img    picture shown in the white frame ('' for none)
-//   alt    its description
-//   side   HTML for the title card beside it
-//   story  HTML for the card below; leave '' to show no card
-window.Lightbox.cards = ({ img, alt, side, story }) => `<div class="cpop">
-  <div class="ctop">${img ? `<span class="pframe"><img src="${img}" alt="${alt}"></span>` : ''}<div class="ccard cside">${side}</div></div>
-  ${story ? `<div class="ccard cstory">${story}</div>` : ''}
-</div>`;
