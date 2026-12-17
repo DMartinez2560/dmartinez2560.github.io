@@ -1,14 +1,46 @@
 /*
- * Engineering overview and Projects pages (engineering.html, projects.html).
+ * Engineering page (engineering.html): overview, projects (with their pop-out view),
+ * experience, publications and talks, all on one scrolling page.
  * Loaded after main.css, so rules here can adjust the shared styles for this page only.
  */
 
-/* Sub-menu: Overview, Projects, Publications */
+/* Jumps to a section leave room for the top bar and the section menu */
+html {
+  scroll-padding-top: 150px;
+}
+
+/* Section menu: Overview, Projects, Experience, Publications, CV. It stays just under the
+   top bar while scrolling; engineering.js marks the section on screen with .on */
 .subnav {
+  position: sticky;
+  top: 84px;
+  z-index: 15;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(237, 242, 246, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(35, 70, 216, 0.1);
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 190px;
+  }
+  .subnav {
+    top: 118px;
+    border-radius: 24px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .subnav .pill {
+    flex: none;
+  }
 }
 .subnav .pill {
   padding: 10px 18px;
@@ -175,7 +207,7 @@
   color: var(--muted);
 }
 
-/* Project group headings */
+/* Small labels on cards (Poster, 2 papers ...) */
 .kind {
   font-size: 12px;
   font-weight: 700;
@@ -210,7 +242,7 @@
   color: var(--muted);
 }
 
-/* Selected publications */
+/* Related papers (inside a project's pop-out view) */
 .spub {
   display: flex;
   flex-direction: column;
@@ -244,31 +276,233 @@
   color: var(--muted);
 }
 
-/* Project filter buttons */
-.fchips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 24px;
-}
-.fchips button {
-  font: inherit;
-  font-weight: 700;
-  font-size: 14px;
-  border: 0;
-  cursor: pointer;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
-}
-.fchips button.on {
-  background: var(--ink);
-  color: #fff;
-}
 .talks {
   display: flex;
   flex-direction: column;
+}
+
+/* Intro line under a section heading */
+.intro {
+  max-width: 760px;
+  font-size: 17px;
+  color: var(--muted);
+  margin: -12px 0 32px;
+}
+
+/* Project groups inside the Projects section */
+.pgroup + .pgroup {
+  margin-top: 48px;
+}
+.ghead {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+/* Project pop-out view: header (summary + photo), then What I did, Images, Poster, Papers, Talks */
+.lpage {
+  width: 100%;
+  padding: clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.lph {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: center;
+}
+.lph .t {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lph h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+.lph .where {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.lph .lead {
+  font-size: 18px;
+  color: var(--muted);
+}
+.lph figure {
+  flex: 1 1 340px;
+  margin: 0;
+  max-width: 460px;
+}
+.lph figure img {
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+  background: #fff;
+  border: 8px solid var(--frame);
+  box-shadow: 0 18px 40px rgba(51, 4, 40, 0.15);
+}
+.psec h3 {
+  margin-bottom: 14px;
+}
+.did {
+  padding: 24px 28px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.did h3 {
+  margin-bottom: 4px;
+}
+.did ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 17px;
+}
+.gal {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.gal figure {
+  margin: 0;
+  padding: 10px;
+  background: var(--card);
+  border-radius: 24px;
+}
+.gal img {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  background: #fff;
+}
+.gal figcaption {
+  padding: 10px 8px 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.poster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.poster img {
+  flex: 0 1 360px;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(51, 4, 40, 0.12);
+}
+.poster div {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lpage .spub a {
+  background: var(--card);
+}
+
+/* Talks and posters */
+.talk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 16px 4px;
+  border-top: 1px solid rgba(51, 4, 40, 0.1);
+}
+.talk .d {
+  flex: 0 0 96px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.talk .b {
+  flex: 1 1 420px;
+}
+.talk .b span {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+}
+.talk .k {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Publication list: thumbnail and year, then summary, venue, authors and links */
+.plist {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 20px;
+  border-radius: 32px;
+  align-items: flex-start;
+}
+.pub:target {
+  outline: 3px solid var(--blue);
+}
+.pub .th {
+  flex: 0 0 180px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pub .th img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid var(--ice);
+}
+.pub .yr {
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--blue);
+}
+.pub .bd {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pub h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.pub .sum {
+  font-size: 16px;
+}
+.pub .venue {
+  font-style: italic;
+}
+.pub .au {
+  font-size: 14px;
+  color: var(--muted);
+}
+.pub .chips .pill {
+  padding: 8px 14px;
+  font-size: 14px;
 }
 
 /* Positions of the coloured background shapes on this page */
@@ -278,9 +512,7 @@
   width: 680px;
   height: 680px;
 }
+/* No red shape on this page: it would sit behind the project headings */
 .page > .blob.blob-2 {
-  top: 1400px;
-  left: -300px;
-  width: 560px;
-  height: 560px;
+  display: none;
 }

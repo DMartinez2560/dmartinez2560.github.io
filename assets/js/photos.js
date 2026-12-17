@@ -2,9 +2,15 @@
  * photos.js - the Photography page.
  *
  * Data comes from photos-data.js (window.PHOTOS); images are in assets/img/photography/.
- * Each photo hangs as a framed print. Photos that share a "group" form a set,
- * opened at photography.html#set=<name>. Clicking a print opens a larger view
- * with its caption and camera, film and lab details.
+ * Each photo hangs as a framed print. Each category (the photo's "subjects") is a set,
+ * opened at photography.html#set=<category>, which shows only that category (no filter).
+ * The same categories are the filter buttons under All photographs. Photos marked
+ * highlight: true appear under Highlights, between the sets and All photographs.
+ * Inside a category, a menu of all categories sits beside the wall (catnav).
+ * Each set card has its own cover; no two sets share one.
+ * Titles are kept in the data but not shown for now.
+ * Clicking a print opens the pop-out view (lightbox.js) with its caption and
+ * camera, film and lab details.
  */
 {
   const PH = (window.PHOTOS || [])
@@ -17,12 +23,13 @@
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
     );
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // 'YYYY-MM-DD' shows as "Mar 7, 2026"; 'YYYY-MM' (day unknown) as "Mar 2026".
   const fmt = (d) => {
     const [y, m, dd] = d.split('-');
-    return `${MON[+m - 1]} ${+dd}, ${y}`;
+    return dd ? `${MON[+m - 1]} ${+dd}, ${y}` : `${MON[+m - 1]} ${y}`;
   };
-  // Untitled photos show only their date.
-  const title = (p) => (p.title && p.title !== 'Untitled' ? p.title : '');
+  // Titles are hidden for now. To bring them back: (p.title !== 'Untitled' ? p.title : '').
+  const title = () => '';
   // A small tilt for each print, always the same for the same photo.
   const tilt = (id) => {
     let h = 0;
@@ -37,14 +44,40 @@
   let subj = 'All',
     setName = '';
 
-  // Subject filter buttons, with a count for each subject.
-  const subs = ['All', ...[...new Set(PH.flatMap((p) => p.subjects))].sort()];
+  // Custom order inside some categories (otherwise newest first):
+  //   first   photos (by id or title) shown at the top, in this order
+  //   oldest  true to show oldest first
+  const CAT_ORDER = {
+    Interiors: { oldest: true },
+    People: { first: ['m027'] },
+    'Music and shows': { first: ['Stillblue', 'Silly Goose'] },
+  };
+  const ordered = (c, ps) => {
+    const o = CAT_ORDER[c];
+    if (!o) return ps;
+    let out = o.oldest ? ps.slice().reverse() : ps;
+    if (o.first) {
+      // Rank by the first entry the photo's id or title starts with; others keep their order after.
+      const rank = (p) => {
+        const i = o.first.findIndex((f) => p.id === f || (p.title || '').startsWith(f));
+        return i < 0 ? o.first.length : i;
+      };
+      out = out.map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+    }
+    return out;
+  };
+
+  // Categories, most photos first. Used for the sets and the filter buttons.
+  const inCat = (c) => PH.filter((p) => p.subjects.includes(c));
+  const cats = [...new Set(PH.flatMap((p) => p.subjects))].sort(
+    (a, b) => inCat(b).length - inCat(a).length || a.localeCompare(b),
+  );
   fEl.innerHTML =
-    '<small>Subject</small>' +
-    subs
+    '<small class="flabel">Category</small>' +
+    ['All', ...cats]
       .map(
         (s) =>
-          `<button class="chip" type="button" data-v="${esc(s)}">${esc(s)}${s === 'All' ? '' : ` <span class="n">${PH.filter((p) => p.subjects.includes(s)).length}</span>`}</button>`,
+          `<button class="chip" type="button" data-v="${esc(s)}">${esc(s)}${s === 'All' ? '' : ` <span class="n">${inCat(s).length}</span>`}</button>`,
       )
       .join('');
 
@@ -53,7 +86,7 @@
     p,
   ) => `<button class="print" type="button" data-id="${p.id}" style="--t:${tilt(p.id)}deg" aria-label="${title(p) ? esc(title(p)) + ', ' : 'Photograph, '}${fmt(p.date)}">
   <span class="mat"><img src="${DIR + p.image}" alt="" loading="lazy"></span>
-  ${title(p) ? `<span class="hand">${esc(title(p))}</span>` : ''}<span class="when">${fmt(p.date)}</span></button>`;
+  </button>`;
 
   // Photos currently on the wall (after the set and subject filters).
   let list = [];
@@ -61,8 +94,11 @@
     for (const b of fEl.querySelectorAll('button'))
       b.setAttribute('aria-pressed', String(b.dataset.v === subj));
     list = PH.filter(
-      (p) => (!setName || p.set === setName) && (subj === 'All' || p.subjects.includes(subj)),
+      (p) =>
+        (!setName || p.subjects.includes(setName)) && (subj === 'All' || p.subjects.includes(subj)),
     );
+    const cat = setName || (subj !== 'All' && subj);
+    if (cat) list = ordered(cat, list);
     wall.innerHTML =
       list.map(print).join('') || '<p class="muted">No photographs in this subject yet.</p>';
     document.getElementById('ph-count').textContent = list.length;
@@ -79,31 +115,56 @@
     if (b) open(b.dataset.id);
   });
 
-  // Set cards below the wall; each opens that set on its own.
-  const groups = [...new Set(PH.map((p) => p.set).filter(Boolean))];
-  document.getElementById('ph-groups').innerHTML = groups
-    .map((g) => {
-      const ps = PH.filter((p) => p.set === g);
-      const n = ps.length;
-      const cover = ps[ps.length - 1];
-      return `<a class="setcard" href="#set=${encodeURIComponent(g)}"><span class="mat"><img src="${DIR + cover.image}" alt="" loading="lazy"></span><b>${esc(g)}</b><span class="muted">${fmt(ps[ps.length - 1].date)} · ${n} photo${n > 1 ? 's' : ''}</span></a>`;
+  // Set cards above the wall: one per category. Each cover is a photo no other set uses:
+  // a highlighted photo if one is free, otherwise the newest free photo.
+  const used = new Set();
+  document.getElementById('ph-groups').innerHTML = cats
+    .map((c) => {
+      const ps = inCat(c);
+      const free = ps.filter((p) => !used.has(p.id));
+      const cover = free.find((p) => p.highlight) || free[0] || ps[0];
+      used.add(cover.id);
+      return `<a class="setcard" href="#set=${encodeURIComponent(c)}"><span class="mat"><img src="${DIR + cover.image}" alt="" loading="lazy"></span><b>${esc(c)}</b><span class="muted">${ps.length} photo${ps.length > 1 ? 's' : ''}</span></a>`;
     })
     .join('');
+
+  // Highlights: the photos marked highlight: true, as large prints.
+  const hl = PH.filter((p) => p.highlight);
+  const hlEl = document.getElementById('ph-high');
+  hlEl.closest('section').hidden = !hl.length;
+  hlEl.innerHTML = hl.map(print).join('');
+  hlEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.print');
+    if (b) open(b.dataset.id, hl);
+  });
+
+  // Category menu shown beside the wall inside a set.
+  const side = document.getElementById('ph-side');
+  const layout = document.getElementById('ph-layout');
 
   // Shows every photo, or one set when the address ends in #set=<name>.
   const route = () => {
     const m = location.hash.match(/^#set=(.+)$/);
     setName = m ? decodeURIComponent(m[1]) : '';
-    if (setName && !groups.includes(setName)) setName = '';
+    if (setName && !cats.includes(setName)) setName = '';
     allBits.forEach((el) => {
       el.hidden = !!setName;
     });
+    side.hidden = !setName;
+    layout.classList.toggle('in-set', !!setName);
+    side.innerHTML = setName
+      ? '<small class="flabel">Categories</small>' +
+        cats
+          .map(
+            (c) =>
+              `<a href="#set=${encodeURIComponent(c)}"${c === setName ? ' aria-current="true"' : ''}>${esc(c)} <span class="n">${inCat(c).length}</span></a>`,
+          )
+          .join('') +
+        '<a class="back" href="#">← All photographs</a>'
+      : '';
     if (setName) {
-      const ps = PH.filter((p) => p.set === setName);
-      const d0 = ps[ps.length - 1].date,
-        d1 = ps[0].date;
       setHead.hidden = false;
-      setHead.innerHTML = `<a class="pill glass" href="#">← All photographs</a><p class="kicker set-kicker">Set</p><h2>${esc(setName)}</h2><p class="muted">${fmt(d0)}${d1 !== d0 ? ' – ' + fmt(d1) : ''}</p>`;
+      setHead.innerHTML = `<a class="pill glass" href="#">← All photographs</a><p class="kicker set-kicker">Category</p><h2>${esc(setName)}</h2>`;
       subj = 'All';
     } else {
       setHead.hidden = true;
@@ -114,52 +175,26 @@
   };
   addEventListener('hashchange', route);
 
-  // Enlarged view: arrows step through the photos on the wall; Esc closes it.
-  const lb = document.getElementById('lb');
-  let seq = [],
-    cur = 0;
-  const open = (id) => {
-    seq = list;
-    cur = seq.findIndex((p) => p.id === id);
-    paint();
-    lb.hidden = false;
-    document.body.style.overflow = 'hidden';
-    lb.querySelector('.x').focus();
-  };
-  const close = () => {
-    lb.hidden = true;
-    document.body.style.overflow = '';
-  };
-  const step = (d) => {
-    cur = (cur + d + seq.length) % seq.length;
-    paint();
-  };
-  const paint = () => {
-    const p = seq[cur];
-    lb.querySelector('.lim').innerHTML = `<img src="${DIR + p.image}" alt="${esc(title(p))}">`;
+  // Pop-out view: arrows step through the photos on the wall; Esc closes it.
+  let seq = [];
+  const paint = (i) => {
+    const p = seq[i];
     const gear = [
       p.camera && ['Camera', p.camera],
       p.film && ['Film', p.film],
       p.lab && ['Lab', p.lab],
     ].filter(Boolean);
-    lb.querySelector('.ltx').innerHTML =
-      `${title(p) ? `<h2 class="hand big">${esc(title(p))}</h2>` : ''}
-    <p class="muted">${fmt(p.date)}${p.set ? ` · <a href="#set=${encodeURIComponent(p.set)}">${esc(p.set)}</a>` : ''}</p>
+    return `<div class="lim"><img src="${DIR + p.image}" alt="${esc(title(p))}"></div>
+    <div class="ltx">
+    <p class="muted">${fmt(p.date)}</p>
     ${p.caption && p.caption.trim() ? `<p class="cap">${esc(p.caption)}</p>` : ''}
-    <dl class="meta">${gear.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}<dt>Subject</dt><dd>${p.subjects.map(esc).join(', ')}</dd></dl>`;
-    lb.querySelectorAll('.ltx a[href^="#set="]').forEach((a) => a.addEventListener('click', close));
+    <dl class="meta">${gear.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}<dt>Category</dt><dd>${p.subjects.map((c) => `<a href="#set=${encodeURIComponent(c)}">${esc(c)}</a>`).join(', ')}</dd></dl></div>`;
   };
-  lb.querySelector('.x').onclick = close;
-  lb.querySelector('.pv').onclick = () => step(-1);
-  lb.querySelector('.nx').onclick = () => step(1);
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb) close();
-  });
-  addEventListener('keydown', (e) => {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowRight') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
-  });
+  const lb = Lightbox({ label: 'Photo', count: () => seq.length, render: paint });
+  // Opens a photo; the arrows step through `from` (the wall, or the highlights).
+  const open = (id, from = list) => {
+    seq = from;
+    lb.open(seq.findIndex((p) => p.id === id));
+  };
   route();
 }

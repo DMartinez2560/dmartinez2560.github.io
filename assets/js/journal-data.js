@@ -1060,3 +1060,9 @@ window.JOURNAL = [
     painting: 'el-viejo-rafa',
   },
 ];
+
+// Which page shows an entry: sketchbooks and notebooks on the Journal (journal.html),
+// paintings, life drawing and studio posts on the Chronicles page (blog.html).
+window.JOURNAL_TYPES = ['Sketchbook', 'Notebooks and ideas'];
+window.entryUrl = (e) =>
+  (window.JOURNAL_TYPES.includes(e.type) ? 'journal.html' : 'blog.html') + '#' + e.id;

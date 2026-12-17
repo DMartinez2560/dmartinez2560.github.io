@@ -12,8 +12,11 @@
   align-items: end;
   justify-content: space-between;
 }
+.hero {
+  align-items: center;
+}
 .hero .t {
-  flex: 1 1 520px;
+  flex: 1 1 480px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -24,171 +27,69 @@
   max-width: 640px;
 }
 
-/* Series, subject and year panels */
-.ways {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-.ways > .panel:first-child {
-  flex: 2 1 600px;
-}
-.ways .side {
-  flex: 1 1 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.ways h3 {
-  margin-bottom: 18px;
+.all {
+  padding-top: 24px;
 }
 
-/* Subject tiles (People, Places, Landscape, Expressive); s0-s3 are their colours */
-.stiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* The photo of Dani painting, beside the intro */
+.studio {
+  flex: 0 1 460px;
+  margin: 0;
+}
+.studio img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 8px solid var(--frame);
+  box-shadow: 0 24px 50px rgba(51, 4, 40, 0.2);
+  transform: rotate(1.5deg);
+}
+
+/* Filters: category row, and a year row that "More filters" opens */
+.filters {
+  flex-direction: column;
+  align-items: stretch;
   gap: 10px;
 }
-.stile {
+.frow {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px;
-  min-height: 96px;
-  border-radius: 28px 28px 28px 8px;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
 }
-.stile span {
-  font-size: 13px;
+.chip.more {
+  margin-left: auto;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--ice);
+  font-weight: 700;
+  font-size: 14px;
 }
-.s0 {
-  background: var(--red);
-  color: #fff;
+.chip.more::after {
+  content: ' ▾';
 }
-.s1 {
-  background: var(--blue);
-  color: #fff;
-}
-.s2 {
+.chip.more[aria-expanded='true'] {
   background: var(--ice);
 }
-.s3 {
-  background: #f6d3cf;
-  color: #330428;
+.chip.more[aria-expanded='true']::after {
+  content: ' ▴';
 }
-/* Every tile reacts the same way: it lifts, its colour deepens, and an arrow slides in.
-   The tile for the subject being shown gets a plum ring (aria-current, set by app.js). */
-.stile {
-  position: relative;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    filter 0.2s;
-}
-.stile b::after {
-  content: ' →';
-  opacity: 0;
-  margin-left: -0.2em;
-  transition:
-    opacity 0.2s,
-    margin 0.2s;
-}
-.stile:hover,
-.stile:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px -8px rgba(51, 4, 40, 0.35);
-  filter: brightness(0.93) saturate(1.1);
-}
-.stile:hover b::after,
-.stile:focus-visible b::after,
-.stile[aria-current='true'] b::after {
-  opacity: 1;
-  margin-left: 0;
-}
-.stile[aria-current='true'] {
-  box-shadow:
-    inset 0 0 0 3px var(--ink),
-    0 10px 20px -8px rgba(51, 4, 40, 0.35);
-}
-.stile:focus-visible {
-  border-radius: 28px 28px 28px 8px;
-}
-.s0:hover,
-.s1:hover {
-  color: #fff;
-}
-.s2:hover,
-.s3:hover {
-  color: var(--ink);
-}
-
-/* Year buttons */
-.years {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ybtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow: inset 0 0 0 2px var(--blue);
-  transition: transform 0.2s;
-}
-.ybtn:hover {
-  transform: translateY(-3px);
-}
-.ybtn span {
-  font-size: 12px;
+.chip .n {
   color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.chip[aria-pressed='true'] .n {
+  color: #dce7f2;
+}
+@media (max-width: 600px) {
+  .chip.more {
+    margin-left: 0;
+  }
 }
 
-/* "By year" view of the gallery */
-.yrow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 36px;
-  margin-bottom: 56px;
-}
-.yrow .grid {
-  flex: 999 1 560px;
-}
-.ycol {
-  flex: 0 0 128px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.yball {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: var(--blue);
-  color: #fff;
-  font-family: 'Fredoka Expanded', sans-serif;
-  font-weight: 700;
-  font-size: 24px;
-}
-
-/* Positions of the coloured background shapes on this page */
-.page > .blob.blob-1 {
-  top: -220px;
-  right: -180px;
-  width: 760px;
-  height: 760px;
-  opacity: 0.9;
-}
+/* No red shape on this page: it would sit behind the gallery labels */
 .page > .blob.blob-2 {
-  top: 760px;
-  left: -300px;
-  width: 560px;
-  height: 560px;
+  display: none;
 }

@@ -1,5 +1,10 @@
 <!doctype html>
-<!-- All content on this page is written directly in this file. -->
+<!--
+  Engineering: one page that scrolls through Overview, Projects, Experience and Publications.
+  All content is written directly in this file. Project cards open a pop-out view
+  (assets/js/engineering.js) that shows the matching <template> at the bottom of the page.
+  engineering.html#project-<name> opens a project directly.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -7,7 +12,7 @@
     <title>Engineering · Daniel Enrique Martinez</title>
     <meta
       name="description"
-      content="Engineering and research by Daniel Enrique Martinez, PhD: medical robotics, MRI-guided systems and product development."
+      content="Engineering and research by Daniel Enrique Martinez, PhD: projects, experience and publications in medical robotics, MRI-guided systems and product development."
     />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/engineering.css" />
@@ -19,25 +24,29 @@
       <span class="blob r blob-2"></span>
       <header class="top">
         <nav class="nav glass" aria-label="Main">
-          <a class="logo" href="index.html">Daniel Enrique Martinez</a>
+          <a class="logo" href="index.html" title="Home">Daniel Enrique Martinez</a>
           <div class="links">
-            <a class="feature" href="paintings.html">Paintings</a>
+            <a href="paintings.html">Paintings</a>
             <a href="photography.html">Photography</a>
             <a href="journal.html">Journal</a>
+            <a href="blog.html">Chronicles</a>
             <a href="library.html">Library</a>
             <a href="engineering.html" aria-current="page">Engineering</a>
-            <a href="about.html">About</a>
           </div>
         </nav>
       </header>
       <main class="wrap">
-        <nav class="subnav" aria-label="Engineering">
-          <a class="pill on" href="engineering.html">Overview</a>
-          <a class="pill glass" href="projects.html">Projects</a>
-          <a class="pill glass" href="publications.html">Publications</a>
-          <a class="pill glass" href="assets/papers/CV_Public.pdf">CV (PDF) ↗</a>
+        <!-- Section menu: jumps down this page; stays under the top bar while scrolling -->
+        <nav class="subnav" aria-label="Engineering sections">
+          <a class="pill glass" href="#overview">Overview</a>
+          <a class="pill glass" href="#projects">Projects</a>
+          <a class="pill glass" href="#experience">Experience</a>
+          <a class="pill glass" href="#publications">Publications</a>
+          <a class="pill glass" href="assets/papers/CV_Public.pdf" target="_blank" rel="noopener">
+            CV (PDF) ↗
+          </a>
         </nav>
-        <section class="ehero">
+        <section class="ehero" id="overview">
           <div class="t">
             <p class="kicker m-0">Engineering</p>
             <h1>Engineering &amp; research</h1>
@@ -51,9 +60,8 @@
               experimental research to prototyping, validation, and manufacturing.
             </p>
             <div class="chips">
-              <a class="btn" href="projects.html">All projects →</a>
-              <a class="pill glass" href="publications.html">Publications</a>
-              <a class="pill glass" href="https://linkedin.com/in/daniel-enrique-martinez">
+              <a class="btn" href="#publications">Publications ↓</a>
+              <a class="pill glass" href="https://linkedin.com/in/daniel-enrique-martinez" target="_blank" rel="noopener">
                 LinkedIn
               </a>
             </div>
@@ -104,310 +112,277 @@
             </p>
           </div>
         </section>
-        <section class="section" aria-label="Medical robotics">
-          <div class="head"><h2>Medical robotics</h2></div>
-          <div class="pgrid">
-            <a class="proj" href="project-pages/project-mri-injection-robot.html" data-g="Medical robotics">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-autospine.jpg"
-                  alt="MRI-guided spinal injection robot"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">
-                  Georgia Tech, Bio-Robotics and Human Modeling Lab · 2019–2024
-                </span>
-                <h3>MRI-guided spinal injection robot</h3>
-                <p>
-                  Development of an MRI-compatible robotic positioning system for image-guided
-                  spinal injections, using piezoelectric actuation and image-based localization.
-                </p>
-                <div class="chips">
-                  <span class="kind">Poster</span>
-                  <span class="kind">4 papers</span>
+        <section class="section" id="projects" aria-labelledby="pj">
+          <div class="head"><h2 id="pj">Projects</h2></div>
+          <p class="intro">
+            A selection of engineering and research projects developed throughout my academic and
+            professional career, spanning medical robotics, human-robot interaction, field robotics,
+            and product design. Open a project for images, posters and related papers.
+          </p>
+          <div class="pgroup">
+            <h3 class="ghead">Medical robotics</h3>
+            <div class="pgrid">
+              <a class="proj" href="#project-mri-injection-robot" data-proj="mri-injection-robot" data-g="Medical robotics">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-autospine.jpg"
+                    alt="MRI-guided spinal injection robot"
+                    loading="lazy"
+                  />
                 </div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-super-resolution.html" data-g="Medical robotics">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-superres.jpg"
-                  alt="Multi-image super resolution in MRI"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">
-                  Georgia Tech, Bio-Robotics and Human Modeling Lab · 2019–2021
-                </span>
-                <h3>Multi-image super resolution in MRI</h3>
-                <p>
-                  An image enhancement method that exploits the robot&#x27;s precise motion to
-                  reconstruct higher-resolution MRI images and improve robotic positioning.
-                </p>
-                <div class="chips"><span class="kind">2 papers</span></div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-implant-safety.html" data-g="Medical robotics">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-implant.jpg"
-                  alt="Medical implant safety testing in MRI"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">
-                  Georgia Tech, Bio-Robotics and Human Modeling Lab · 2022–2024
-                </span>
-                <h3>Medical implant safety testing in MRI</h3>
-                <p>
-                  Development of an MRI-compatible robotic system for spatial characterization of
-                  radiofrequency-induced heating around medical implants.
-                </p>
-                <div class="chips"><span class="kind">1 paper</span></div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-accuracy-rig.html" data-g="Medical robotics">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-camera.jpg"
-                  alt="Benchtop accuracy test rig"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">
-                  Georgia Tech, Bio-Robotics and Human Modeling Lab · 2019–2024
-                </span>
-                <h3>Benchtop accuracy test rig</h3>
-                <p>
-                  Design and implementation of an experimental measurement system for characterizing
-                  the positioning performance of a robotic needle-guidance mechanism.
-                </p>
-                <div class="chips"></div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-surgical-vr.html" data-g="Medical robotics">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-vr.jpg"
-                  alt="Surgical planning in virtual reality"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">
-                  Georgia Tech, Bio-Robotics and Human Modeling Lab · 2022–2023
-                </span>
-                <h3>Surgical planning in virtual reality</h3>
-                <p>
-                  Development of a virtual reality interface for three-dimensional visualization of
-                  MRI data and surgical target planning.
-                </p>
-                <div class="chips"><span class="kind">1 paper</span></div>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="section" aria-label="Human–robot interaction">
-          <div class="head"><h2>Human–robot interaction</h2></div>
-          <div class="pgrid">
-            <a class="proj" href="project-pages/project-social-robot.html" data-g="Human–robot interaction">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-emotion.jpg"
-                  alt="Emotion estimation for a social robot"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">Honda Research Institute Japan · 2022–2023</span>
-                <h3>Emotion estimation for a social robot</h3>
-                <p>
-                  Integration of physiological sensing and classification methods into Haru, a
-                  social robotic platform, to investigate how physiological feedback can inform
-                  robot behavior.
-                </p>
-                <div class="chips"></div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-haptic-vr.html" data-g="Human–robot interaction">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-haptic.jpg"
-                  alt="Haptic weight in virtual reality"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">Tohoku University, System Robotics Lab · Summer 2019</span>
-                <h3>Haptic weight in virtual reality</h3>
-                <p>
-                  Development of a wearable vibrotactile feedback device to investigate the
-                  perception of object weight in virtual environments.
-                </p>
-                <div class="chips"></div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-realworks.html" data-g="Human–robot interaction">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-realworks.jpg"
-                  alt="RealWorks: AR furniture"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">Florida International University · Feb 2017</span>
-                <h3>RealWorks: AR furniture</h3>
-                <p>
-                  An augmented reality application for visualizing and manipulating virtual
-                  furniture within physical environments using gesture-based interaction.
-                </p>
-                <div class="chips"></div>
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="section" aria-label="Field robotics">
-          <div class="head"><h2>Field robotics</h2></div>
-          <div class="pgrid">
-            <a class="proj" href="project-pages/project-pipe-crawler.html" data-g="Field robotics">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-crawler.jpg"
-                  alt="Pipe-crawling inspection robot"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">FIU Applied Research Center · 2018–2019</span>
-                <h3>Pipe-crawling inspection robot</h3>
-                <p>
-                  Development of a biologically inspired robotic crawler for the inspection of
-                  small-diameter superheater tubes in fossil fuel power plants.
-                </p>
-                <div class="chips">
-                  <span class="kind">Poster</span>
-                  <span class="kind">1 paper</span>
+                <div class="tx">
+                  <span class="where">
+                    Georgia Tech, Bio-Robotics and Human Modeling Lab · 2019–2024
+                  </span>
+                  <h3>MRI-guided spinal injection robot</h3>
+                  <p>
+                    Development of an MRI-compatible robotic positioning system for image-guided
+                    spinal injections, using piezoelectric actuation and image-based localization.
+                  </p>
+                  <div class="chips">
+                    <span class="kind">Poster</span>
+                    <span class="kind">4 papers</span>
+                  </div>
                 </div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-swarm-robots.html" data-g="Field robotics">
-              <div class="pic">
-                <img src="assets/img/engineering/e-swarm.jpg" alt="Swarm robotics test bed" loading="lazy" />
-              </div>
-              <div class="tx">
-                <span class="where">Michigan State University · Summer 2018</span>
-                <h3>Swarm robotics test bed</h3>
-                <p>
-                  Development of a networked mobile robotic platform for experimental research in
-                  multi-robot coordination and coverage control.
-                </p>
-                <div class="chips"><span class="kind">Poster</span></div>
-              </div>
-            </a>
+              </a>
+              <a class="proj" href="#project-super-resolution" data-proj="super-resolution" data-g="Medical robotics">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-superres.jpg"
+                    alt="Multi-image super resolution in MRI"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">
+                    Georgia Tech, Bio-Robotics and Human Modeling Lab · 2019–2021
+                  </span>
+                  <h3>Multi-image super resolution in MRI</h3>
+                  <p>
+                    An image enhancement method that exploits the robot&#x27;s precise motion to
+                    reconstruct higher-resolution MRI images and improve robotic positioning.
+                  </p>
+                  <div class="chips"><span class="kind">2 papers</span></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-implant-safety" data-proj="implant-safety" data-g="Medical robotics">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-implant.jpg"
+                    alt="Medical implant safety testing in MRI"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">
+                    Georgia Tech, Bio-Robotics and Human Modeling Lab · 2022–2024
+                  </span>
+                  <h3>Medical implant safety testing in MRI</h3>
+                  <p>
+                    Development of an MRI-compatible robotic system for spatial characterization of
+                    radiofrequency-induced heating around medical implants.
+                  </p>
+                  <div class="chips"><span class="kind">1 paper</span></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-accuracy-rig" data-proj="accuracy-rig" data-g="Medical robotics">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-camera.jpg"
+                    alt="Benchtop accuracy test rig"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">
+                    Georgia Tech, Bio-Robotics and Human Modeling Lab · 2019–2024
+                  </span>
+                  <h3>Benchtop accuracy test rig</h3>
+                  <p>
+                    Design and implementation of an experimental measurement system for characterizing
+                    the positioning performance of a robotic needle-guidance mechanism.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-surgical-vr" data-proj="surgical-vr" data-g="Medical robotics">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-vr.jpg"
+                    alt="Surgical planning in virtual reality"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">
+                    Georgia Tech, Bio-Robotics and Human Modeling Lab · 2022–2023
+                  </span>
+                  <h3>Surgical planning in virtual reality</h3>
+                  <p>
+                    Development of a virtual reality interface for three-dimensional visualization of
+                    MRI data and surgical target planning.
+                  </p>
+                  <div class="chips"><span class="kind">1 paper</span></div>
+                </div>
+              </a>
+            </div>
           </div>
-        </section>
-        <section class="section" aria-label="Product design">
-          <div class="head"><h2>Product design</h2></div>
-          <div class="pgrid">
-            <a class="proj" href="project-pages/project-hand-prosthesis.html" data-g="Product design">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-prosthesis.jpg"
-                  alt="Low-cost modular hand prosthesis"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">FIU Senior Design · 2018–2019</span>
-                <h3>Low-cost modular hand prosthesis</h3>
-                <p>
-                  Design and prototyping of an affordable, modular finger prosthesis for individuals
-                  with partial hand amputations.
-                </p>
-                <div class="chips"></div>
-              </div>
-            </a>
-            <a class="proj" href="project-pages/project-pneumatic-muscle.html" data-g="Product design">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-pneumatic.jpg"
-                  alt="Pneumatic muscle system"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">FIU MAIDROC Lab · 2017–2019</span>
-                <h3>Pneumatic muscle system</h3>
-                <p>
-                  Development and control of pneumatic actuators inspired by the contraction and
-                  movement of human musculature.
-                </p>
-                <div class="chips"></div>
-              </div>
-            </a>
-            <!-- Hidden until the project details are written: remove these comment marks to show it again.
-            <a class="proj" href="project-pages/project-cannulation.html" data-g="Product design">
-              <div class="pic">
-                <img
-                  src="assets/img/engineering/e-vacd.jpg"
-                  alt="Vacuum-assisted cannulation device"
-                  loading="lazy"
-                />
-              </div>
-              <div class="tx">
-                <span class="where">Research project</span>
-                <h3>Vacuum-assisted cannulation device</h3>
-                <p>Details to add.</p>
-                <div class="chips"></div>
-              </div>
-            </a>
-            -->
+          <div class="pgroup">
+            <h3 class="ghead">Human–robot interaction</h3>
+            <div class="pgrid">
+              <a class="proj" href="#project-social-robot" data-proj="social-robot" data-g="Human–robot interaction">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-emotion.jpg"
+                    alt="Emotion estimation for a social robot"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">Honda Research Institute Japan · 2022–2023</span>
+                  <h3>Emotion estimation for a social robot</h3>
+                  <p>
+                    Integration of physiological sensing and classification methods into Haru, a
+                    social robotic platform, to investigate how physiological feedback can inform
+                    robot behavior.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-haptic-vr" data-proj="haptic-vr" data-g="Human–robot interaction">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-haptic.jpg"
+                    alt="Haptic weight in virtual reality"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">Tohoku University, System Robotics Lab · Summer 2019</span>
+                  <h3>Haptic weight in virtual reality</h3>
+                  <p>
+                    Development of a wearable vibrotactile feedback device to investigate the
+                    perception of object weight in virtual environments.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-realworks" data-proj="realworks" data-g="Human–robot interaction">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-realworks.jpg"
+                    alt="RealWorks: AR furniture"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">Florida International University · Feb 2017</span>
+                  <h3>RealWorks: AR furniture</h3>
+                  <p>
+                    An augmented reality application for visualizing and manipulating virtual
+                    furniture within physical environments using gesture-based interaction.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+            </div>
           </div>
-        </section>
-        <section class="section" aria-labelledby="sp">
-          <div class="head">
-            <h2 id="sp">Selected publications</h2>
-            <a class="go" href="publications.html">All publications →</a>
+          <div class="pgroup">
+            <h3 class="ghead">Field robotics</h3>
+            <div class="pgrid">
+              <a class="proj" href="#project-pipe-crawler" data-proj="pipe-crawler" data-g="Field robotics">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-crawler.jpg"
+                    alt="Pipe-crawling inspection robot"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">FIU Applied Research Center · 2018–2019</span>
+                  <h3>Pipe-crawling inspection robot</h3>
+                  <p>
+                    Development of a biologically inspired robotic crawler for the inspection of
+                    small-diameter superheater tubes in fossil fuel power plants.
+                  </p>
+                  <div class="chips">
+                    <span class="kind">Poster</span>
+                    <span class="kind">1 paper</span>
+                  </div>
+                </div>
+              </a>
+              <a class="proj" href="#project-swarm-robots" data-proj="swarm-robots" data-g="Field robotics">
+                <div class="pic">
+                  <img src="assets/img/engineering/e-swarm.jpg" alt="Swarm robotics test bed" loading="lazy" />
+                </div>
+                <div class="tx">
+                  <span class="where">Michigan State University · Summer 2018</span>
+                  <h3>Swarm robotics test bed</h3>
+                  <p>
+                    Development of a networked mobile robotic platform for experimental research in
+                    multi-robot coordination and coverage control.
+                  </p>
+                  <div class="chips"><span class="kind">Poster</span></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-southeastcon" data-proj="southeastcon" data-g="Field robotics">
+                <div class="pic"><span class="noimg" aria-hidden="true"></span></div>
+                <div class="tx">
+                  <span class="where">Florida International University · 2017</span>
+                  <h3>IEEE SoutheastCon robot</h3>
+                  <p>
+                    Design of a robotic sensing mechanism for identifying electronic components during
+                    an autonomous robotics competition.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+            </div>
           </div>
-          <div class="spub">
-            <a class="glass" href="publications.html#sii24">
-              <img src="assets/img/engineering/e-sii.jpg" alt="" />
-              <div>
-                <b>
-                  MRI Compatible Robotic Dosimeter System for Safety Assessment of Medical Implants
-                </b>
-                <span>
-                  2024 IEEE/SICE International Symposium on System Integration (SII) · 2024
-                </span>
-              </div>
-            </a>
-            <a class="glass" href="publications.html#jmrr21">
-              <img src="assets/img/engineering/e-srprocess.jpg" alt="" />
-              <div>
-                <b>
-                  Super Resolution for Improved Positioning of an MRI-Guided Spinal Cellular
-                  Injection Robot
-                </b>
-                <span>Journal of Medical Robotics Research · 2021</span>
-              </div>
-            </a>
-            <a class="glass" href="publications.html#ismr20">
-              <img src="assets/img/engineering/e-autospine-rep.jpg" alt="" />
-              <div>
-                <b>Resolution-Enhanced MRI-Guided Navigation of Spinal Cellular Injection Robot</b>
-                <span>2020 International Symposium on Medical Robotics (ISMR) · 2020</span>
-              </div>
-            </a>
+          <div class="pgroup">
+            <h3 class="ghead">Product design</h3>
+            <div class="pgrid">
+              <a class="proj" href="#project-hand-prosthesis" data-proj="hand-prosthesis" data-g="Product design">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-prosthesis.jpg"
+                    alt="Low-cost modular hand prosthesis"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">FIU Senior Design · 2018–2019</span>
+                  <h3>Low-cost modular hand prosthesis</h3>
+                  <p>
+                    Design and prototyping of an affordable, modular finger prosthesis for individuals
+                    with partial hand amputations.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+              <a class="proj" href="#project-pneumatic-muscle" data-proj="pneumatic-muscle" data-g="Product design">
+                <div class="pic">
+                  <img
+                    src="assets/img/engineering/e-pneumatic.jpg"
+                    alt="Pneumatic muscle system"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tx">
+                  <span class="where">FIU MAIDROC Lab · 2017–2019</span>
+                  <h3>Pneumatic muscle system</h3>
+                  <p>
+                    Development and control of pneumatic actuators inspired by the contraction and
+                    movement of human musculature.
+                  </p>
+                  <div class="chips"></div>
+                </div>
+              </a>
+            </div>
           </div>
         </section>
 
-        <section class="section" aria-labelledby="ex">
+        <section class="section" id="experience" aria-labelledby="ex">
           <div class="head"><h2 id="ex">Experience</h2></div>
           <div class="cols">
             <div class="glass">
@@ -473,7 +448,7 @@
                   <b>Oral presentations</b>
                   <span>· IEEE SII 2024, ISMR 2020</span>
                 </li>
-                <li><a href="publications.html#talks">All 11 talks and posters →</a></li>
+                <li><a href="#talks">All talks and posters ↓</a></li>
               </ul>
             </div>
             <div class="glass">
@@ -561,6 +536,968 @@
             </div>
           </div>
         </section>
+
+        <section class="section" id="publications" aria-labelledby="pb">
+          <div class="head">
+            <h2 id="pb">Publications</h2>
+            <a
+              class="pill glass"
+              href="https://scholar.google.com/citations?user=UndZf9cAAAAJ&amp;hl=en"
+              target="_blank"
+              rel="noopener"
+            >
+              Google Scholar ↗
+            </a>
+          </div>
+          <p class="intro">
+            Research publications, intellectual property, and academic presentations from my work in
+            robotics, medical imaging, and robotic inspection.
+          </p>
+        </section>
+        <section class="plist" aria-label="Publications">
+          <article class="pub glass" id="sii24">
+            <div class="th">
+              <img src="assets/img/engineering/e-sii.jpg" alt="Figure from the paper" loading="lazy" />
+              <span class="yr">2024</span>
+            </div>
+            <div class="bd">
+              <div class="chips">
+                <span class="kind">Conference</span>
+                <span class="kind first">First author</span>
+              </div>
+              <h3>
+                MRI Compatible Robotic Dosimeter System for Safety Assessment of Medical Implants
+              </h3>
+              <p class="sum">
+                A robot that steers a temperature sensor through tissue-like gel inside the scanner,
+                so implant heating during MRI can be mapped without a person in the loop.
+              </p>
+              <p class="venue">
+                2024 IEEE/SICE International Symposium on System Integration (SII), pp. 25–29
+              </p>
+              <p class="au">
+                <b>D. E. Martinez</b>, H. A. Nieves-Vazquez, Y. S. Yaras, A. Khotimsky, B. Skowronski, L. Bradley, J.
+                Oshinski, F. L. Degertekin, J. Ueda
+              </p>
+              <div class="chips">
+                <a class="pill solid" href="https://ieeexplore.ieee.org/abstract/document/10417364" target="_blank" rel="noopener">
+                  Read it ↗
+                </a>
+                <a
+                  class="pill glass"
+                  href="assets/papers/MRI_Compatible_Robotic_Dosimeter_System_for_Safety_Assessment_of_Medical_Implants.pdf" target="_blank" rel="noopener"
+                >
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="pub glass" id="sii23">
+            <div class="th">
+              <img src="assets/img/engineering/e-vrflow2.jpg" alt="Figure from the paper" loading="lazy" />
+              <span class="yr">2023</span>
+            </div>
+            <div class="bd">
+              <div class="chips"><span class="kind">Conference</span></div>
+              <h3>A Virtual Reality Guidance System for a Precise MRI Injection Robot</h3>
+              <p class="sum">
+                Lets a clinician pick injection targets in a 3D virtual view of the MRI data instead
+                of on flat image slices.
+              </p>
+              <p class="venue">
+                2023 IEEE/SICE International Symposium on System Integration (SII), pp. 1–6
+              </p>
+              <p class="au">
+                W. Meinhold, H. A. Nieves-Vazquez,
+                <b>D. E. Martinez</b>, J. Lee, S. Li, J. Ueda, A.-P. Hu
+              </p>
+              <div class="chips">
+                <a class="pill solid" href="https://ieeexplore.ieee.org/abstract/document/10039442" target="_blank" rel="noopener">
+                  Read it ↗
+                </a>
+                <a
+                  class="pill glass"
+                  href="assets/papers/A_Virtual_Reality_Guidance_System_for_a_Precise_MRI_Injection_Robot.pdf" target="_blank" rel="noopener"
+                >
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="pub glass" id="patent">
+            <div class="th">
+              <img src="assets/img/engineering/e-autospine-bw.jpg" alt="Figure from the paper" loading="lazy" />
+              <span class="yr">2022</span>
+            </div>
+            <div class="bd">
+              <div class="chips"><span class="kind">Patent</span></div>
+              <h3>Systems and Methods for Magnetic Resonance Imaging Guided Robotics</h3>
+              <p class="sum">
+                The MRI-compatible robot: two parallel planar stages that hold and steer a surgical
+                tool, tracked by fiducial markers.
+              </p>
+              <p class="venue">U.S. Patent Application 17/404,619 (US20220047334A1)</p>
+              <p class="au">
+                W. Meinhold, A.-P. Hu, J. Oshinski, J. Ueda,
+                <b>D. E. Martinez</b>
+              </p>
+              <div class="chips">
+                <a class="pill solid" href="https://patents.google.com/patent/US20220047334A1/en" target="_blank" rel="noopener">
+                  Read it ↗
+                </a>
+                <a class="pill glass" href="assets/papers/US20220047334A1.pdf" target="_blank" rel="noopener">PDF ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="pub glass" id="me21">
+            <div class="th">
+              <img src="assets/img/engineering/e-crawler-pub.jpg" alt="Figure from the paper" loading="lazy" />
+              <span class="yr">2021</span>
+            </div>
+            <div class="bd">
+              <div class="chips"><span class="kind">Journal</span></div>
+              <h3>
+                Development of an Innovative Inspection Tool for Superheater Tubes in Fossil Fuel
+                Power Plants
+              </h3>
+              <p class="sum">
+                A crawling robot that travels inside small, coiled boiler tubes so they can be
+                inspected without cutting them out.
+              </p>
+              <p class="venue">Materials Evaluation, vol. 79, no. 7</p>
+              <p class="au">
+                C. Lara, J. Villamil, A. Abrahao, A. Aravelli, G. Daldegan, S. Sarker,
+                <b>D. Martinez</b>, D. McDaniel
+              </p>
+              <div class="chips">
+                <a class="pill solid" href="https://www.osti.gov/biblio/1989838" target="_blank" rel="noopener">Read it ↗</a>
+                <a
+                  class="pill glass"
+                  href="assets/papers/Development_of_an_Innovative_Inspection_Tool_for_Superheater_Tubes_in_Fossil_Fuel_Power_Plants.pdf" target="_blank" rel="noopener"
+                >
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="pub glass" id="jmrr21">
+            <div class="th">
+              <img src="assets/img/engineering/e-srprocess.jpg" alt="Figure from the paper" loading="lazy" />
+              <span class="yr">2021</span>
+            </div>
+            <div class="bd">
+              <div class="chips">
+                <span class="kind">Journal</span>
+                <span class="kind first">First author</span>
+              </div>
+              <h3>
+                Super Resolution for Improved Positioning of an MRI-Guided Spinal Cellular Injection
+                Robot
+              </h3>
+              <p class="sum">
+                Combines several slightly shifted MRI scans into one sharper image, so the robot can
+                aim more precisely than the scanner can normally see.
+              </p>
+              <p class="venue">Journal of Medical Robotics Research</p>
+              <p class="au">
+                <b>D. E. Martinez</b>, W. Meinhold, J. Oshinski, A.-P. Hu, J. Ueda
+              </p>
+              <div class="chips">
+                <a
+                  class="pill solid"
+                  href="https://www.worldscientific.com/doi/abs/10.1142/S2424905X2140002X" target="_blank" rel="noopener"
+                >
+                  Read it ↗
+                </a>
+                <a
+                  class="pill glass"
+                  href="assets/papers/Super_Resolution_for_Improved_Positioning_of_an_MRI-Guided_Spinal_Cellular_Injection_Robot.pdf" target="_blank" rel="noopener"
+                >
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="pub glass" id="tbme21">
+            <div class="th">
+              <img src="assets/img/engineering/e-mriprocess.jpg" alt="Figure from the paper" loading="lazy" />
+              <span class="yr">2021</span>
+            </div>
+            <div class="bd">
+              <div class="chips"><span class="kind">Journal</span></div>
+              <h3>
+                A Direct Drive Parallel Plane Piezoelectric Needle Positioning Robot for MRI Guided
+                Intraspinal Injection
+              </h3>
+              <p class="sum">
+                The design of the piezo-driven needle robot and how it performs inside the scanner.
+              </p>
+              <p class="venue">
+                IEEE Transactions on Biomedical Engineering, vol. 68, no. 3, pp. 807–814
+              </p>
+              <p class="au">
+                W. Meinhold,
+                <b>D. E. Martinez</b>, J. Oshinski, A.-P. Hu, J. Ueda
+              </p>
+              <div class="chips">
+                <a class="pill solid" href="https://ieeexplore.ieee.org/abstract/document/9184133" target="_blank" rel="noopener">
+                  Read it ↗
+                </a>
+                <a
+                  class="pill glass"
+                  href="assets/papers/A_Direct_Drive_Parallel_Plane_Piezoelectric_Needle_Positioning_Robot_for_MRI_Guided_Intraspinal_Injection.pdf" target="_blank" rel="noopener"
+                >
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="pub glass" id="ismr20">
+            <div class="th">
+              <img
+                src="assets/img/engineering/e-autospine-rep.jpg"
+                alt="Figure from the paper"
+                loading="lazy"
+              />
+              <span class="yr">2020</span>
+            </div>
+            <div class="bd">
+              <div class="chips">
+                <span class="kind">Conference</span>
+                <span class="kind first">First author</span>
+              </div>
+              <h3>Resolution-Enhanced MRI-Guided Navigation of Spinal Cellular Injection Robot</h3>
+              <p class="sum">
+                First demonstration of steering the robot beyond the resolution of the MRI, using
+                the robot&#x27;s own fine motion to enhance the image.
+              </p>
+              <p class="venue">
+                2020 International Symposium on Medical Robotics (ISMR), pp. 83–88
+              </p>
+              <p class="au">
+                <b>D. E. Martinez</b>, W. Meinhold, J. Oshinski, A.-P. Hu, J. Ueda
+              </p>
+              <div class="chips">
+                <a class="pill solid" href="https://ieeexplore.ieee.org/abstract/document/9312926" target="_blank" rel="noopener">
+                  Read it ↗
+                </a>
+                <a
+                  class="pill glass"
+                  href="assets/papers/Resolution_Enhanced_MRI_Guided_Navigation_of_Spinal_Cellular_Injection_Robot.pdf" target="_blank" rel="noopener"
+                >
+                  PDF ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="section" id="talks" aria-labelledby="tk">
+          <div class="head"><h2 id="tk">Talks and posters</h2></div>
+          <div class="panel glass talks">
+            <div class="talk">
+              <span class="d">Jan 2024</span>
+              <div class="b">
+                <b>IEEE/SICE International Symposium on System Integration (SII)</b>
+                <span>
+                  MRI Compatible Robotic Dosimeter System for Safety Assessment of Medical Implants
+                </span>
+              </div>
+              <span class="k">Oral presentation</span>
+            </div>
+            <div class="talk">
+              <span class="d">Nov 2023</span>
+              <div class="b">
+                <b>Georgia Tech IRIM Fall Research Symposium</b>
+                <span>
+                  High Precision Robotic Positioning Device for use in MRI for Medical Applications
+                </span>
+              </div>
+              <span class="k">Poster</span>
+            </div>
+            <div class="talk">
+              <span class="d">Mar 2021</span>
+              <div class="b">
+                <b>Kobe University, Robotics in Medicine Lecture Series</b>
+                <span>AutoSPINE: High-Precision MRI-guided Direct Cell Injection Robot</span>
+              </div>
+              <span class="k">Invited lecture</span>
+            </div>
+            <div class="talk">
+              <span class="d">Nov 2020</span>
+              <div class="b">
+                <b>International Symposium on Medical Robotics (ISMR)</b>
+                <span>
+                  Resolution-Enhanced MRI-Guided Navigation of Spinal Cellular Injection Robot
+                </span>
+              </div>
+              <span class="k">Oral presentation</span>
+            </div>
+            <div class="talk">
+              <span class="d">Oct 2020</span>
+              <div class="b">
+                <b>Hiroshima University, Invited Technical Seminar</b>
+                <span>High-Precision MRI-guided Direct Cell Injection Robot</span>
+              </div>
+              <span class="k">Invited seminar</span>
+            </div>
+            <div class="talk">
+              <span class="d">Apr 2019</span>
+              <div class="b">
+                <b>FIU Senior Design Project Showcase</b>
+                <span>Low Cost Modular Hand Prosthesis</span>
+              </div>
+              <span class="k">Poster</span>
+            </div>
+            <div class="talk">
+              <span class="d">Apr 2019</span>
+              <div class="b">
+                <b>DOE NETL Annual Project Review Meeting</b>
+                <span>
+                  Development of a Pipe Crawler Inspection Tool for Fossil Energy Power Plants
+                </span>
+              </div>
+              <span class="k">Poster</span>
+            </div>
+            <div class="talk">
+              <span class="d">Nov 2018</span>
+              <div class="b">
+                <b>FIU Senior Design Project Showcase</b>
+                <span>Low Cost Modular Hand Prosthesis</span>
+              </div>
+              <span class="k">Poster</span>
+            </div>
+            <div class="talk">
+              <span class="d">Oct 2018</span>
+              <div class="b">
+                <b>FIU McNair Scholars Research Conference</b>
+                <span>Development of in vivo Programmable Robotic Swarms</span>
+              </div>
+              <span class="k">Oral and poster</span>
+            </div>
+            <div class="talk">
+              <span class="d">Sep 2018</span>
+              <div class="b">
+                <b>FIU McNair Scientific Research Symposium</b>
+                <span>Development of in vivo Programmable Robotic Swarms</span>
+              </div>
+              <span class="k">Poster</span>
+            </div>
+            <div class="talk">
+              <span class="d">Jul 2018</span>
+              <div class="b">
+                <b>Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE)</b>
+                <span>Development of in vivo Programmable Robotic Swarms</span>
+              </div>
+              <span class="k">Oral and poster</span>
+            </div>
+          </div>
+        </section>
+
+        <!--
+          Project details shown in the pop-out view when a project card is clicked.
+          Each <template id="project-..."> matches a card's data-proj. Edit the text here.
+        -->
+        <template id="project-mri-injection-robot">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>
+                  Designed a piezoelectrically driven, four-degree-of-freedom needle-guidance robot
+                  for operation inside an MRI scanner.
+                </li>
+                <li>
+                  Built image-guided control so the robot finds itself and the target in the MRI
+                  images.
+                </li>
+                <li>
+                  Thesis: Image Guided High Precision Robotic Positioning in MRI for Medical
+                  Applications.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-autospine-overview.jpg"
+                  alt="Why it is hard: the MRI restricts materials, actuators and sensors, and the bore is tight."
+                  loading="lazy"
+                />
+                <figcaption>
+                  Why it is hard: the MRI restricts materials, actuators and sensors, and the bore is
+                  tight.
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="assets/img/engineering/e-autospine-bw.jpg"
+                  alt="Patent drawing of the two-stage robot."
+                  loading="lazy"
+                />
+                <figcaption>Patent drawing of the two-stage robot.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="assets/img/engineering/e-autospine-rep.jpg"
+                  alt="Repeatability test results."
+                  loading="lazy"
+                />
+                <figcaption>Repeatability test results.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Poster</h3>
+            <a
+              class="poster glass"
+              href="assets/img/engineering/e-poster-autospine.jpg"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/img/engineering/e-poster-autospine.jpg"
+                alt="Research poster: High Precision Robotic Positioning Device for use in MRI · IRIM Fall Research Symposium 2023"
+                loading="lazy"
+              />
+              <div>
+                <b class="text-lg">High Precision Robotic Positioning Device for use in MRI</b>
+                <span class="muted">IRIM Fall Research Symposium 2023</span>
+                <span class="pill solid self-start">Open full size ↗</span>
+              </div>
+            </a>
+          </section>
+          <section class="psec">
+            <h3>Papers</h3>
+            <div class="spub">
+              <a class="glass" href="#tbme21">
+                <img src="assets/img/engineering/e-mriprocess.jpg" alt="" />
+                <div>
+                  <b>
+                    A Direct Drive Parallel Plane Piezoelectric Needle Positioning Robot for MRI
+                    Guided Intraspinal Injection
+                  </b>
+                  <span>IEEE Transactions on Biomedical Engineering · 2021</span>
+                </div>
+              </a>
+              <a class="glass" href="#jmrr21">
+                <img src="assets/img/engineering/e-srprocess.jpg" alt="" />
+                <div>
+                  <b>
+                    Super Resolution for Improved Positioning of an MRI-Guided Spinal Cellular
+                    Injection Robot
+                  </b>
+                  <span>Journal of Medical Robotics Research · 2021</span>
+                </div>
+              </a>
+              <a class="glass" href="#ismr20">
+                <img src="assets/img/engineering/e-autospine-rep.jpg" alt="" />
+                <div>
+                  <b>Resolution-Enhanced MRI-Guided Navigation of Spinal Cellular Injection Robot</b>
+                  <span>2020 International Symposium on Medical Robotics (ISMR) · 2020</span>
+                </div>
+              </a>
+              <a class="glass" href="#patent">
+                <img src="assets/img/engineering/e-autospine-bw.jpg" alt="" />
+                <div>
+                  <b>Systems and Methods for Magnetic Resonance Imaging Guided Robotics</b>
+                  <span>U.S. Patent Application 17/404 · 2022</span>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Presented at</h3>
+            <div class="talks">
+              <div class="talk">
+                <span class="d">Mar 2021</span>
+                <div class="b">
+                  <b>Kobe University, Robotics in Medicine Lecture Series</b>
+                  <span>AutoSPINE: High-Precision MRI-guided Direct Cell Injection Robot</span>
+                </div>
+                <span class="k">Invited lecture</span>
+              </div>
+              <div class="talk">
+                <span class="d">Oct 2020</span>
+                <div class="b">
+                  <b>Hiroshima University, Invited Technical Seminar</b>
+                  <span>High-Precision MRI-guided Direct Cell Injection Robot</span>
+                </div>
+                <span class="k">Invited seminar</span>
+              </div>
+            </div>
+          </section>
+        </template>
+        <template id="project-super-resolution">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>
+                  Developed a method that uses the robot&#x27;s motion to create sub-pixel shifts,
+                  then reconstructs a higher-resolution image with super-resolution algorithms.
+                </li>
+                <li>
+                  Used the enhanced images to steer the needle beyond the native MRI resolution.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-srprocess.jpg"
+                  alt="From several low-resolution scans to one super-resolved image."
+                  loading="lazy"
+                />
+                <figcaption>
+                  From several low-resolution scans to one super-resolved image.
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Papers</h3>
+            <div class="spub">
+              <a class="glass" href="#jmrr21">
+                <img src="assets/img/engineering/e-srprocess.jpg" alt="" />
+                <div>
+                  <b>
+                    Super Resolution for Improved Positioning of an MRI-Guided Spinal Cellular
+                    Injection Robot
+                  </b>
+                  <span>Journal of Medical Robotics Research · 2021</span>
+                </div>
+              </a>
+              <a class="glass" href="#ismr20">
+                <img src="assets/img/engineering/e-autospine-rep.jpg" alt="" />
+                <div>
+                  <b>Resolution-Enhanced MRI-Guided Navigation of Spinal Cellular Injection Robot</b>
+                  <span>2020 International Symposium on Medical Robotics (ISMR) · 2020</span>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Presented at</h3>
+            <div class="talks">
+              <div class="talk">
+                <span class="d">Nov 2020</span>
+                <div class="b">
+                  <b>International Symposium on Medical Robotics (ISMR)</b>
+                  <span>
+                    Resolution-Enhanced MRI-Guided Navigation of Spinal Cellular Injection Robot
+                  </span>
+                </div>
+                <span class="k">Oral presentation</span>
+              </div>
+            </div>
+          </section>
+        </template>
+        <template id="project-implant-safety">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>
+                  Established a new method for measuring radiofrequency-induced heating of implants by
+                  moving an acousto-optic sensor through an ASTM-standard gel that mimics human
+                  tissue.
+                </li>
+                <li>
+                  Characterized the gel mechanically to compensate for resistance as the sensor moves.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-sii.jpg"
+                  alt="How the system works, from imaging to the heat map."
+                  loading="lazy"
+                />
+                <figcaption>How the system works, from imaging to the heat map.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Papers</h3>
+            <div class="spub">
+              <a class="glass" href="#sii24">
+                <img src="assets/img/engineering/e-sii.jpg" alt="" />
+                <div>
+                  <b>
+                    MRI Compatible Robotic Dosimeter System for Safety Assessment of Medical Implants
+                  </b>
+                  <span>
+                    2024 IEEE/SICE International Symposium on System Integration (SII) · 2024
+                  </span>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Presented at</h3>
+            <div class="talks">
+              <div class="talk">
+                <span class="d">Jan 2024</span>
+                <div class="b">
+                  <b>IEEE/SICE International Symposium on System Integration (SII)</b>
+                  <span>
+                    MRI Compatible Robotic Dosimeter System for Safety Assessment of Medical Implants
+                  </span>
+                </div>
+                <span class="k">Oral presentation</span>
+              </div>
+            </div>
+          </section>
+        </template>
+        <template id="project-accuracy-rig">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>
+                  Experimentally characterized positioning performance using position-sensitive
+                  devices.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-camera-rig.jpg"
+                  alt="The rig: cameras top and bottom, position sensors, and the robot in the middle."
+                  loading="lazy"
+                />
+                <figcaption>
+                  The rig: cameras top and bottom, position sensors, and the robot in the middle.
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        </template>
+        <template id="project-surgical-vr">
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-vrflow2.jpg"
+                  alt="Views inside the VR planning tool."
+                  loading="lazy"
+                />
+                <figcaption>Views inside the VR planning tool.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Papers</h3>
+            <div class="spub">
+              <a class="glass" href="#sii23">
+                <img src="assets/img/engineering/e-vrflow2.jpg" alt="" />
+                <div>
+                  <b>A Virtual Reality Guidance System for a Precise MRI Injection Robot</b>
+                  <span>
+                    2023 IEEE/SICE International Symposium on System Integration (SII) · 2023
+                  </span>
+                </div>
+              </a>
+            </div>
+          </section>
+        </template>
+        <template id="project-social-robot">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>
+                  Integrated a non-invasive wrist sensor and a classification model into the robot to
+                  stream and estimate the user&#x27;s physiological state live, as feedback for its
+                  behavior.
+                </li>
+                <li>
+                  Worked with researchers internationally to propose design changes that fixed
+                  mechanical issues.
+                </li>
+              </ul>
+            </div>
+          </section>
+        </template>
+        <template id="project-haptic-vr">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>Designed the vibrational haptic feedback device.</li>
+                <li>
+                  Scripted C# physics so users could handle models with hand gestures read by a Leap
+                  Motion sensor.
+                </li>
+              </ul>
+            </div>
+          </section>
+        </template>
+        <template id="project-realworks">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>Modeled the furniture in SolidWorks and brought it into Unity for AR.</li>
+                <li>
+                  Scripted C# physics for picking up and moving models with hand gestures read by a
+                  Leap Motion sensor.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-realworks-2.jpg"
+                  alt="Testing the experience."
+                  loading="lazy"
+                />
+                <figcaption>Testing the experience.</figcaption>
+              </figure>
+            </div>
+          </section>
+        </template>
+        <template id="project-pipe-crawler">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>Designed the peristaltic crawler and 3D-printed its parts.</li>
+                <li>Integrated sensors, microcontrollers and motors into a working prototype.</li>
+                <li>
+                  Optimized pulling force to overcome tether friction across several 180-degree bends.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img src="assets/img/engineering/e-crawler-hero.jpg" alt="The crawler modules." loading="lazy" />
+                <figcaption>The crawler modules.</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="assets/img/engineering/e-crawler-pub.jpg"
+                  alt="How it travels through a superheater tube bundle."
+                  loading="lazy"
+                />
+                <figcaption>How it travels through a superheater tube bundle.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Poster</h3>
+            <a
+              class="poster glass"
+              href="assets/img/engineering/e-poster-crawler.jpg"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/img/engineering/e-poster-crawler.jpg"
+                alt="Research poster: Development of a Pipe Crawler Inspection Tool · DOE NETL Annual Review 2019"
+                loading="lazy"
+              />
+              <div>
+                <b class="text-lg">Development of a Pipe Crawler Inspection Tool</b>
+                <span class="muted">DOE NETL Annual Review 2019</span>
+                <span class="pill solid self-start">Open full size ↗</span>
+              </div>
+            </a>
+          </section>
+          <section class="psec">
+            <h3>Papers</h3>
+            <div class="spub">
+              <a class="glass" href="#me21">
+                <img src="assets/img/engineering/e-crawler-pub.jpg" alt="" />
+                <div>
+                  <b>
+                    Development of an Innovative Inspection Tool for Superheater Tubes in Fossil Fuel
+                    Power Plants
+                  </b>
+                  <span>Materials Evaluation · 2021</span>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Presented at</h3>
+            <div class="talks">
+              <div class="talk">
+                <span class="d">Apr 2019</span>
+                <div class="b">
+                  <b>DOE NETL Annual Project Review Meeting</b>
+                  <span>
+                    Development of a Pipe Crawler Inspection Tool for Fossil Energy Power Plants
+                  </span>
+                </div>
+                <span class="k">Poster</span>
+              </div>
+            </div>
+          </section>
+        </template>
+        <template id="project-swarm-robots">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>Designed and built Wi-Fi enabled differential-drive robots.</li>
+                <li>
+                  Connected ESP8266 Wi-Fi modules to Arduinos and ran a coverage-control algorithm in
+                  MATLAB, using a VICON overhead camera system to track the robots.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img src="assets/img/engineering/e-swarm-2.jpg" alt="The swarm." loading="lazy" />
+                <figcaption>The swarm.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Poster</h3>
+            <a
+              class="poster glass"
+              href="assets/img/engineering/e-poster-swarm.jpg"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/img/engineering/e-poster-swarm.jpg"
+                alt="Research poster: Development of in vivo Programmable Robotic Swarms · Mid-SURE and McNair 2018"
+                loading="lazy"
+              />
+              <div>
+                <b class="text-lg">Development of in vivo Programmable Robotic Swarms</b>
+                <span class="muted">Mid-SURE and McNair 2018</span>
+                <span class="pill solid self-start">Open full size ↗</span>
+              </div>
+            </a>
+          </section>
+          <section class="psec">
+            <h3>Presented at</h3>
+            <div class="talks">
+              <div class="talk">
+                <span class="d">Oct 2018</span>
+                <div class="b">
+                  <b>FIU McNair Scholars Research Conference</b>
+                  <span>Development of in vivo Programmable Robotic Swarms</span>
+                </div>
+                <span class="k">Oral and poster</span>
+              </div>
+              <div class="talk">
+                <span class="d">Sep 2018</span>
+                <div class="b">
+                  <b>FIU McNair Scientific Research Symposium</b>
+                  <span>Development of in vivo Programmable Robotic Swarms</span>
+                </div>
+                <span class="k">Poster</span>
+              </div>
+              <div class="talk">
+                <span class="d">Jul 2018</span>
+                <div class="b">
+                  <b>Mid-Michigan Symposium for Undergraduate Research Experiences (Mid-SURE)</b>
+                  <span>Development of in vivo Programmable Robotic Swarms</span>
+                </div>
+                <span class="k">Oral and poster</span>
+              </div>
+            </div>
+          </section>
+        </template>
+        <template id="project-southeastcon">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>
+                  Built the probes into spring-loaded retracting mechanisms to absorb navigation
+                  errors.
+                </li>
+              </ul>
+            </div>
+          </section>
+        </template>
+        <template id="project-hand-prosthesis">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>Led a team of four engineers to design and manufacture the fingers.</li>
+                <li>Modeled the prosthesis to fit different amputations and hand sizes.</li>
+                <li>Outstanding Senior Design Proposal award.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Images</h3>
+            <div class="gal">
+              <figure>
+                <img
+                  src="assets/img/engineering/e-prosthesis-print.jpg"
+                  alt="Preparing the parts for 3D printing."
+                  loading="lazy"
+                />
+                <figcaption>Preparing the parts for 3D printing.</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section class="psec">
+            <h3>Presented at</h3>
+            <div class="talks">
+              <div class="talk">
+                <span class="d">Apr 2019</span>
+                <div class="b">
+                  <b>FIU Senior Design Project Showcase</b>
+                  <span>Low Cost Modular Hand Prosthesis</span>
+                </div>
+                <span class="k">Poster</span>
+              </div>
+              <div class="talk">
+                <span class="d">Nov 2018</span>
+                <div class="b">
+                  <b>FIU Senior Design Project Showcase</b>
+                  <span>Low Cost Modular Hand Prosthesis</span>
+                </div>
+                <span class="k">Poster</span>
+              </div>
+            </div>
+          </section>
+        </template>
+        <template id="project-pneumatic-muscle">
+          <section class="psec">
+            <div class="did">
+              <h3>What I did</h3>
+              <ul>
+                <li>Prototyped the pressurized actuators.</li>
+                <li>Controlled solenoid valves with transistors to regulate air flow.</li>
+              </ul>
+            </div>
+          </section>
+        </template>
       </main>
     </div>
     <footer>
@@ -571,14 +1508,13 @@
           <a href="paintings.html">Paintings</a>
           <a href="photography.html">Photography</a>
           <a href="journal.html">Journal</a>
+          <a href="blog.html">Chronicles</a>
           <a href="library.html">Library</a>
           <a href="engineering.html">Engineering</a>
-          <a href="publications.html">Publications</a>
-          <a href="about.html">About</a>
         </nav>
       </div>
     </footer>
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/app.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/engineering.js"></script>
   </body>
 </html>

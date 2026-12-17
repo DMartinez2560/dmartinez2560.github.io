@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  Chronicles page (the file keeps the name blog.html so links keep working): painting,
+  life drawing and studio posts from the journal data. Sketchbook and notebook entries are on journal.html. The feed and each entry
+  (blog.html#<entry-id>) are drawn by assets/js/journal.js from assets/js/journal-data.js.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chronicles · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="Chronicles: stories, experiences and processes behind the paintings of Daniel Enrique Martinez, from the studio to painting on location."
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/journal.css" />
+    <link rel="stylesheet" href="assets/css/utilities.css" />
+  </head>
+  <body data-page="blog">
+    <div class="page">
+      <span class="blob b blob-1"></span>
+      <span class="blob r blob-2"></span>
+      <header class="top">
+        <nav class="nav glass" aria-label="Main">
+          <a class="logo" href="index.html" title="Home">Daniel Enrique Martinez</a>
+          <div class="links">
+            <a href="paintings.html">Paintings</a>
+            <a href="photography.html">Photography</a>
+            <a href="journal.html">Journal</a>
+            <a href="blog.html" aria-current="page">Chronicles</a>
+            <a href="library.html">Library</a>
+            <a href="engineering.html">Engineering</a>
+          </div>
+        </nav>
+      </header>
+      <main class="wrap">
+        <div id="j-list">
+          <section class="hero">
+            <div class="t">
+              <h1>Chronicles</h1>
+              <p>
+                One of the things I love most about oil painting is its physical
+                nature. The textures, materials, and scale of a painting are
+                difficult to appreciate through a screen, and there is so much about
+                the experience of creating it that a photograph of the finished work
+                cannot convey.
+              </p>
+              <p>
+                Over time, I've experimented with different tools, materials, and
+                ways of carrying my painting equipment, whether I'm exploring a
+                city, traveling abroad, or hiking through the mountains. Finding
+                ways to simplify the process has allowed me to paint more frequently
+                and in a greater variety of environments.
+              </p>
+              <p>
+                Here I share the stories, experiences, and practical discoveries
+                behind my work, as well as my enjoyment of painting itself.
+              </p>
+            </div>
+            <figure class="hero-photo">
+              <img
+                src="assets/img/about/a-studio-framing.jpg"
+                alt="Dani in his studio framing the camera with his hands, a long paintbrush in one palm"
+              />
+            </figure>
+          </section>
+          <div class="head mb-16">
+            <h2>
+              Entries
+              <span class="text-red" id="j-count"></span>
+            </h2>
+          </div>
+          <div class="feed" id="j-feed"></div>
+        </div>
+        <div id="j-entry" hidden></div>
+      </main>
+    </div>
+    <footer>
+      <div class="wrap">
+        <p>What does it mean to be human?</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="paintings.html">Paintings</a>
+          <a href="photography.html">Photography</a>
+          <a href="journal.html">Journal</a>
+          <a href="blog.html">Chronicles</a>
+          <a href="library.html">Library</a>
+          <a href="engineering.html">Engineering</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/journal-data.js"></script>
+    <script src="assets/js/journal.js"></script>
+  </body>
+</html>

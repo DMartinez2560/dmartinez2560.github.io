@@ -1,6 +1,6 @@
 /*
  * data.js - paintings, painting series and the Library bookshelf.
- * Read by app.js (home, Paintings, series, painting and Library pages) and by
+ * Read by app.js (home, Paintings and Library pages) and by
  * journal.js (to link journal posts to paintings).
  * Painting images are in assets/img/paintings/, book covers in assets/img/books/.
  */
@@ -10,7 +10,7 @@
  * change the values, and put the image in assets/img/paintings/. Order doesn't matter:
  * the list is sorted by date (newest first) at the bottom of this file.
  *
- *   id            unique, lowercase-with-hyphens; the page is painting.html#<id>
+ *   id            unique, lowercase-with-hyphens; paintings.html#p=<id> opens it
  *   title         shown on the site
  *   date          'YYYY-MM-DD'
  *   subjects      any of 'People', 'Places', 'Landscape', 'Expressive'
@@ -20,7 +20,7 @@
  *   people        names, e.g. ['Mathieu'], or []
  *   image         file name in assets/img/paintings/
  *   Optional:
- *   stagedImage   photo of the painting in a room (shown on series pages)
+ *   stagedImage   photo of the painting in a room (not shown for now)
  *   seriesOrder   1, 2, 3 ... order within a series whose "ordered" is true
  *   medium        e.g. 'Oil on canvas'
  *   size          e.g. '8 x 10 in'
@@ -908,7 +908,8 @@ window.PAINTINGS = [
 ];
 
 /*
- * SERIES - groups of paintings; each has its own page: painting-series.html#<id>.
+ * SERIES - groups of paintings. Not shown on the site for now (the series pages were
+ * removed in December 2026); kept here as a record for when series return.
  * A painting joins a series by listing the series id in its "series" field.
  *
  *   id            unique, lowercase-with-hyphens

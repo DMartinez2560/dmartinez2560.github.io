@@ -7,31 +7,35 @@ JavaScript, no build step), hosted free on GitHub Pages.
 ## Folder structure
 
 ```
-index.html            Home
-paintings.html        All paintings, with filters
-painting.html         One painting (template: painting.html#<painting-id>)
-painting-series.html  One series of paintings (template: painting-series.html#<series-id>)
-photography.html      Photographs and sets
-journal.html          Journal feed and entries (journal.html#<entry-id>)
+index.html            Home: introduction, About, ways into the site, recent paintings,
+                      journal picks, contact (#about, #explore, #contact)
+paintings.html        All paintings, filtered by subject and year; a painting opens
+                      in a pop-out view (paintings.html#p=<painting-id> opens one directly)
+photography.html      Sets (one per category), Highlights, then all photographs with a
+                      category filter; a set opens at photography.html#set=<category>.
+                      The one dark page (colours set at the end of photography.css)
+journal.html          Journal: sketchbook and notebook entries (journal.html#<entry-id>)
+blog.html             Chronicles: painting, life drawing and studio posts
+                      (blog.html#<entry-id>; the file keeps its old name so links work)
 library.html          Bookshelf
-about.html            About
-engineering.html      Engineering overview
-projects.html         All engineering projects
-project-pages/        One page per engineering project (project-*.html)
-publications.html     Papers and patent
+engineering.html      One scrolling page: overview, projects (each opens in a pop-out
+                      view; engineering.html#project-<name>), experience, publications, talks
 
 assets/
   css/main.css        Styles shared by every page (colours are set at the top)
   css/<page>.css      Styles for one page (e.g. journal.css)
   css/utilities.css   Small helper classes (spacing, alignment)
-  js/data.js          Paintings, painting series and books
+  js/data.js          Paintings, books, and painting series (series not shown for now)
   js/photos-data.js   Photographs
   js/journal-data.js  Journal entries
-  js/app.js           Draws the painting pages, home page and library from data.js
+  js/app.js           Draws the Paintings page, the painting pop-out, the home page's
+                      recent paintings and the Library from data.js
+  js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Engineering
+  js/engineering.js   Engineering page: project pop-outs and the section menu
   js/photos.js        Draws the Photography page
-  js/journal.js       Draws the Journal page and journal posts on painting pages
-  img/                Images (paintings p-*, books b-*, about a-*,
-                      photo/ for photographs, ig/ for journal photos)
+  js/journal.js       Draws the Journal and Chronicles pages and the home page's journal picks
+  img/                Images in folders: paintings/, books/, about/, engineering/,
+                      journal/, photography/
   fonts/              Fonts used by the site
   papers/             PDFs of papers, the patent and the CV
 
@@ -41,39 +45,53 @@ CNAME                 Connects the site to danielenriquemartinez.com (do not del
 
 Pages that show lists of things (paintings, photos, journal, books) read their
 content from the data files in `assets/js/`, so adding an item usually means
-editing one data file and adding one image. Everything else (About,
-Engineering, project pages, intro text) is written directly in the `.html` file.
+editing one data file and adding one image. Everything else (the About part of
+the home page, Engineering, project details, intro text) is written directly in
+the `.html` file.
 
 ## Common edits
 
 **Change text on a page.** Open the page's `.html` file, find the text, edit it.
 
 **Add a painting.**
-1. Save the image in `assets/img/` as a `.jpg`, about 1400 px on the long side
+1. Save the image in `assets/img/paintings/` as a `.jpg`, about 1400 px on the long side
    (under about 500 KB). Name it like `p-my-painting.jpg`.
 2. In `assets/js/data.js`, copy one line of `PAINTINGS`, paste it, and change
    the values. The fields are explained at the top of that list. The `id`
-   must be unique; it becomes the address `painting.html#my-painting`.
-3. To put it in a series, add the series id to its `series` list, e.g.
+   must be unique; `paintings.html#p=my-painting` opens it.
+3. Series are hidden on the site for now, but you can still record one by
+   adding its id to the painting's `series` list, e.g.
    `series: ['moments-worth-the-distance'],`.
 
 **Add a photograph.**
-1. Save the image in `assets/img/photo/`, about 1000 px on the long side.
+1. Save the image in `assets/img/photography/`, about 1600 px on the long side.
 2. In `assets/js/photos-data.js`, copy one entry `{ ... },` and change it.
-   Leave `title` empty (`''`) for an untitled photo. Give photos the same
-   `set` to group them.
+   `subjects` are its categories; each category is a set on the page and a
+   filter button. Add `highlight: true,` to show it under Highlights. Titles
+   are kept in the file but not shown on the page for now.
+3. To change the order inside a category, edit `CAT_ORDER` near the top of
+   `assets/js/photos.js`.
 
 **Add a journal entry.**
-1. Save the images in `assets/img/ig/`, named `<id>-1.jpg`, `<id>-2.jpg` ...
+1. Save the images in `assets/img/journal/`, named `<id>-1.jpg`, `<id>-2.jpg` ...
 2. In `assets/js/journal-data.js`, copy one entry and change it. To link it to
-   a painting, put the painting's `id` in `painting`.
+   a painting, put the painting's `id` in `painting`; the post then appears in
+   that painting's pop-out view.
+3. Its `type` decides the page: 'Sketchbook' and 'Notebooks and ideas' go on the
+   Journal, every other type goes on Chronicles (set in `JOURNAL_TYPES` at the end
+   of `journal-data.js`).
 
-**Add a book.** Save a photo of the cover as `assets/img/b-<name>.jpg` and add
+**Add a book.** Save a photo of the cover as `assets/img/books/b-<name>.jpg` and add
 an entry to `BOOKS` in `assets/js/data.js`.
 
-**Start a new series of paintings.** Add an entry to `SERIES` in
-`assets/js/data.js` with a new `id`, then add that id to the `series` list of
-each painting in it. The series gets its own page at `painting-series.html#<id>`.
+**Feature a journal entry on the home page.** Add `featured: true,` to the
+entry in `assets/js/journal-data.js`.
+
+**Add or change an engineering project.** In `engineering.html`, each project
+has a card (in the Projects section) and a `<template id="project-...">` at the
+bottom of the page with the details shown when the card is opened (What I did,
+images, poster, papers, talks). The card's `data-proj` must match the
+template's id without `project-`.
 
 **Change a colour everywhere.** Edit the value in `:root` at the top of
 `assets/css/main.css` (for example `--red`).

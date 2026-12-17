@@ -1,5 +1,5 @@
 /*
- * Photography page (photography.html).
+ * Photography page (photography.html): the one dark page ("dark room"; see the end of this file).
  * Loaded after main.css, so rules here can adjust the shared styles for this page only.
  */
 
@@ -9,7 +9,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20px 64px;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
 }
 .hero .t {
@@ -33,6 +33,14 @@
   padding: 12px 16px;
   border-radius: 28px;
   margin: 0 0 28px;
+}
+/* The category filter under All photographs stays in view while scrolling */
+#ph-sub {
+  position: sticky;
+  top: 100px;
+  z-index: 5;
+  background: rgba(18, 12, 20, 0.85);
+  backdrop-filter: blur(12px);
 }
 .fb small {
   font-weight: 700;
@@ -63,22 +71,31 @@
   break-inside: avoid;
   margin: 0 0 44px;
   border: 0;
-  padding: 16px 16px 14px;
-  background: #fff;
-  border-radius: 6px;
+  /* A clear blue frame: tinted glass with a thin bright edge */
+  padding: 14px;
+  background: rgba(124, 156, 255, 0.12);
+  border-radius: 10px;
   cursor: pointer;
   text-align: left;
   color: var(--ink);
   box-shadow:
-    0 1px 2px rgba(51, 4, 40, 0.12),
-    0 14px 34px rgba(51, 4, 40, 0.13);
+    inset 0 0 0 1.5px rgba(124, 156, 255, 0.55),
+    0 14px 34px rgba(0, 0, 0, 0.45);
   transform: rotate(var(--t));
   transition:
     transform 0.25s,
-    box-shadow 0.25s;
+    box-shadow 0.25s,
+    background 0.25s;
   position: relative;
 }
 .print:hover,
+.print:focus-visible {
+  transform: rotate(0) translateY(-4px);
+  background: rgba(124, 156, 255, 0.2);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(124, 156, 255, 0.9),
+    0 24px 50px rgba(0, 0, 0, 0.55);
+}
 .print:focus-visible {
   transform: rotate(0) translateY(-4px);
   box-shadow:
@@ -93,7 +110,7 @@
 .mat {
   display: block;
   position: relative;
-  background: #f1f1ee;
+  background: #000;
 }
 .mat img {
   display: block;
@@ -140,12 +157,14 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #fff;
-  border-radius: 6px;
+  background: rgba(124, 156, 255, 0.12);
+  border-radius: 10px;
   padding: 14px 14px 18px;
   text-decoration: none;
   color: var(--ink);
-  box-shadow: 0 14px 34px rgba(51, 4, 40, 0.12);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(124, 156, 255, 0.55),
+    0 14px 34px rgba(0, 0, 0, 0.45);
   transition: transform 0.25s;
 }
 .setcard:hover {
@@ -160,6 +179,55 @@
   font-weight: 500;
   font-size: 18px;
   margin-top: 8px;
+}
+
+/* Inside a category: the category menu on the left, the wall on the right */
+.setlayout.in-set {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.catnav {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 24px;
+  background: rgba(124, 156, 255, 0.08);
+  border: 1px solid rgba(124, 156, 255, 0.25);
+}
+.catnav .flabel {
+  border: 0;
+  margin-bottom: 6px;
+}
+.catnav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.catnav a:hover {
+  background: rgba(124, 156, 255, 0.15);
+}
+.catnav a[aria-current] {
+  background: var(--sky);
+  color: #120c14;
+}
+.catnav .n {
+  opacity: 0.6;
+}
+.catnav .back {
+  margin-top: 10px;
+  opacity: 0.8;
+}
+.setlayout.in-set .wall {
+  columns: 2 280px;
 }
 
 /* Header shown when one set is open */
@@ -196,100 +264,42 @@
 }
 /* lightbox */
 
-/* Enlarged view (lightbox) */
-#lb {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(51, 4, 40, 0.88);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-#lb[hidden] {
-  display: none;
-}
-.lbox {
-  background: var(--bg);
-  border-radius: 28px;
-  max-width: 1200px;
-  width: 100%;
-  max-height: 92vh;
-  overflow: auto;
-  display: flex;
-  flex-wrap: wrap;
-}
-.lim {
-  flex: 2 1 520px;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  padding: 22px;
-}
-.lim img {
-  max-width: 100%;
-  max-height: 84vh;
-  display: block;
-  box-shadow: 0 10px 30px rgba(51, 4, 40, 0.15);
-}
-.ltx {
-  flex: 1 1 300px;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.ltx .cap {
-  white-space: pre-line;
-}
-
-/* Camera, film and lab details in the enlarged view */
-.meta {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 14px;
-  margin: 10px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid rgba(51, 4, 40, 0.12);
-  font-size: 14px;
-}
-.meta dt {
-  font-weight: 700;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.meta dd {
-  margin: 0;
-}
-
-/* Close / previous / next buttons */
-.lctl {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  display: flex;
-  gap: 8px;
-  z-index: 101;
-}
-.lctl button {
-  font: inherit;
-  font-weight: 700;
-  border: 0;
-  cursor: pointer;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #fff;
-  color: #330428;
-}
-
 /* Phones: one column */
 @media (max-width: 700px) {
-  .wall {
+  .wall,
+  .setlayout.in-set .wall {
     columns: 1;
+  }
+  /* The category menu becomes a scrolling row at the top */
+  .setlayout.in-set {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .catnav {
+    top: 128px;
+    z-index: 5;
+    padding: 8px;
+    flex-direction: row;
+    overflow-x: auto;
+    background: #120c14;
+  }
+  #ph-sub {
+    top: 128px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  #ph-sub .chip {
+    flex: none;
+  }
+  .catnav a {
+    white-space: nowrap;
+    flex: none;
+  }
+  .catnav .back {
+    margin-top: 0;
+  }
+  .catnav .flabel {
+    display: none;
   }
   .print {
     margin-bottom: 32px;
@@ -309,6 +319,94 @@
   width: 520px;
   height: 520px;
 }
+/* The studio photo beside the intro, in a clear blue frame like the prints */
+.hero-print {
+  flex: 0 1 340px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(124, 156, 255, 0.12);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(124, 156, 255, 0.55),
+    0 24px 50px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+}
+.hero-print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+/* Highlights: three large prints in a row */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 40px;
+  align-items: start;
+}
+.highlights .print {
+  margin: 0;
+}
+.highlights .mat img {
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+/* Sets come first, then highlights, then "All photographs" */
+.sets-first {
+  padding-top: 16px;
+}
+.all-head {
+  margin-top: 72px;
+}
 .set-kicker {
   margin: 18px 0 6px;
+}
+
+/* ---------- Dark room ----------
+   Photography is the one dark page. Redefining the colour variables here turns the shared
+   styles (text, panels, buttons, top bar) dark for this page only. */
+body[data-page='photography'] {
+  --bg: #120c14;
+  --ink: #f1ecf2;
+  --muted: #b0a5b4;
+  --card: #1f1724;
+  --glass: rgba(34, 25, 40, 0.7);
+  --ice: #2d2336;
+  --frame: #1f1724;
+  --shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+body[data-page='photography'] .glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+}
+body[data-page='photography'] .kicker,
+body[data-page='photography'] .fb small {
+  color: var(--sky);
+}
+/* Dimmer shapes, like a safelight in a dark room */
+body[data-page='photography'] .page > .blob {
+  opacity: 0.45;
+}
+/* The footer keeps its plum colour so it still reads as the end of the page */
+body[data-page='photography'] footer {
+  background: #330428;
+  color: #edf2f6;
+}
+body[data-page='photography'] footer a {
+  color: #edf2f6;
+}
+/* Pop-out view: dark too, and the picture on black */
+body[data-page='photography'] .lim {
+  background: #000;
+}
+body[data-page='photography'] .lb {
+  background: rgba(0, 0, 0, 0.9);
+}
+body[data-page='photography'] .lctl button {
+  background: #2d2336;
+  color: #f1ecf2;
 }

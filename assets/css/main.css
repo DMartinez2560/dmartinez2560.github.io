@@ -135,7 +135,8 @@ p {
 .page {
   position: relative;
   min-height: 100vh;
-  overflow: hidden;
+  /* "clip" (not "hidden") so the top bar can stay on screen while scrolling */
+  overflow: clip;
 }
 .kicker {
   font-weight: 700;
@@ -229,10 +230,19 @@ p {
   align-items: center;
   justify-content: space-between;
 }
+/* The name links to the home page; the solid fill shows it is a button */
 .logo {
   font-family: 'Fredoka Expanded', sans-serif;
   font-weight: 700;
   font-size: 16px;
+  padding: 10px 16px;
+  margin-left: -14px;
+  border-radius: 999px;
+  background: var(--ice);
+}
+.logo:hover {
+  color: var(--ink);
+  filter: brightness(0.96);
 }
 .links {
   display: flex;
@@ -249,14 +259,13 @@ p {
   background: var(--red);
   color: #fff;
 }
-/* Paintings, the first link, is highlighted in red text when it is not the current page */
-.links a.feature:not([aria-current]) {
-  color: var(--red);
-  font-weight: 700;
+/* Photography looks like the other links until it is hovered, then turns the dark colour of
+   the Photography page, a preview of the dark room it leads to */
+.links a[href$='photography.html']:not([aria-current]):hover {
+  background: #120c14;
+  color: #f1ecf2;
 }
-.links a.feature:not([aria-current]):hover {
-  background: rgba(215, 38, 30, 0.08);
-}
+
 @media (max-width: 760px) {
   .nav {
     border-radius: 28px;
@@ -388,6 +397,256 @@ p {
   margin-right: 4px;
 }
 
+/* Pop-out view (assets/js/lightbox.js), used on Photography, Paintings, Home and Engineering.
+   .lim holds the large picture and .ltx the text beside it; .lpage is a single scrolling
+   column (used for engineering projects). */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(51, 4, 40, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lbox {
+  /* Thin scrollbar in the site's blue, kept clear of the rounded corners */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(35, 70, 216, 0.45) transparent;
+  background: var(--bg);
+  border-radius: 28px;
+  max-width: 1200px;
+  width: 100%;
+  max-height: 92vh;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+.lbox::-webkit-scrollbar {
+  width: 12px;
+}
+.lbox::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 28px 0;
+}
+.lbox::-webkit-scrollbar-thumb {
+  background: rgba(35, 70, 216, 0.45);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+.lim {
+  flex: 2 1 520px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 22px;
+}
+.lim img {
+  max-width: 100%;
+  max-height: 84vh;
+  display: block;
+  box-shadow: 0 10px 30px rgba(51, 4, 40, 0.15);
+}
+.ltx {
+  flex: 1 1 300px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ltx h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+.ltx .cap {
+  white-space: pre-line;
+}
+/* Details list (camera, film, date, medium ...) */
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(51, 4, 40, 0.12);
+  font-size: 14px;
+}
+.meta dt {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.meta dd {
+  margin: 0;
+}
+/* A painting's pop-out view: two cards on the plum. The framed painting on the left stays in
+   place; the details card on the right scrolls through the details and journal posts.
+   lightbox.js adds .lb-paint, which makes the outer box see-through. */
+.lb-paint .lbox {
+  background: transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+.lb-paint .lbox::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  background-clip: padding-box;
+}
+.ppop {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+/* The painting's column is as tall as the pop-out, so the painting stays centred
+   vertically while the details card scrolls beside it */
+.ppop .pside {
+  position: sticky;
+  top: 0;
+  height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* A short details card is centred too; a long one starts at the top and scrolls */
+.ppop .ltx {
+  align-self: center;
+}
+.pframe {
+  display: inline-block;
+  line-height: 0;
+  padding: 10px;
+  background: var(--frame);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.6);
+}
+.pframe img {
+  max-width: 100%;
+  max-height: calc(92vh - 20px);
+  border-radius: 9px;
+}
+.ppop .ltx {
+  background: var(--bg);
+  border-radius: 24px;
+  margin-right: 6px;
+}
+.lposts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(51, 4, 40, 0.12);
+}
+.lposts h3 {
+  font-size: 20px;
+}
+.lpost {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--card);
+}
+.lpm {
+  font-size: 14px;
+  color: var(--muted);
+}
+.lpm b {
+  color: var(--blue);
+}
+.lpost .cap {
+  white-space: pre-line;
+  font-size: 15px;
+}
+.lpimgs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.lpimgs img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #fff;
+}
+@media (max-width: 860px) {
+  .ppop {
+    grid-template-columns: 1fr;
+  }
+  .ppop .pside {
+    position: static;
+    height: auto;
+  }
+  .pframe img {
+    max-height: 70vh;
+  }
+}
+/* Close / previous / next buttons */
+.lctl {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 101;
+}
+.lctl button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: #330428;
+}
+@media (max-width: 700px) {
+  .lb {
+    padding: 8px;
+  }
+  .lbox {
+    max-height: 94vh;
+    padding-bottom: 72px; /* room for the buttons at the bottom */
+  }
+  .lctl {
+    top: auto;
+    bottom: 16px;
+  }
+}
+
+/* Filter label (Paintings, Photography), with a thin line to its right separating it
+   from the buttons */
+.flabel {
+  padding-right: 14px;
+  margin-right: 6px !important;
+  border-right: 2px solid rgba(35, 70, 216, 0.25);
+  line-height: 28px;
+}
+
+/* A studio photo beside a page's intro (Journal, Chronicles), in a white frame */
+.hero-photo {
+  flex: 0 1 460px;
+  align-self: center;
+  margin: 0;
+}
+.hero-photo.tall {
+  flex-basis: 300px;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 32px;
+  border: 8px solid var(--frame);
+  box-shadow: 0 24px 50px rgba(51, 4, 40, 0.2);
+  transform: rotate(-1.5deg);
+}
+
 /* Footer */
 footer {
   position: relative;
@@ -418,58 +677,6 @@ footer nav {
   font-size: 15px;
 }
 
-/* Series cards */
-.scards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-  gap: 16px;
-}
-.scard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 10px 10px 14px;
-  background: var(--card);
-  border-radius: 36px;
-  box-shadow: 0 2px 10px rgba(51, 4, 40, 0.06);
-}
-.scard img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  border-radius: 28px;
-}
-.scard .row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 10px;
-}
-.scard .row > span:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.scard b {
-  font-size: 18px;
-  line-height: 1.2;
-}
-.scard .muted {
-  font-size: 14px;
-}
-.go {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--red);
-  color: #fff;
-  font-weight: 700;
-}
 .section {
   position: relative;
   padding: 72px 0 0;
@@ -489,12 +696,16 @@ footer nav {
   letter-spacing: -0.01em;
 }
 .phd {
-  /* Plain text after the name (", PhD"), not a badge, so it doesn't read as a button */
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.26em;
+  /* Small raised "PhD" after the name, like a degree mark: plain text, not a badge */
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 700;
+  font-size: 0.24em;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--blue);
+  vertical-align: top;
+  margin-left: 0.3em;
+  position: relative;
+  top: 0.35em;
   white-space: nowrap;
 }
 h1.name {
@@ -519,37 +730,3 @@ h1.name {
 .cap {
   white-space: pre-line;
 } /* captions keep their line breaks */
-/* "From the journal" block on painting pages */
-#p-ig {
-  margin: 56px 0 8px;
-}
-.pig {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 16px;
-  border-radius: 32px;
-  margin-bottom: 16px;
-}
-.pgal {
-  flex: 1 1 380px;
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding-bottom: 6px;
-}
-.pgal img {
-  flex: none;
-  height: 260px;
-  width: auto;
-  border-radius: 18px;
-  scroll-snap-align: start;
-  background: #fff;
-}
-.ptx {
-  flex: 1 1 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
