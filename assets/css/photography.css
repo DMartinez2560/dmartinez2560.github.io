@@ -34,14 +34,6 @@
   border-radius: 28px;
   margin: 0 0 28px;
 }
-/* The category filter under All photographs stays in view while scrolling */
-#ph-sub {
-  position: sticky;
-  top: 100px;
-  z-index: 5;
-  background: rgba(18, 12, 20, 0.85);
-  backdrop-filter: blur(12px);
-}
 .fb small {
   font-weight: 700;
   font-size: 13px;
@@ -282,14 +274,6 @@
     flex-direction: row;
     overflow-x: auto;
     background: #120c14;
-  }
-  #ph-sub {
-    top: 128px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-  #ph-sub .chip {
-    flex: none;
   }
   .catnav a {
     white-space: nowrap;
