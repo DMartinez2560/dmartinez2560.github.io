@@ -972,6 +972,8 @@ window.SERIES = [
  *   subject       used by the Library filter, e.g. 'Design', 'Art', 'Architecture'
  *   status        e.g. 'Reading', 'To read', 'Read'
  *   image         photo of the cover in assets/img/books/
+ *   Optional:
+ *   hide          true to keep a book off the shelf for now (e.g. until its title is confirmed)
  */
 window.BOOKS = [
   {
@@ -990,7 +992,7 @@ window.BOOKS = [
   },
   {
     title: 'Leonardo',
-    author: 'Taschen · [subtitle to confirm]',
+    author: 'Taschen',
     subject: 'Art',
     status: 'To read',
     image: 'b-leonardo-drawings.jpg',
@@ -1036,6 +1038,7 @@ window.BOOKS = [
     subject: 'Art',
     status: 'To read',
     image: 'b-japanese-bonbook.jpg',
+    hide: true, // title to confirm
   },
   {
     title: 'Andrea Branzi by Toyo Ito: Continuous Present',

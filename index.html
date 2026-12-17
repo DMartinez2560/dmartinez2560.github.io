@@ -1,5 +1,10 @@
 <!doctype html>
-<!-- Home page. The newest paintings and the series cards are filled in by assets/js/app.js from assets/js/data.js. -->
+<!--
+  Home page.
+  - Recent paintings and the series cards are filled in by assets/js/app.js from assets/js/data.js.
+  - "From the Journal" shows the entries marked featured: true in assets/js/journal-data.js
+    (drawn by assets/js/journal.js).
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -7,7 +12,7 @@
     <title>Daniel Enrique Martinez, PhD</title>
     <meta
       name="description"
-      content="Daniel Enrique Martinez, PhD: artist, engineer and lifelong student. Paintings, photography, a journal, a library of influences, and engineering work."
+      content="Daniel Enrique Martinez, PhD: artist, engineer and lifelong student. A growing collection of paintings, photography, a journal, a library of influences, and engineering work."
     />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/index.css" />
@@ -21,12 +26,11 @@
         <nav class="nav glass" aria-label="Main">
           <a class="logo" href="index.html">Daniel Enrique Martinez</a>
           <div class="links">
-            <a href="engineering.html">Engineering</a>
-            <a href="publications.html">Publications</a>
-            <a href="paintings.html">Paintings</a>
+            <a class="feature" href="paintings.html">Paintings</a>
             <a href="photography.html">Photography</a>
-            <a href="library.html">Library</a>
             <a href="journal.html">Journal</a>
+            <a href="library.html">Library</a>
+            <a href="engineering.html">Engineering</a>
             <a href="about.html">About</a>
           </div>
         </nav>
@@ -39,19 +43,21 @@
               <br />
               Enrique
               <br />
-              Martinez<span class="phd">PhD</span>
+              Martinez<span class="phd">, PhD</span>
             </h1>
             <p class="lead">Artist, engineer, and lifelong student.</p>
             <p>
-              My work is driven by a curiosity about the world around us, how we experience it, and
-              how we shape it through the things we create.
+              Welcome to my little corner of the internet. This is a growing collection of the
+              things I make, the things I discover, and the ideas I find myself exploring.
             </p>
             <p>
-              This is a growing collection of my work, influences, observations and explorations.
+              Part gallery, part archive, part playground, this space continues to evolve alongside
+              my interests. I hope you'll find something here that inspires you, challenges your
+              perspective, or gives us something to talk about.
             </p>
+            <p class="wander">Feel free to wander.</p>
             <div class="chips">
               <a class="btn" href="paintings.html">Explore my work →</a>
-              <a class="pill glass" href="about.html">About me</a>
             </div>
           </div>
           <a class="port" href="about.html">
@@ -62,6 +68,7 @@
             <span class="pill">About me →</span>
           </a>
         </section>
+
         <section class="section" aria-labelledby="doors">
           <div class="head"><h2 id="doors">Find your way in</h2></div>
           <div class="doors">
@@ -69,17 +76,17 @@
               <b>Paintings</b>
               <span>Explorations of perception, memory and everyday life.</span>
             </a>
-            <a class="door rd" href="library.html">
-              <b>Library</b>
-              <span>A growing collection of influences and inspirations.</span>
+            <a class="door glass" href="photography.html">
+              <b>Photography</b>
+              <span>People, places and fleeting moments.</span>
             </a>
             <a class="door glass" href="journal.html">
               <b>Journal</b>
               <span>Unfinished thoughts, observations and experiments.</span>
             </a>
-            <a class="door glass" href="photography.html">
-              <b>Photography</b>
-              <span>People, places and fleeting moments.</span>
+            <a class="door rd" href="library.html">
+              <b>Library</b>
+              <span>A growing collection of influences and inspirations.</span>
             </a>
             <a class="door glass" href="engineering.html">
               <b>Engineering</b>
@@ -91,16 +98,25 @@
             </a>
           </div>
         </section>
-        <section class="section" aria-labelledby="ser">
+
+        <section class="section" aria-labelledby="rec">
           <div class="head">
-            <h2 id="ser">Painting series</h2>
+            <h2 id="rec">Recent paintings</h2>
             <a class="pill glass" href="paintings.html">All paintings →</a>
           </div>
+          <div id="recent"></div>
+        </section>
+        <section class="section" aria-labelledby="ser">
+          <div class="head"><h2 id="ser">Painting series</h2></div>
           <div class="scards" id="home-series"></div>
         </section>
-        <section class="section" aria-labelledby="rec">
-          <div class="head"><h2 id="rec">Recent paintings</h2></div>
-          <div id="recent"></div>
+
+        <section class="section" aria-labelledby="jr">
+          <div class="head">
+            <h2 id="jr">From the Journal</h2>
+            <a class="pill glass" href="journal.html">Open the Journal →</a>
+          </div>
+          <div class="jpicks" id="home-journal"></div>
         </section>
       </main>
     </div>
@@ -109,17 +125,19 @@
         <p>What does it mean to be human?</p>
         <nav aria-label="Footer">
           <a href="index.html">Home</a>
-          <a href="engineering.html">Engineering</a>
-          <a href="publications.html">Publications</a>
           <a href="paintings.html">Paintings</a>
           <a href="photography.html">Photography</a>
-          <a href="library.html">Library</a>
           <a href="journal.html">Journal</a>
+          <a href="library.html">Library</a>
+          <a href="engineering.html">Engineering</a>
+          <a href="publications.html">Publications</a>
           <a href="about.html">About</a>
         </nav>
       </div>
     </footer>
     <script src="assets/js/data.js"></script>
+    <script src="assets/js/journal-data.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/journal.js"></script>
   </body>
 </html>

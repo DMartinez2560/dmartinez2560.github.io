@@ -76,9 +76,50 @@
   background: #f6d3cf;
   color: #330428;
 }
+/* Every tile reacts the same way: it lifts, its colour deepens, and an arrow slides in.
+   The tile for the subject being shown gets a plum ring (aria-current, set by app.js). */
+.stile {
+  position: relative;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+.stile b::after {
+  content: ' →';
+  opacity: 0;
+  margin-left: -0.2em;
+  transition:
+    opacity 0.2s,
+    margin 0.2s;
+}
+.stile:hover,
+.stile:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -8px rgba(51, 4, 40, 0.35);
+  filter: brightness(0.93) saturate(1.1);
+}
+.stile:hover b::after,
+.stile:focus-visible b::after,
+.stile[aria-current='true'] b::after {
+  opacity: 1;
+  margin-left: 0;
+}
+.stile[aria-current='true'] {
+  box-shadow:
+    inset 0 0 0 3px var(--ink),
+    0 10px 20px -8px rgba(51, 4, 40, 0.35);
+}
+.stile:focus-visible {
+  border-radius: 28px 28px 28px 8px;
+}
 .s0:hover,
 .s1:hover {
   color: #fff;
+}
+.s2:hover,
+.s3:hover {
+  color: var(--ink);
 }
 
 /* Year buttons */
@@ -97,6 +138,10 @@
   border-radius: 50%;
   background: var(--card);
   box-shadow: inset 0 0 0 2px var(--blue);
+  transition: transform 0.2s;
+}
+.ybtn:hover {
+  transform: translateY(-3px);
 }
 .ybtn span {
   font-size: 12px;

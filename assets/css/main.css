@@ -72,6 +72,10 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* Anything with the hidden attribute stays hidden, even if its class sets a display */
+[hidden] {
+  display: none !important;
+}
 html {
   scroll-padding-top: 96px;
 }
@@ -244,6 +248,14 @@ p {
 .links a[aria-current='page'] {
   background: var(--red);
   color: #fff;
+}
+/* Paintings, the first link, is highlighted in red text when it is not the current page */
+.links a.feature:not([aria-current]) {
+  color: var(--red);
+  font-weight: 700;
+}
+.links a.feature:not([aria-current]):hover {
+  background: rgba(215, 38, 30, 0.08);
 }
 @media (max-width: 760px) {
   .nav {
@@ -477,21 +489,13 @@ footer nav {
   letter-spacing: -0.01em;
 }
 .phd {
-  display: inline-block;
+  /* Plain text after the name (", PhD"), not a badge, so it doesn't read as a button */
   font-family: 'DM Sans', sans-serif;
-  font-style: italic;
   font-weight: 500;
-  font-size: 0.3em;
-  letter-spacing: 0.06em;
-  color: var(--blue);
-  vertical-align: top;
-  margin-left: 0.35em;
-  padding: 0.15em 0.55em;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  line-height: 1.1;
-  transform: translateY(0.35em);
+  font-size: 0.26em;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
 }
 h1.name {
   line-height: 0.95;

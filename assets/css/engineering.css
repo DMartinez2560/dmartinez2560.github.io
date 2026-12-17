@@ -66,18 +66,32 @@
   color: var(--muted);
 }
 
-/* Role and degree facts */
+/* Role and degree facts, drawn as a timeline: a line with a dot per entry, no card
+   shapes, so they read as information rather than buttons. */
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 12px;
+  gap: 28px 24px;
+  padding-top: 8px;
 }
 .fact {
-  padding: 22px;
-  border-radius: 28px;
+  position: relative;
+  padding: 20px 8px 0 0;
+  border-top: 2px solid rgba(35, 70, 216, 0.25);
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+.fact::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 3px var(--blue);
 }
 .fact b {
   font-family: 'Fredoka Expanded', sans-serif;
@@ -89,12 +103,12 @@
   color: var(--muted);
   font-size: 15px;
 }
-.fact.blue {
+/* The current role: filled dot */
+.fact.now::before {
   background: var(--blue);
-  color: #fff;
 }
-.fact.blue span {
-  color: #dce7f2;
+.fact.now b {
+  color: var(--blue);
 }
 
 /* Project cards */

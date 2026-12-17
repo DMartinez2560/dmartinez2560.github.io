@@ -13,6 +13,7 @@
  *   location       where it was made
  *   painting       id of a painting in data.js, to link the two
  *   morePaintings  more painting ids, e.g. ['leuven', 'ciel-athens']
+ *   featured       true to show the entry under "From the Journal" on the home page
  */
 window.JOURNAL = [
   {
@@ -389,6 +390,7 @@ window.JOURNAL = [
   },
   {
     id: 'ig093',
+    featured: true,
     date: '2026-03-16',
     type: 'Sketchbook',
     title: '"La pittura è una poesìa che si vede, e non si sente, e la poesia è…',
@@ -457,6 +459,7 @@ window.JOURNAL = [
   },
   {
     id: 'ig100',
+    featured: true,
     date: '2026-03-28',
     type: 'Notebooks and ideas',
     title: 'More drawings and sketches describing motion. Pulling from the…',
@@ -631,6 +634,7 @@ window.JOURNAL = [
   },
   {
     id: 'ig115',
+    featured: true,
     date: '2026-06-09',
     type: 'Studio',
     title: 'How its going vs how it started. Turning my bedroom into my painting…',

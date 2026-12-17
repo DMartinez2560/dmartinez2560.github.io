@@ -11,7 +11,7 @@
 {
   const P = window.PAINTINGS,
     S = window.SERIES,
-    B = window.BOOKS;
+    B = window.BOOKS.filter((b) => !b.hide); // books marked hide: true stay off the shelf
   const IMG = 'assets/img/paintings/'; // painting images
   const BOOK_IMG = 'assets/img/books/'; // book covers
   // Escape text before inserting it as HTML.
@@ -103,6 +103,9 @@
                 String(st[key]).toLowerCase() || b.dataset.v === st[key],
             ),
           );
+      // Marks the subject tile that matches the subject filter.
+      for (const t of document.querySelectorAll('#subjects [data-sub]'))
+        t.setAttribute('aria-current', String(t.dataset.sub === st.sub));
       const list = P.filter(
         (p) =>
           (st.sub === 'All' || p.subjects.includes(st.sub)) &&
@@ -161,13 +164,16 @@
       }
       document.getElementById('s-count').textContent = list.length + ' paintings';
       document.getElementById('s-when').textContent = x.when;
-      document.getElementById('s-where').textContent = x.where || 'Places to add';
+      // Places and route are left out when they haven't been written yet.
+      const sw = document.getElementById('s-where');
+      sw.textContent = x.where || '';
+      sw.hidden = !x.where;
       document.getElementById('s-hero').src = IMG + x.headerImage;
       document.getElementById('f-when').textContent = x.when;
-      document.getElementById('f-route').textContent =
-        x.route ||
-        [...new Set(list.map((p) => p.location).filter(Boolean))].join(' · ') ||
-        'To fill in';
+      const route =
+        x.route || [...new Set(list.map((p) => p.location).filter(Boolean))].join(' · ');
+      document.getElementById('f-route').textContent = route;
+      document.getElementById('f-route').parentElement.hidden = !route;
       document.getElementById('f-approach').textContent = [
         ...new Set(list.map((p) => p.approach)),
       ].join(' and ');

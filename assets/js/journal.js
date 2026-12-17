@@ -4,6 +4,7 @@
  * Data comes from journal-data.js (window.JOURNAL); images are in assets/img/journal/.
  * journal.html shows the feed; journal.html#<entry-id> opens one entry.
  * On painting.html, posts whose "painting" field matches the painting are listed.
+ * On the home page, entries marked featured: true are shown under "From the Journal".
  */
 {
   const J = (window.JOURNAL || [])
@@ -152,6 +153,30 @@
     drawList();
     addEventListener('hashchange', route);
     route();
+  }
+
+  /* ---------- Home page: the featured entries ("From the Journal") ---------- */
+  if (page === 'home') {
+    const host = document.getElementById('home-journal');
+    // Shortens a caption to about n characters, ending at a word.
+    const clip = (t, n) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
+    // Splits a caption into its first sentence (or line) and the rest.
+    const split = (t) => {
+      const m = t.match(/^[\s\S]*?(?:[.!?]["”]?(?=\s)|\n)/);
+      const head = m ? m[0] : t;
+      return [head.trim(), t.slice(head.length).trim()];
+    };
+    const picks = J.filter((e) => e.featured);
+    host.closest('section').hidden = !picks.length;
+    host.innerHTML = picks
+      .map(
+        (e) => `<a class="jpick glass" href="journal.html#${e.id}">
+      <span class="jimg">${e.images[0] ? `<img src="${IMG + e.images[0]}" alt="" loading="lazy">` : ''}</span>
+      <span class="jt"><span class="jm"><b style="color:${TC[e.type]}">${esc(e.type)}</b> · ${fmt(e.date)}</span>
+      <b class="jh">${esc(clip(split(e.caption || e.title)[0], 110))}</b>
+      ${split(e.caption || '')[1] ? `<span class="muted">${esc(clip(split(e.caption)[1].replace(/\s+/g, ' '), 160))}</span>` : ''}</span></a>`,
+      )
+      .join('');
   }
 
   /* ---------- Painting page: posts about this painting ---------- */
