@@ -58,14 +58,29 @@
   background: var(--card);
 }
 
-/* Name line under the big name, and larger intro text */
+/* Under the big name: Artist · Engineer · Lifelong student as small tags, then the blue
+   subtitle (.aka), then the larger intro text */
+.hero .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -6px;
+}
+.hero .tags span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(35, 70, 216, 0.1);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+}
 .aka {
   font-size: 20px;
   font-weight: 700;
   color: var(--blue);
   margin-top: -6px;
 }
-.hero .t > p:not(.lead):not(.aka) {
+.hero .t > p:not(.lead):not(.aka):not(.tags) {
   font-size: 18px;
   line-height: 1.6;
   max-width: 640px;

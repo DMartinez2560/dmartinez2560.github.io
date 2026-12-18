@@ -1,6 +1,7 @@
 /*
- * style.css - shared styles for every page.
- * Page-specific styles sit in a \3c style> block in each page's <head>.
+ * main.css - shared styles for every page.
+ * Page-specific styles are in their own files (index.css for Home, paintings.css,
+ * photography.css, journey.css, ...), loaded after this one; utilities.css comes last.
  *
  * Colours are set once as variables in :root below (e.g. --ink, --red, --blue)
  * and reused everywhere, so changing one value changes it across the site.
@@ -804,18 +805,7 @@ body[data-page='wander'] .to-q {
   color: var(--blue);
 }
 @media (max-width: 860px) {
-  /* Phones: picture, then title card, then story, all full width */
-  .cpop {
-    grid-template-columns: 1fr;
-  }
-  .ctop {
-    flex-direction: column;
-    align-items: center;
-  }
-  .cside {
-    flex-basis: auto;
-    align-self: stretch;
-  }
+  /* Phones: the painting can take up to 70% of the screen height */
   .pframe img {
     max-height: 70vh;
   }

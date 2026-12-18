@@ -1,6 +1,8 @@
-/* The journey (index.html): nine dark full-screen steps, one question each, with the works
-   placed as on Dani's slides. journey.js adds .in to the step on screen (which fades it in),
-   marks the current dot, and opens works full screen. */
+/* The journey (index.html, and the earlier version index-a.html): nine dark full-screen
+   steps, one question each. Each work is placed on a 16:9 stage by its inline --x, --y and
+   --w. journey.js adds .in to the step on screen (which fades it in) and marks the current
+   dot; on index-a.html it also opens works full screen. The one-work layout of index.html
+   is the "single" part at the end of this file. */
 
 body[data-page='journey'] {
   /* The dark plum of the pop-outs, with a soft glow */

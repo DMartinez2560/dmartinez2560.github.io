@@ -8,14 +8,15 @@ JavaScript, no build step), hosted free on GitHub Pages.
 
 ```
 index.html            The front door: nine dark full-screen steps through the questions
-                      (from Dani's deck), one work per question, ending on the landing (#human) with the way
-                      out into the site. Steps: #start #seen #lost #whole #faster
-                      #everywhere #choose #explore #human. Styles: css/journey.css;
-                      scrolling, dots, fades and full screen: js/journey.js
-index-a.html          The earlier version of the questions (several works per question,
-                      clickable full screen), kept so it's easy to switch back
+                      (from Dani's deck), one work per question, ending on the landing
+                      (#human) with the way out into the site. Steps: #start #seen #lost
+                      #whole #faster #everywhere #choose #explore #human.
                       A red ↓ (bottom left) skips to Home; the plum ↑ before the name
-                      in every page's top bar goes back to the landing (#human)
+                      in every page's top bar goes back to the landing (#human).
+                      Styles: css/journey.css; scrolling, dots and fades: js/journey.js
+index-a.html          The earlier version of the questions (several works per question,
+                      clickable full screen), kept so it's easy to switch back; not
+                      linked from anywhere
 home.html             Home: introduction, About, ways into the site, recent paintings,
                       journal picks, contact (#about, #explore, #contact)
 paintings.html        All paintings, filtered by subject and year; a painting opens
@@ -45,8 +46,9 @@ assets/
   js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Journal,
                       Chronicles, Engineering, Wander and the questions
   js/engineering.js   Engineering page: project pop-outs and the section menu
-  js/journey.js       The questions (index.html): steps, dots, fades, full screen; remembers
-                      a visitor who has reached the landing
+  js/journey.js       The questions (index.html, index-a.html): steps, dots, fades, and on
+                      index-a.html the full-screen view; remembers a visitor who has
+                      reached the landing
   js/fade.js          The slow fade between the dark questions and the light site, both
                       ways (loaded in every page's <head>)
   js/wander.js        Wander page: mixes and sizes the pieces on the wall
@@ -127,7 +129,8 @@ Image names are case-sensitive on the live site: `p-Leuven.jpg` and
 
 ## Preview and publish
 
-- **Preview:** open `index.html` in a browser (add `?again` to start the questions from the top once you've been through them). Everything works offline.
+- **Preview:** open `index.html` in a browser (add `?again` to the address to start the
+  questions from the top once you've been through them). Everything works offline.
 - **Publish:** commit the changes and push to `main` (in GitHub Desktop:
   write a summary, "Commit to main", then "Push origin"). The live site
   updates within a minute or two.
