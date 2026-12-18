@@ -3,16 +3,18 @@
   The site's front door: a journey through nine questions, one full screen at a time, on
   the dark plum, with one work in conversation with each question. (The earlier version,
   with several works per question, is index-a.html.)
-  The first four complete one sentence ("What does it mean… to be seen / to be lost / to
-  be whole"); the last step (#human) is the landing, with the way out into the
-  rest of the site (home.html).
+  It opens on the landing (#human): the question, the portrait, and two ways on - begin
+  the questions, or go out into the light (home.html). A first visit is invited to begin
+  (and the page doesn't scroll until a choice is made, so the music can start); after
+  someone has reached the last question once, the way out comes first.
+  The first four questions complete one sentence ("What does it mean… to be seen / to be
+  lost / to be whole"); the last, "Come explore with me", ends with the red way out.
   Each work hangs on a 16:9 stage: --x and --y are its top-left corner and --w its width,
   as shares of the stage (its height follows from the image). Paintings get the white
   frame, photographs the blue glass frame. The works aren't clickable; they just hang
   there. Scrolling, the dots and the fades are in assets/js/journey.js; styles are in
   assets/css/journey.css (the one-work layout is the "single" part at the end).
-  First visit: starts at the top. After someone has reached the landing once, later visits
-  open straight on it (index.html?again starts from the top anyway).
+  index.html?again shows the first-visit landing anyway.
 -->
 <html lang="en">
   <head>
@@ -29,8 +31,9 @@
     <link rel="stylesheet" href="assets/css/journey.css" />
   </head>
   <body data-page="journey" class="single">
-    <!-- Progress dots (top left); on the landing they open out into the list of questions -->
+    <!-- Progress dots (top left); hover them to see the questions -->
     <nav class="dots" aria-label="The questions">
+        <a href="#human" data-step="human"><i></i><span>What does it mean to be human?</span></a>
         <a href="#start" data-step="start"><i></i><span>What does it mean…</span></a>
         <a href="#seen" data-step="seen"><i></i><span>To be seen</span></a>
         <a href="#lost" data-step="lost"><i></i><span>To be lost</span></a>
@@ -39,22 +42,44 @@
         <a href="#everywhere" data-step="everywhere"><i></i><span>When we can be everywhere but belong nowhere</span></a>
         <a href="#choose" data-step="choose"><i></i><span>Who do we choose to be?</span></a>
         <a href="#explore" data-step="explore"><i></i><span>Come explore with me</span></a>
-        <a href="#human" data-step="human"><i></i><span>What does it mean to be human?</span></a>
     </nav>
     <!-- Skip the questions, straight to Home -->
     <a class="skip" href="home.html" title="Skip to the site" aria-label="Skip to the site">↓</a>
     <main>
-      <!-- 1. What does it mean… -->
+      <!-- 1. The landing: the question and the portrait. A first visit is invited to begin
+           the questions (with a quiet link straight to the site); a returning visitor gets
+           the way out into the light first (white here; red at the end of the questions) (with a quiet link to walk through again).
+           journey.js adds .returning to <html> for a returning visitor. -->
+      <section class="step human" id="human" aria-labelledby="q-human">
+        <div class="hwrap">
+          <div class="htext">
+            <h1 class="q" id="q-human">What does it mean to be human?</h1>
+            <div class="choice first-visit">
+              <a class="out begin" href="#start">Begin exploring ↓</a>
+              <a class="alt" href="home.html">or go straight to the site →</a>
+            </div>
+            <div class="choice return-visit">
+              <a class="out" href="home.html">Out of the darkness and into the light →</a>
+              <a class="alt again" href="#start">or walk through again ↓</a>
+            </div>
+          </div>
+          <figure class="work hportrait">
+            <img src="assets/img/about/a-human.jpg" alt="Daniel Enrique Martinez in his studio, holding a paintbrush toward the camera" width="894" height="1117" />
+          </figure>
+        </div>
+        <a class="logo sig" href="home.html">Daniel Enrique Martinez</a>
+      </section>
+      <!-- 2. What does it mean… -->
       <section class="step" id="start" aria-labelledby="q-start">
         <div class="stage">
-          <h1 class="q left" id="q-start">What does it mean…</h1>
+          <h2 class="q left" id="q-start">What does it mean…</h2>
           <figure class="work photo" style="--x:54.91%;--y:6.67%;--w:32.69%;--i:0">
-            <img src="assets/img/photography/2026-03_Candle_HIGHLIGHT.jpg" alt="Candle" width="1341" height="2000" />
+            <img src="assets/img/photography/2026-03_Candle_HIGHLIGHT.jpg" alt="Candle" width="1341" height="2000" loading="lazy" />
           </figure>
         </div>
         <a class="next" href="#seen" aria-label="Next: To be seen">↓</a>
       </section>
-      <!-- 2. To be seen -->
+      <!-- 3. To be seen -->
       <section class="step" id="seen" aria-labelledby="q-seen">
         <div class="stage">
           <h2 class="q right" id="q-seen">to be seen</h2>
@@ -64,7 +89,7 @@
         </div>
         <a class="next" href="#lost" aria-label="Next: To be lost">↓</a>
       </section>
-      <!-- 3. To be lost -->
+      <!-- 4. To be lost -->
       <section class="step" id="lost" aria-labelledby="q-lost">
         <div class="stage">
           <h2 class="q right" id="q-lost">to be lost</h2>
@@ -74,7 +99,7 @@
         </div>
         <a class="next" href="#whole" aria-label="Next: To be whole">↓</a>
       </section>
-      <!-- 4. To be whole -->
+      <!-- 5. To be whole -->
       <section class="step" id="whole" aria-labelledby="q-whole">
         <div class="stage">
           <h2 class="q right" id="q-whole">to be whole</h2>
@@ -84,7 +109,7 @@
         </div>
         <a class="next" href="#faster" aria-label="Next: In a world that moves faster than us">↓</a>
       </section>
-      <!-- 5. In a world that moves faster than us -->
+      <!-- 6. In a world that moves faster than us -->
       <section class="step" id="faster" aria-labelledby="q-faster">
         <div class="stage">
           <h2 class="q left" id="q-faster">In a world that moves faster than us</h2>
@@ -94,7 +119,7 @@
         </div>
         <a class="next" href="#everywhere" aria-label="Next: When we can be everywhere but belong nowhere">↓</a>
       </section>
-      <!-- 6. When we can be everywhere but belong nowhere -->
+      <!-- 7. When we can be everywhere but belong nowhere -->
       <section class="step" id="everywhere" aria-labelledby="q-everywhere">
         <div class="stage">
           <h2 class="q right" id="q-everywhere">When we can be everywhere but belong nowhere</h2>
@@ -104,7 +129,7 @@
         </div>
         <a class="next" href="#choose" aria-label="Next: Who do we choose to be?">↓</a>
       </section>
-      <!-- 7. Who do we choose to be? -->
+      <!-- 8. Who do we choose to be? -->
       <section class="step" id="choose" aria-labelledby="q-choose">
         <div class="stage">
           <h2 class="q left" id="q-choose">Who do we choose to be?</h2>
@@ -114,28 +139,17 @@
         </div>
         <a class="next" href="#explore" aria-label="Next: Come explore with me">↓</a>
       </section>
-      <!-- 8. Come explore with me -->
+      <!-- 9. Come explore with me -->
       <section class="step" id="explore" aria-labelledby="q-explore">
         <div class="stage">
-          <h2 class="q right" id="q-explore">Come explore with me</h2>
+          <div class="q right qend">
+            <h2 id="q-explore">Come explore with me</h2>
+            <a class="out red" href="home.html">Out of the darkness and into the light →</a>
+          </div>
           <figure class="work photo" style="--x:12.41%;--y:6.67%;--w:32.69%;--i:0">
             <img src="assets/img/photography/2026-03_urban-bridge-shadow.jpg" alt="Urban Bridge — Shadow I" width="1341" height="2000" loading="lazy" />
           </figure>
         </div>
-        <a class="next" href="#human" aria-label="Next: What does it mean to be human?">↓</a>
-      </section>
-      <!-- 9. The landing: the question, the portrait, and the way out into the rest of the site -->
-      <section class="step human" id="human" aria-labelledby="q-human">
-        <div class="hwrap">
-          <div class="htext">
-            <h1 class="q" id="q-human">What does it mean to be human?</h1>
-            <a class="out" href="home.html">Out of the darkness and into the light →</a>
-          </div>
-          <figure class="work hportrait">
-            <img src="assets/img/about/a-human.jpg" alt="Daniel Enrique Martinez in his studio, holding a paintbrush toward the camera" width="894" height="1117" loading="lazy" />
-          </figure>
-        </div>
-        <a class="logo sig" href="home.html">Daniel Enrique Martinez</a>
       </section>
     </main>
     <script src="assets/js/journey.js"></script>

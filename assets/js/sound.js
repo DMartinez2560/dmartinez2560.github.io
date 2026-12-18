@@ -94,7 +94,7 @@
   };
   if (musicHere) {
     start();
-    for (const type of ['pointerdown', 'keydown', 'touchend']) {
+    for (const type of ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend']) {
       document.addEventListener(type, start, { passive: true });
     }
     // Remember where the music was, for the next dark room.
@@ -141,9 +141,10 @@
       return;
     }
     if (e.target.closest('.sound')) return; // handled by the speaker button itself
-    // In the questions, the arrows and dots get their sound when the next question
-    // arrives (below), so it isn't heard twice.
-    if (page === 'journey' && e.target.closest('.next, .dots a')) return;
+    // In the questions, links to another question (the arrows, the dots, "Begin
+    // exploring") get their sound when that question arrives (below), so it isn't heard
+    // twice.
+    if (page === 'journey' && e.target.closest('a[href^="#"]')) return;
     const el = e.target.closest(CLICKABLE);
     if (!el || !on) return;
     play(button);

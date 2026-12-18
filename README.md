@@ -7,10 +7,13 @@ JavaScript, no build step), hosted free on GitHub Pages.
 ## Folder structure
 
 ```
-index.html            The front door: nine dark full-screen steps through the questions
-                      (from Dani's deck), one work per question, ending on the landing
-                      (#human) with the way out into the site. Steps: #start #seen #lost
-                      #whole #faster #everywhere #choose #explore #human.
+index.html            The front door: nine dark full-screen steps. It opens on the landing
+                      (#human: the question and the portrait), which holds still until
+                      the visitor clicks "Begin exploring" (so the music can start) or
+                      goes to the site; then the questions (from Dani's deck), one work
+                      each, ending on "Come explore with me" and the red way out.
+                      Returning visitors get the way out first. Steps: #human #start
+                      #seen #lost #whole #faster #everywhere #choose #explore.
                       A red ↓ (bottom left) skips to Home; the plum ↑ before the name
                       in every page's top bar goes back to the landing (#human).
                       Styles: css/journey.css; scrolling, dots and fades: js/journey.js
@@ -46,9 +49,9 @@ assets/
   js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Journal,
                       Chronicles, Engineering, Wander and the questions
   js/engineering.js   Engineering page: project pop-outs and the section menu
-  js/journey.js       The questions (index.html, index-a.html): steps, dots, fades, and on
-                      index-a.html the full-screen view; remembers a visitor who has
-                      reached the landing
+  js/journey.js       The questions (index.html, index-a.html): the landing's hold and
+                      first/returning versions, one step per scroll, dots, fades, and on
+                      index-a.html the full-screen view
   js/sound.js         Music and sounds (files in audio/): ambient music in the dark rooms
                       (the questions and Wander), the transition over each slow fade, the
                       button sound, and the speaker button (bottom right) that turns them off

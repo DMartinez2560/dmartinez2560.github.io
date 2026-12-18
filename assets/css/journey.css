@@ -173,8 +173,9 @@ html:has(body[data-page='journey']) {
   opacity: 1;
 }
 
-/* Progress dots, top left; the current step's dot is filled. On the landing they open out
-   into the list of questions (body.at-human). */
+/* Progress dots, top left; the current step's dot is filled. Hover a dot to see its
+   question. (index-a.html, which ends on the landing: there they open out into the list
+   of questions.) */
 .dots {
   position: fixed;
   left: 28px;
@@ -216,16 +217,16 @@ html:has(body[data-page='journey']) {
 }
 .dots a:hover span,
 .dots a:focus-visible span,
-.at-human .dots span {
+body:not(.single).at-human .dots span {
   opacity: 0.8;
   max-width: 420px;
 }
-.at-human .dots a:hover span {
+body:not(.single).at-human .dots a:hover span {
   opacity: 1;
 }
 
-/* Skip: a red ↓ in the bottom-left corner, straight to Home (hidden on the landing,
-   which has its own way out) */
+/* Skip: a red ↓ in the bottom-left corner, straight to Home (hidden on the landing and on
+   the last question, which have their own way out) */
 .skip {
   position: fixed;
   left: 24px;
@@ -248,12 +249,13 @@ html:has(body[data-page='journey']) {
 .skip:hover {
   transform: translateY(2px);
 }
-.at-human .skip {
+.at-human .skip,
+.at-end .skip {
   opacity: 0;
   pointer-events: none;
 }
 
-/* 9. The landing: the question and the way out, centred, beside a large portrait */
+/* The landing: the question and the ways on, centred, beside a large portrait */
 .human .hwrap {
   width: min(100vw - 80px, 1300px);
   display: grid;
@@ -287,11 +289,95 @@ html:has(body[data-page='journey']) {
     opacity 1s 1.4s,
     background 0.3s;
 }
-.human.in .out {
+.step.in .out {
+  opacity: 1;
+}
+/* On the landing the button (and the quiet link under it) comes up soon after the
+   question */
+.human .out,
+.human .alt {
+  opacity: 0;
+  transition:
+    opacity 0.6s 0.3s,
+    background 0.3s;
+}
+.human.in .alt {
+  opacity: 0.62;
+}
+.human.in .alt:hover {
   opacity: 1;
 }
 .out:hover {
   background: #fff;
+}
+/* The red way out at the end of the questions */
+.out.red {
+  background: var(--red);
+  color: #fff;
+}
+.out.red:hover {
+  background: #e83a31;
+}
+
+/* The landing's two ways on: the button, and a quiet text link beneath it. A first visit
+   sees "Begin exploring"; a returning visitor (<html class="returning">, set by
+   journey.js) sees the way out first. */
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.choice.return-visit {
+  display: none;
+}
+.returning .choice.first-visit {
+  display: none;
+}
+.returning .choice.return-visit {
+  display: flex;
+}
+.alt {
+  color: var(--pale);
+  opacity: 0.62;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(243, 233, 240, 0.35);
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.alt:hover {
+  opacity: 1;
+}
+/* Until a choice is made the landing holds still (journey.js); scrolling gives the way
+   in a gentle pulse */
+html.held {
+  overflow: hidden;
+}
+.nudge {
+  animation: nudge 0.7s ease;
+}
+@keyframes nudge {
+  40% {
+    transform: translateY(5px) scale(1.04);
+    opacity: 1;
+  }
+}
+
+/* "Come explore with me": the question, with the red way out beneath it */
+.q.qend {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4cqh;
+}
+.qend h2 {
+  margin: 0;
+  font: inherit;
+}
+.qend .out {
+  font-family: 'DM Sans', sans-serif;
 }
 .hportrait.work {
   position: static;
@@ -415,7 +501,7 @@ html:has(body[data-page='journey']) {
     width: 8px;
     height: 8px;
   }
-  .at-human .dots span,
+  body:not(.single).at-human .dots span,
   .dots a:hover span {
     opacity: 0;
     max-width: 0;
@@ -450,7 +536,8 @@ html:has(body[data-page='journey']) {
 @media (prefers-reduced-motion: reduce) {
   .step .q,
   .step .work,
-  .out {
+  .out,
+  .human .alt {
     opacity: 1;
     transform: none;
     transition: none;

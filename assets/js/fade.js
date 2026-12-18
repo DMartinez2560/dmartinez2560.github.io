@@ -3,9 +3,9 @@
  * Loaded in the <head> of every page, so that a page arriving mid-fade starts covered
  * (no flash) and then fades in. The styles are at the end of main.css.
  *
- * - Out of the questions into the light (the "Out of the darkness and into the light"
- *   button, the red skip ↓, the name on the landing): the plum fades to light, then Home
- *   fades in.
+ * - Out of the questions into the light (any link to Home there: "Out of the darkness and
+ *   into the light", "or go straight to the site", the red skip ↓, the name on the
+ *   landing): the plum fades to light, then Home fades in.
  * - Back to the questions (the plum ↑ by the name, the footer question): the page fades
  *   to plum, then the landing fades in.
  * - Into the Wander page (any link to wander.html): the page fades to the Wander room's
@@ -46,7 +46,7 @@
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
     const page = document.body.dataset.page;
     let link;
-    if (page === 'journey' && (link = e.target.closest('a.out, a.skip, a.logo.sig')))
+    if (page === 'journey' && (link = e.target.closest('a[href="home.html"]')))
       return { link, url: link.href, to: 'light' };
     if (page !== 'journey' && (link = e.target.closest('a.to-q, a.footq')))
       return { link, url: 'index.html#human', to: 'dark' };
