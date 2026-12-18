@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+  THE EARLIER VERSION of the journey (several works per question), kept so it's easy to
+  switch back: the front door is now index.html (one work per question).
+  A journey through nine questions, one full screen at a time, on
+  the dark plum. The first four complete one sentence ("What does it mean… to be seen / to
+  be lost / to be whole"); the last step (#human) is the landing, with the way out into the
+  rest of the site (home.html).
+  Each work hangs on a 16:9 stage: --x and --y are its top-left corner and --w its width,
+  as shares of the stage (its height follows from the image). Paintings get the white
+  frame, photographs the blue glass frame. Scrolling, the dots, the fades and the
+  full-screen view are in assets/js/journey.js; styles are in assets/css/journey.css.
+  First visit: starts at the top. After someone has reached the landing once, later visits
+  open straight on it (index.html?again starts from the top anyway).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What does it mean to be human? · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="Daniel Enrique Martinez: artist, engineer and lifelong student. A journey through paintings and photographs, asking what it means to be human."
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/fade.js"></script>
+    <link rel="stylesheet" href="assets/css/journey.css" />
+  </head>
+  <body data-page="journey">
+    <!-- Progress dots (top left); on the landing they open out into the list of questions -->
+    <nav class="dots" aria-label="The questions">
+        <a href="#start" data-step="start"><i></i><span>What does it mean…</span></a>
+        <a href="#seen" data-step="seen"><i></i><span>To be seen</span></a>
+        <a href="#lost" data-step="lost"><i></i><span>To be lost</span></a>
+        <a href="#whole" data-step="whole"><i></i><span>To be whole</span></a>
+        <a href="#faster" data-step="faster"><i></i><span>In a world that moves faster than us</span></a>
+        <a href="#everywhere" data-step="everywhere"><i></i><span>When we can be everywhere but belong nowhere</span></a>
+        <a href="#choose" data-step="choose"><i></i><span>Who do we choose to be?</span></a>
+        <a href="#explore" data-step="explore"><i></i><span>Come explore with me</span></a>
+        <a href="#human" data-step="human"><i></i><span>What does it mean to be human?</span></a>
+    </nav>
+    <!-- Skip the questions, straight to Home -->
+    <a class="skip" href="home.html" title="Skip to the site" aria-label="Skip to the site">↓</a>
+    <main>
+      <!-- 1. What does it mean… -->
+      <section class="step" id="start" aria-labelledby="q-start">
+        <div class="stage">
+          <h1 class="q left" id="q-start">What does it mean…</h1>
+          <button type="button" class="work photo" style="--x:61.88%;--y:7.78%;--w:31.85%;--i:0" data-src="assets/img/photography/2026-03_Candle_HIGHLIGHT.jpg" data-title="Candle">
+            <img src="assets/img/photography/2026-03_Candle_HIGHLIGHT.jpg" alt="Candle" width="1341" height="2000" />
+          </button>
+        </div>
+        <a class="next" href="#seen" aria-label="Next: To be seen">↓</a>
+      </section>
+      <!-- 2. To be seen -->
+      <section class="step" id="seen" aria-labelledby="q-seen">
+        <div class="stage">
+          <h2 class="q right" id="q-seen">to be seen</h2>
+          <button type="button" class="work painting" style="--x:5.62%;--y:8.89%;--w:25.36%;--i:0" data-src="assets/img/paintings/p-what-is-love.jpg" data-title="What is love?" data-painting>
+            <img src="assets/img/paintings/p-what-is-love.jpg" alt="What is love?" width="900" height="732" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:35.62%;--y:5.56%;--w:20.50%;--i:1" data-src="assets/img/paintings/p-syanne.jpg" data-title="Syanne" data-painting>
+            <img src="assets/img/paintings/p-syanne.jpg" alt="Syanne" width="1120" height="1400" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:9.38%;--y:55.56%;--w:27.03%;--i:2" data-src="assets/img/photography/2026-02_Drawings-scattered-on-floor.jpg" data-title="Drawings Scattered on Floor">
+            <img src="assets/img/photography/2026-02_Drawings-scattered-on-floor.jpg" alt="Drawings Scattered on Floor" width="2000" height="1341" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:41.25%;--y:56.67%;--w:14.25%;--i:3" data-src="assets/img/photography/2026-06_Hallway.jpg" data-title="Hallway">
+            <img src="assets/img/photography/2026-06_Hallway.jpg" alt="Hallway" width="1341" height="2000" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#lost" aria-label="Next: To be lost">↓</a>
+      </section>
+      <!-- 3. To be lost -->
+      <section class="step" id="lost" aria-labelledby="q-lost">
+        <div class="stage">
+          <h2 class="q right" id="q-lost">to be lost</h2>
+          <button type="button" class="work painting" style="--x:3.75%;--y:7.78%;--w:18.75%;--i:0" data-src="assets/img/paintings/p-ransack-reality.jpg" data-title="Ransack Reality" data-painting>
+            <img src="assets/img/paintings/p-ransack-reality.jpg" alt="Ransack Reality" width="1400" height="1400" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:25.62%;--y:4.44%;--w:18.82%;--i:1" data-src="assets/img/paintings/p-one-side-of-solitude.jpg" data-title="One Side of Solitude" data-painting>
+            <img src="assets/img/paintings/p-one-side-of-solitude.jpg" alt="One Side of Solitude" width="695" height="900" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:47.50%;--y:14.44%;--w:15.62%;--i:2" data-src="assets/img/photography/m017-1.jpg" data-title="Street Reflections">
+            <img src="assets/img/photography/m017-1.jpg" alt="Street Reflections" width="1000" height="1000" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:6.25%;--y:52.22%;--w:24.24%;--i:3" data-src="assets/img/photography/2026-08-MARTA-Station.jpg" data-title="MARTA Station">
+            <img src="assets/img/photography/2026-08-MARTA-Station.jpg" alt="MARTA Station" width="2000" height="1341" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:33.75%;--y:56.67%;--w:27.25%;--i:4" data-src="assets/img/paintings/p-the-archivist.jpg" data-title="The Archivist" data-painting>
+            <img src="assets/img/paintings/p-the-archivist.jpg" alt="The Archivist" width="900" height="640" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#whole" aria-label="Next: To be whole">↓</a>
+      </section>
+      <!-- 4. To be whole -->
+      <section class="step" id="whole" aria-labelledby="q-whole">
+        <div class="stage">
+          <h2 class="q right" id="q-whole">to be whole</h2>
+          <button type="button" class="work painting" style="--x:3.75%;--y:5.56%;--w:22.68%;--i:0" data-src="assets/img/paintings/p-altar-ego.jpg" data-title="Altar Ego" data-painting>
+            <img src="assets/img/paintings/p-altar-ego.jpg" alt="Altar Ego" width="695" height="900" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:30.00%;--y:6.67%;--w:19.53%;--i:1" data-src="assets/img/paintings/p-on-memory.jpg" data-title="On Memory" data-painting>
+            <img src="assets/img/paintings/p-on-memory.jpg" alt="On Memory" width="1400" height="1120" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:53.75%;--y:12.22%;--w:12.57%;--i:2" data-src="assets/img/photography/2026-06_Waterfall.jpg" data-title="Waterfall">
+            <img src="assets/img/photography/2026-06_Waterfall.jpg" alt="Waterfall" width="1341" height="2000" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:6.88%;--y:65.56%;--w:22.39%;--i:3" data-src="assets/img/photography/m026-1.jpg" data-title="Birthday">
+            <img src="assets/img/photography/m026-1.jpg" alt="Birthday" width="1000" height="670" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:32.50%;--y:50.00%;--w:24.31%;--i:4" data-src="assets/img/paintings/p-self-portrait-almas-2.jpg" data-title="Self portrait (Almas 2)" data-painting>
+            <img src="assets/img/paintings/p-self-portrait-almas-2.jpg" alt="Self portrait (Almas 2)" width="900" height="671" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#faster" aria-label="Next: In a world that moves faster than us">↓</a>
+      </section>
+      <!-- 5. In a world that moves faster than us -->
+      <section class="step" id="faster" aria-labelledby="q-faster">
+        <div class="stage">
+          <h2 class="q centre" id="q-faster">In a world that moves faster than us</h2>
+          <button type="button" class="work photo" style="--x:4.38%;--y:6.67%;--w:24.36%;--i:0" data-src="assets/img/photography/m014-1.jpg" data-title="Playing with fire">
+            <img src="assets/img/photography/m014-1.jpg" alt="Playing with fire" width="1000" height="744" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:76.88%;--y:4.44%;--w:18.02%;--i:1" data-src="assets/img/photography/2026-03_Respiration_HIGHLIGHT.jpg" data-title="Respiration">
+            <img src="assets/img/photography/2026-03_Respiration_HIGHLIGHT.jpg" alt="Respiration" width="1341" height="2000" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:14.37%;--y:51.11%;--w:16.34%;--i:2" data-src="assets/img/photography/2026-05_urban-night-buildings.jpg" data-title="Urban Night Buildings">
+            <img src="assets/img/photography/2026-05_urban-night-buildings.jpg" alt="Urban Night Buildings" width="1341" height="2000" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:68.12%;--y:57.78%;--w:15.47%;--i:3" data-src="assets/img/photography/m019-1.jpg" data-title="Traffic Jam 2">
+            <img src="assets/img/photography/m019-1.jpg" alt="Traffic Jam 2" width="750" height="1000" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#everywhere" aria-label="Next: When we can be everywhere but belong nowhere">↓</a>
+      </section>
+      <!-- 6. When we can be everywhere but belong nowhere -->
+      <section class="step" id="everywhere" aria-labelledby="q-everywhere">
+        <div class="stage">
+          <h2 class="q centre" id="q-everywhere">When we can be everywhere but belong nowhere</h2>
+          <button type="button" class="work painting" style="--x:5.00%;--y:6.67%;--w:22.66%;--i:0" data-src="assets/img/paintings/p-11th-street-pub.jpg" data-title="11th Street Pub" data-painting>
+            <img src="assets/img/paintings/p-11th-street-pub.jpg" alt="11th Street Pub" width="1400" height="1120" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:70.00%;--y:5.56%;--w:24.24%;--i:1" data-src="assets/img/photography/2026-05_silly-goose-mosh_double_HIGHLIGHT.jpg" data-title="Silly Goose — Mosh">
+            <img src="assets/img/photography/2026-05_silly-goose-mosh_double_HIGHLIGHT.jpg" alt="Silly Goose — Mosh" width="2000" height="1341" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:3.75%;--y:63.33%;--w:24.24%;--i:2" data-src="assets/img/photography/2026-05-silly-goose-mosh-double2.jpg" data-title="Silly Goose — Mosh 2">
+            <img src="assets/img/photography/2026-05-silly-goose-mosh-double2.jpg" alt="Silly Goose — Mosh 2" width="2000" height="1341" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:72.50%;--y:58.89%;--w:24.22%;--i:3" data-src="assets/img/paintings/p-red-light-cafe.jpg" data-title="Red Light Cafe" data-painting>
+            <img src="assets/img/paintings/p-red-light-cafe.jpg" alt="Red Light Cafe" width="900" height="720" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#choose" aria-label="Next: Who do we choose to be?">↓</a>
+      </section>
+      <!-- 7. Who do we choose to be? -->
+      <section class="step" id="choose" aria-labelledby="q-choose">
+        <div class="stage">
+          <h2 class="q centre" id="q-choose">Who do we choose to be?</h2>
+          <button type="button" class="work painting" style="--x:8.75%;--y:4.44%;--w:13.50%;--i:0" data-src="assets/img/paintings/p-self-portrait-title-to-confirm.jpg" data-title="Self-portrait (title to confirm)" data-painting>
+            <img src="assets/img/paintings/p-self-portrait-title-to-confirm.jpg" alt="Self-portrait (title to confirm)" width="720" height="900" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:4.38%;--y:40.00%;--w:20.53%;--i:1" data-src="assets/img/photography/2026-06_Studio.jpg" data-title="Studio">
+            <img src="assets/img/photography/2026-06_Studio.jpg" alt="Studio" width="1341" height="2000" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:36.88%;--y:3.33%;--w:11.61%;--i:2" data-src="assets/img/photography/m021-1.jpg" data-title="Stillblue">
+            <img src="assets/img/photography/m021-1.jpg" alt="Stillblue" width="743" height="1000" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:76.88%;--y:4.44%;--w:16.52%;--i:3" data-src="assets/img/paintings/p-maria-victoria.jpg" data-title="Maria Victoria" data-painting>
+            <img src="assets/img/paintings/p-maria-victoria.jpg" alt="Maria Victoria" width="1000" height="1400" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:65.00%;--y:56.67%;--w:15.96%;--i:4" data-src="assets/img/photography/m011-1.jpg" data-title="Photograph">
+            <img src="assets/img/photography/m011-1.jpg" alt="Photograph" width="751" height="1000" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#explore" aria-label="Next: Come explore with me">↓</a>
+      </section>
+      <!-- 8. Come explore with me -->
+      <section class="step" id="explore" aria-labelledby="q-explore">
+        <div class="stage">
+          <h2 class="q centre" id="q-explore">Come explore with me</h2>
+          <button type="button" class="work painting" style="--x:7.50%;--y:4.44%;--w:17.97%;--i:0" data-src="assets/img/paintings/p-edward-mixing.jpg" data-title="Edward Mixing" data-painting>
+            <img src="assets/img/paintings/p-edward-mixing.jpg" alt="Edward Mixing" width="900" height="720" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:3.75%;--y:37.78%;--w:16.41%;--i:1" data-src="assets/img/paintings/p-parc-caillebotte.jpg" data-title="Parc Caillebotte" data-painting>
+            <img src="assets/img/paintings/p-parc-caillebotte.jpg" alt="Parc Caillebotte" width="900" height="720" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:8.12%;--y:65.56%;--w:21.09%;--i:2" data-src="assets/img/paintings/p-midnight-fire.jpg" data-title="Midnight Fire" data-painting>
+            <img src="assets/img/paintings/p-midnight-fire.jpg" alt="Midnight Fire" width="900" height="720" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:38.12%;--y:3.33%;--w:10.48%;--i:3" data-src="assets/img/photography/2026-03_urban-bridge-shadow.jpg" data-title="Urban Bridge — Shadow I">
+            <img src="assets/img/photography/2026-03_urban-bridge-shadow.jpg" alt="Urban Bridge — Shadow I" width="1341" height="2000" loading="lazy" />
+          </button>
+          <button type="button" class="work painting" style="--x:65.62%;--y:5.56%;--w:25.00%;--i:4" data-src="assets/img/paintings/p-rohan-at-cafe-intermezzo.jpg" data-title="Rohan at Café Intermezzo" data-painting>
+            <img src="assets/img/paintings/p-rohan-at-cafe-intermezzo.jpg" alt="Rohan at Café Intermezzo" width="1400" height="700" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:81.25%;--y:36.67%;--w:15.09%;--i:5" data-src="assets/img/photography/2026-03_studio-dark-desk.jpg" data-title="Studio — Dark Desk">
+            <img src="assets/img/photography/2026-03_studio-dark-desk.jpg" alt="Studio — Dark Desk" width="1341" height="2000" loading="lazy" />
+          </button>
+          <button type="button" class="work photo" style="--x:60.00%;--y:62.22%;--w:12.15%;--i:6" data-src="assets/img/photography/2026-03_Skate-blur-2.jpg" data-title="Skate Blur II">
+            <img src="assets/img/photography/2026-03_Skate-blur-2.jpg" alt="Skate Blur II" width="1341" height="2000" loading="lazy" />
+          </button>
+        </div>
+        <a class="next" href="#human" aria-label="Next: What does it mean to be human?">↓</a>
+      </section>
+      <!-- 9. The landing: the question, the portrait, and the way out into the rest of the site -->
+      <section class="step human" id="human" aria-labelledby="q-human">
+        <div class="hwrap">
+          <div class="htext">
+            <h1 class="q" id="q-human">What does it mean to be human?</h1>
+            <a class="out" href="home.html">Out of the darkness and into the light →</a>
+          </div>
+          <button type="button" class="work hportrait" data-src="assets/img/about/a-human.jpg" data-title="Daniel Enrique Martinez, in the studio">
+            <img src="assets/img/about/a-human.jpg" alt="Daniel Enrique Martinez in his studio, holding a paintbrush toward the camera" width="894" height="1117" loading="lazy" />
+          </button>
+        </div>
+        <a class="logo sig" href="home.html">Daniel Enrique Martinez</a>
+      </section>
+    </main>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/journey.js"></script>
+  </body>
+</html>

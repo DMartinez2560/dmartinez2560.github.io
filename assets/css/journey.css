@@ -1,0 +1,502 @@
+/* The journey (index.html): nine dark full-screen steps, one question each, with the works
+   placed as on Dani's slides. journey.js adds .in to the step on screen (which fades it in),
+   marks the current dot, and opens works full screen. */
+
+body[data-page='journey'] {
+  /* The dark plum of the pop-outs, with a soft glow */
+  --night: #1e0218;
+  --pale: #f3e9f0;
+  background:
+    radial-gradient(60vw 60vh at 85% 10%, rgba(124, 30, 100, 0.35), transparent 70%),
+    radial-gradient(50vw 50vh at 10% 95%, rgba(51, 4, 40, 0.9), transparent 70%),
+    var(--night);
+  background-attachment: fixed;
+  color: var(--pale);
+}
+/* One step per scroll: each step snaps into place and can't be skipped past */
+html:has(body[data-page='journey']) {
+  scroll-snap-type: y mandatory;
+  /* No top bar here, so no room kept for one (main.css keeps 96px on other pages) */
+  scroll-padding-top: 0;
+}
+.step {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* The stage: a 16:9 box as large as fits. Each work's --x, --y (top-left corner) and --w
+   (width) are shares of it, set in index.html; sizes inside scale with it (cqh units). */
+.stage {
+  position: relative;
+  width: min(100vw - 120px, (100svh - 70px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: size;
+}
+.q {
+  position: absolute;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--pale);
+}
+/* "What does it mean…" on the left; "to be seen / lost / whole" on the right, finishing
+   the sentence; the later questions in the middle, with the works around them */
+.q.left {
+  left: 3%;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  font-size: 7.2cqh;
+}
+.q.right {
+  left: 68%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  font-size: 7.2cqh;
+}
+.q.centre {
+  left: 29%;
+  width: 42%;
+  top: 25%;
+  bottom: 25%;
+  justify-content: center;
+  text-align: center;
+  font-size: 5.6cqh;
+  text-wrap: balance;
+}
+.work {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  box-sizing: border-box;
+  border: 0;
+  cursor: zoom-in;
+  line-height: 0;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    filter 0.3s;
+}
+.work img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Paintings: the white rounded frame of the painting pop-outs */
+.work.painting {
+  padding: 0.9cqh;
+  background: var(--frame);
+  border-radius: 1.8cqh;
+  box-shadow: 0 2.4cqh 5cqh -1.4cqh rgba(0, 0, 0, 0.6);
+}
+.work.painting img {
+  border-radius: 0.9cqh;
+}
+/* Photographs: the blue glass frame of the Photography page */
+.work.photo {
+  padding: 1.2cqh;
+  background: rgba(124, 156, 255, 0.12);
+  border-radius: 1cqh;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(124, 156, 255, 0.55),
+    0 1.4cqh 3.4cqh rgba(0, 0, 0, 0.45);
+}
+.work.photo img {
+  border-radius: 0.4cqh;
+}
+.work:hover,
+.work:focus-visible {
+  filter: brightness(1.08);
+}
+.work:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 4px;
+}
+
+/* Motion: on arriving, the question fades in, then the works settle in one by one.
+   Leaving a step fades everything out, so each step builds itself fresh. */
+.step .q,
+.step .work {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.step.in .q {
+  opacity: 1;
+  transform: none;
+  transition-duration: 1.1s;
+}
+.step.in .work {
+  opacity: 1;
+  transform: none;
+  /* settle in one after another; the hover glow stays immediate */
+  transition:
+    opacity 1s calc(0.6s + var(--i) * 0.2s),
+    transform 1s calc(0.6s + var(--i) * 0.2s),
+    filter 0.3s;
+}
+
+/* The ↓ at the bottom of each step, to the next one */
+.next {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pale);
+  border: 1px solid rgba(236, 231, 238, 0.35);
+  text-decoration: none;
+  font-size: 18px;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.next:hover {
+  opacity: 1;
+}
+
+/* Progress dots, top left; the current step's dot is filled. On the landing they open out
+   into the list of questions (body.at-human). */
+.dots {
+  position: fixed;
+  left: 28px;
+  top: 28px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dots a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--pale);
+  text-decoration: none;
+  font-size: 14px;
+}
+.dots i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 233, 240, 0.6);
+  transition: background 0.3s;
+}
+.dots a[aria-current] i {
+  background: var(--pale);
+  border-color: var(--pale);
+}
+.dots span {
+  /* Labels: hidden while walking through, except on hover */
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    opacity 0.4s,
+    max-width 0.4s;
+}
+.dots a:hover span,
+.dots a:focus-visible span,
+.at-human .dots span {
+  opacity: 0.8;
+  max-width: 420px;
+}
+.at-human .dots a:hover span {
+  opacity: 1;
+}
+
+/* Skip: a red ↓ in the bottom-left corner, straight to Home (hidden on the landing,
+   which has its own way out) */
+.skip {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    opacity 0.4s;
+}
+.skip:hover {
+  transform: translateY(2px);
+}
+.at-human .skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 9. The landing: the question and the way out, centred, beside a large portrait */
+.human .hwrap {
+  width: min(100vw - 80px, 1300px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 56px;
+  align-items: center;
+}
+.human .q {
+  position: static;
+  font-size: clamp(34px, 3.6vw, 60px);
+  text-align: center;
+  justify-content: center;
+}
+.htext {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.out {
+  display: inline-block;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  opacity: 0;
+  transition:
+    opacity 1s 1.4s,
+    background 0.3s;
+}
+.human.in .out {
+  opacity: 1;
+}
+.out:hover {
+  background: #fff;
+}
+.hportrait.work {
+  position: static;
+  width: auto;
+  padding: 12px;
+  background: var(--frame);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.7);
+}
+.hportrait img {
+  width: auto;
+  max-height: 84svh;
+  max-width: 46vw;
+  border-radius: 12px;
+}
+/* The name, as in the site's top bar */
+.logo.sig {
+  position: absolute;
+  left: 28px;
+  bottom: 26px;
+  margin: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Full-screen view of a work (same as Wander's): as large as the screen allows, on black */
+.lb-wall {
+  background: rgba(0, 0, 0, 0.97);
+}
+.lb-wall .lbox {
+  background: transparent;
+  max-width: none;
+  max-height: 96vh;
+  overflow: visible;
+  justify-content: center;
+}
+.wfull {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.wfull img {
+  width: 94vw;
+  height: calc(96vh - 44px);
+  object-fit: contain;
+}
+.wfull figcaption {
+  font-size: 14px;
+  color: #b0a5b4;
+}
+.wfull a {
+  color: inherit;
+}
+.wfull a:hover {
+  color: var(--pale);
+}
+
+/* Phones: no 16:9 stage; the question on top and the works in a loose scatter below.
+   Steps can be taller than the screen, so snapping is gentler. */
+@media (max-width: 760px) {
+  html:has(body[data-page='journey']) {
+    scroll-snap-type: y proximity;
+  }
+  .step {
+    height: auto;
+    min-height: 100svh;
+    padding: 72px 20px 90px 44px;
+    scroll-snap-stop: normal;
+  }
+  .stage {
+    width: 100%;
+    aspect-ratio: auto;
+    container-type: normal;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 22px 0;
+  }
+  .q,
+  .q.left,
+  .q.right,
+  .q.centre {
+    position: static;
+    width: 100%;
+    margin-bottom: 18px;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: clamp(26px, 7.5vw, 38px);
+  }
+  .work {
+    position: static;
+    width: 46%;
+  }
+  .work.painting {
+    padding: 6px;
+    border-radius: 12px;
+  }
+  .work.photo {
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .work:nth-of-type(3n + 2) {
+    margin-top: 40px;
+  }
+  .work:nth-of-type(3n) {
+    width: 62%;
+    margin-inline: auto;
+  }
+  .work:only-of-type {
+    width: 80%;
+  }
+  .dots {
+    left: 14px;
+    top: 20px;
+    gap: 9px;
+  }
+  .dots i {
+    width: 8px;
+    height: 8px;
+  }
+  .at-human .dots span,
+  .dots a:hover span {
+    opacity: 0;
+    max-width: 0;
+  }
+  .skip {
+    left: 14px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+  .human .hwrap {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hportrait.work {
+    width: 100%;
+    padding: 8px;
+  }
+  .hportrait img {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+  }
+  .logo.sig {
+    position: static;
+    display: inline-block;
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step .q,
+  .step .work,
+  .out {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------
+   The one-work layout (index.html; <body class="single">): one work per question. The question takes one half of the stage and the work the other, so the two
+   are in conversation; the side alternates from step to step.
+   --------------------------------------------------------------------------------------- */
+.single .q.left,
+.single .q.right {
+  width: 36%;
+  font-size: 6.4cqh;
+  text-wrap: balance;
+}
+.single .q.left {
+  left: 6%;
+}
+.single .q.right {
+  left: auto;
+  right: 4%;
+}
+/* The works just hang there (figures, not buttons): no zoom cursor, no hover */
+.single .work {
+  margin: 0;
+  cursor: default;
+}
+.single .work:hover {
+  filter: none;
+}
+/* The one work gets a slightly heavier frame and shadow, as it hangs alone */
+.single .work.painting {
+  padding: 1.2cqh;
+  border-radius: 2.2cqh;
+}
+.single .work.photo {
+  padding: 1.5cqh;
+}
+@media (max-width: 760px) {
+  .single .q.left,
+  .single .q.right {
+    width: 100%;
+    font-size: clamp(26px, 7.5vw, 38px);
+  }
+  .single .work,
+  .single .work:nth-of-type(n) {
+    width: 100%;
+    margin-top: 0;
+  }
+}

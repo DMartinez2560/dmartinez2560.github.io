@@ -136,7 +136,7 @@
     return openId;
   };
 
-  /* ---------- Home (index.html): newest paintings, as many as fit in one row ---------- */
+  /* ---------- Home (home.html): newest paintings, as many as fit in one row ---------- */
   if (page === 'home') {
     const recent = P.filter((p) => p.image).slice(0, 8);
     const host = document.getElementById('recent');

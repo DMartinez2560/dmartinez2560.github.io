@@ -7,7 +7,16 @@ JavaScript, no build step), hosted free on GitHub Pages.
 ## Folder structure
 
 ```
-index.html            Home: introduction, About, ways into the site, recent paintings,
+index.html            The front door: nine dark full-screen steps through the questions
+                      (from Dani's deck), one work per question, ending on the landing (#human) with the way
+                      out into the site. Steps: #start #seen #lost #whole #faster
+                      #everywhere #choose #explore #human. Styles: css/journey.css;
+                      scrolling, dots, fades and full screen: js/journey.js
+index-a.html          The earlier version of the questions (several works per question,
+                      clickable full screen), kept so it's easy to switch back
+                      A red ↓ (bottom left) skips to Home; the plum ↑ before the name
+                      in every page's top bar goes back to the landing (#human)
+home.html             Home: introduction, About, ways into the site, recent paintings,
                       journal picks, contact (#about, #explore, #contact)
 paintings.html        All paintings, filtered by subject and year; a painting opens
                       in a pop-out view (paintings.html#p=<painting-id> opens one directly)
@@ -34,8 +43,12 @@ assets/
   js/app.js           Draws the Paintings page, the painting pop-out, the home page's
                       recent paintings and the Library from data.js
   js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Journal,
-                      Chronicles and Engineering
+                      Chronicles, Engineering, Wander and the questions
   js/engineering.js   Engineering page: project pop-outs and the section menu
+  js/journey.js       The questions (index.html): steps, dots, fades, full screen; remembers
+                      a visitor who has reached the landing
+  js/fade.js          The slow fade between the dark questions and the light site, both
+                      ways (loaded in every page's <head>)
   js/wander.js        Wander page: mixes and sizes the pieces on the wall
   js/photos.js        Draws the Photography page
   js/journal.js       Draws the Journal and Chronicles pages and the home page's journal picks
@@ -114,7 +127,7 @@ Image names are case-sensitive on the live site: `p-Leuven.jpg` and
 
 ## Preview and publish
 
-- **Preview:** open `index.html` in a browser. Everything works offline.
+- **Preview:** open `index.html` in a browser (add `?again` to start the questions from the top once you've been through them). Everything works offline.
 - **Publish:** commit the changes and push to `main` (in GitHub Desktop:
   write a summary, "Commit to main", then "Push origin"). The live site
   updates within a minute or two.

@@ -1,302 +1,142 @@
 <!doctype html>
 <!--
-  Home page: introduction, About (the story, engineering, art), the ways into the site,
-  recent paintings, the journal, and contact. The old About page forwards here (#about).
-  - Recent paintings are filled in by assets/js/app.js from assets/js/data.js; clicking one
-    opens the pop-out view (assets/js/lightbox.js).
-  - "From the Journal" shows the entries marked featured: true in assets/js/journal-data.js
-    (drawn by assets/js/journal.js).
+  The site's front door: a journey through nine questions, one full screen at a time, on
+  the dark plum, with one work in conversation with each question. (The earlier version,
+  with several works per question, is index-a.html.)
+  The first four complete one sentence ("What does it mean… to be seen / to be lost / to
+  be whole"); the last step (#human) is the landing, with the way out into the
+  rest of the site (home.html).
+  Each work hangs on a 16:9 stage: --x and --y are its top-left corner and --w its width,
+  as shares of the stage (its height follows from the image). Paintings get the white
+  frame, photographs the blue glass frame. The works aren't clickable; they just hang
+  there. Scrolling, the dots and the fades are in assets/js/journey.js; styles are in
+  assets/css/journey.css (the one-work layout is the "single" part at the end).
+  First visit: starts at the top. After someone has reached the landing once, later visits
+  open straight on it (index.html?again starts from the top anyway).
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Daniel Enrique Martinez, PhD</title>
+    <title>What does it mean to be human? · Daniel Enrique Martinez</title>
     <meta
       name="description"
-      content="Daniel Enrique Martinez, PhD: artist, engineer and lifelong student. A growing collection of paintings, photography, a journal, a library of influences, and engineering work."
+      content="Daniel Enrique Martinez: artist, engineer and lifelong student. A journey through paintings and photographs, asking what it means to be human."
     />
     <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel="stylesheet" href="assets/css/index.css" />
-    <link rel="stylesheet" href="assets/css/utilities.css" />
+    <script src="assets/js/fade.js"></script>
+    <link rel="stylesheet" href="assets/css/journey.css" />
   </head>
-  <body data-page="home">
-    <div class="page">
-      <span class="blob b blob-1"></span>
-      <span class="blob r blob-2"></span>
-      <header class="top">
-        <nav class="nav glass" aria-label="Main">
-          <a class="logo" href="index.html" title="Home">Daniel Enrique Martinez</a>
-          <div class="links">
-            <a href="paintings.html">Paintings</a>
-            <a href="photography.html">Photography</a>
-            <a href="journal.html">Journal</a>
-            <a href="blog.html">Chronicles</a>
-            <a href="library.html">Library</a>
-            <a href="engineering.html">Engineering</a>
-          </div>
-        </nav>
-      </header>
-      <main class="wrap">
-        <section class="hero">
-          <div class="t">
-            <h1 class="name">
-              Daniel
-              <br />
-              Enrique
-              <br />
-              Martinez<span class="phd">PhD</span>
-            </h1>
-            <!--<p class="aka">Most people call me Dani.</p> -->
-            <p class="aka">Artist, engineer, and lifelong student.</p>
-            <!--<p>
-              I am an artist and engineer based in Atlanta, Georgia. Born in Cartagena, Colombia,
-              and raised in Miami, I grew up surrounded by different cultures, languages, and ways
-              of understanding the world. My curiosity about these differences continues to inform
-              both my scientific and artistic pursuits.
-            </p> -->
-            <p>
-              Welcome to my little corner of the internet. This is a growing collection of the
-              things I make, the things I discover, and the ideas I find myself exploring.
-            </p>
-            <p>
-              Part gallery, part archive, part playground, this space continues to evolve alongside
-              my interests. I hope you'll find something here that inspires you, challenges your
-              perspective, or gives us something to talk about.
-            </p>
-            <div class="chips">
-              <a class="btn" href="#explore">Explore my work ↓</a>
-              <a class="pill glass" href="#contact">Get in touch</a>
-            </div>
-          </div>
-          <figure class="port">
-            <img
-              src="assets/img/about/a-headshot.jpg"
-              alt="Daniel Enrique Martinez in his studio, holding a pen"
-            />
-            <span class="pill">In the studio, 2026</span>
+  <body data-page="journey" class="single">
+    <!-- Progress dots (top left); on the landing they open out into the list of questions -->
+    <nav class="dots" aria-label="The questions">
+        <a href="#start" data-step="start"><i></i><span>What does it mean…</span></a>
+        <a href="#seen" data-step="seen"><i></i><span>To be seen</span></a>
+        <a href="#lost" data-step="lost"><i></i><span>To be lost</span></a>
+        <a href="#whole" data-step="whole"><i></i><span>To be whole</span></a>
+        <a href="#faster" data-step="faster"><i></i><span>In a world that moves faster than us</span></a>
+        <a href="#everywhere" data-step="everywhere"><i></i><span>When we can be everywhere but belong nowhere</span></a>
+        <a href="#choose" data-step="choose"><i></i><span>Who do we choose to be?</span></a>
+        <a href="#explore" data-step="explore"><i></i><span>Come explore with me</span></a>
+        <a href="#human" data-step="human"><i></i><span>What does it mean to be human?</span></a>
+    </nav>
+    <!-- Skip the questions, straight to Home -->
+    <a class="skip" href="home.html" title="Skip to the site" aria-label="Skip to the site">↓</a>
+    <main>
+      <!-- 1. What does it mean… -->
+      <section class="step" id="start" aria-labelledby="q-start">
+        <div class="stage">
+          <h1 class="q left" id="q-start">What does it mean…</h1>
+          <figure class="work photo" style="--x:54.91%;--y:6.67%;--w:32.69%;--i:0">
+            <img src="assets/img/photography/2026-03_Candle_HIGHLIGHT.jpg" alt="Candle" width="1341" height="2000" />
           </figure>
-        </section>
-
-        <!-- About: the story, engineering and art (this used to be the About page) -->
-        <section class="section story" id="about" aria-labelledby="st">
-          <div class="t">
-            <p class="kicker m-0">About</p>
-            <h2 id="st">A curiosity for the human experience</h2>
-            <p>
-              I'm fascinated by the different ways in which people experience, interpret,
-              and give meaning to the world around them. Growing up Colombian in the U.S.
-              and later living and working in Japan, I've often found myself navigating
-              the differences in how people communicate, think, and live.
-            </p>
-            <p>
-              My interest in learning languages, exploring unfamiliar subjects, and
-              developing new abilities comes in large part from a desire to connect
-              with others and understand perspectives beyond my own.
-            </p>
-            <p>
-              This curiosity informs both my scientific and artistic pursuits. Through
-              engineering, I explore how we can respond to human needs, while through art,
-              I explore the more subjective aspects of our existence: perception,
-              emotion, memory, and identity.
-            </p>
-          </div>
-          <figure>
-            <img
-              src="assets/img/about/a-shoot-39.jpg"
-              alt="Dani at his studio desk reading an art book, surrounded by paintings, brushes and a pegboard of tools"
-              loading="lazy"
-            />
-            <figcaption class="cap">The studio desk at home.</figcaption>
+        </div>
+        <a class="next" href="#seen" aria-label="Next: To be seen">↓</a>
+      </section>
+      <!-- 2. To be seen -->
+      <section class="step" id="seen" aria-labelledby="q-seen">
+        <div class="stage">
+          <h2 class="q right" id="q-seen">to be seen</h2>
+          <figure class="work painting" style="--x:9.25%;--y:6.67%;--w:39.00%;--i:0">
+            <img src="assets/img/paintings/p-syanne.jpg" alt="Syanne" width="1120" height="1400" loading="lazy" />
           </figure>
-        </section>
-
-        <section class="section story rev" aria-labelledby="en">
-          <div class="t">
-            <p class="kicker m-0">The engineering side</p>
-            <h2 id="en">Engineering &amp; research</h2>
-            <p>
-              My academic background is in mechanical engineering and robotics, having completed my
-              bachelor's degree at Florida International University and both my master's and PhD at
-              Georgia Tech.
-            </p>
-            <p>
-              Throughout my education and career, I have deliberately sought experiences that
-              challenge me to work across disciplines, explore unfamiliar subjects, and collaborate
-              with people from different backgrounds. My work has spanned industrial automation,
-              medical robotics, human-robot interaction, and product development, guided by an
-              interest in how engineering can improve human lives.
-            </p>
-            <p>
-              I currently work as a Senior Mechanical Engineer at Kickr Design, where I continue to
-              explore a broad range of engineering and design challenges.
-            </p>
-            <div class="chips">
-              <a class="btn" href="engineering.html">Engineering work →</a>
-              <a class="pill glass" href="engineering.html#publications">Publications</a>
-              <a class="pill glass" href="https://linkedin.com/in/daniel-enrique-martinez">
-                LinkedIn
-              </a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="assets/img/engineering/e-asimo.jpg"
-              alt="Daniel with ASIMO at Honda Research Institute Japan"
-              loading="lazy"
-            />
-            <figcaption class="cap">With ASIMO at Honda Research Institute Japan.</figcaption>
+        </div>
+        <a class="next" href="#lost" aria-label="Next: To be lost">↓</a>
+      </section>
+      <!-- 3. To be lost -->
+      <section class="step" id="lost" aria-labelledby="q-lost">
+        <div class="stage">
+          <h2 class="q right" id="q-lost">to be lost</h2>
+          <figure class="work photo" style="--x:1.87%;--y:17.96%;--w:53.75%;--i:0">
+            <img src="assets/img/photography/2026-08-MARTA-Station.jpg" alt="MARTA Station" width="2000" height="1341" loading="lazy" />
           </figure>
-        </section>
-
-        <section class="section story" aria-labelledby="pr">
-          <div class="t">
-            <p class="kicker m-0">The practice</p>
-            <h2 id="pr">Art as a form of inquiry</h2>
-            <p>
-              My artistic practice is centered in oil painting but extends through photography,
-              drawing, writing, and the design of objects and spaces.
-            </p>
-            <p>
-              I use painting as a means of processing experience through observation, memory, and
-              emotion. Much of my recent work takes place in public spaces, where the act of
-              painting allows me to become both an observer and a participant in the scene.
-            </p>
-            <p>
-              I approach art as a form of independent research into human perception and identity. I
-              am interested in what we can learn about ourselves and others through the things we
-              create, the objects we surround ourselves with, and the environments we inhabit.
-            </p>
-            <a class="pill glass self-start" href="paintings.html">Browse the paintings →</a>
-          </div>
-          <figure>
-            <img
-              src="assets/img/about/a-shoot-14.jpg"
-              alt="Dani at his desk raising a small colorful espresso cup toward the camera"
-              loading="lazy"
-            />
-            <figcaption class="cap">Photography by Blake.</figcaption>
+        </div>
+        <a class="next" href="#whole" aria-label="Next: To be whole">↓</a>
+      </section>
+      <!-- 4. To be whole -->
+      <section class="step" id="whole" aria-labelledby="q-whole">
+        <div class="stage">
+          <h2 class="q right" id="q-whole">to be whole</h2>
+          <figure class="work painting" style="--x:9.93%;--y:6.67%;--w:37.65%;--i:0">
+            <img src="assets/img/paintings/p-altar-ego.jpg" alt="Altar Ego" width="695" height="900" loading="lazy" />
           </figure>
-        </section>
-
-        <!-- Explore: the way into each part of the site -->
-        <section class="section" id="explore" aria-labelledby="doors">
-          <div class="head">
-            <div>
-              <h2 id="doors" class="wander">Feel free to wander.</h2>
-            </div>
+        </div>
+        <a class="next" href="#faster" aria-label="Next: In a world that moves faster than us">↓</a>
+      </section>
+      <!-- 5. In a world that moves faster than us -->
+      <section class="step" id="faster" aria-labelledby="q-faster">
+        <div class="stage">
+          <h2 class="q left" id="q-faster">In a world that moves faster than us</h2>
+          <figure class="work photo" style="--x:52.97%;--y:6.67%;--w:36.56%;--i:0">
+            <img src="assets/img/photography/m019-1.jpg" alt="Traffic Jam 2" width="750" height="1000" loading="lazy" />
+          </figure>
+        </div>
+        <a class="next" href="#everywhere" aria-label="Next: When we can be everywhere but belong nowhere">↓</a>
+      </section>
+      <!-- 6. When we can be everywhere but belong nowhere -->
+      <section class="step" id="everywhere" aria-labelledby="q-everywhere">
+        <div class="stage">
+          <h2 class="q right" id="q-everywhere">When we can be everywhere but belong nowhere</h2>
+          <figure class="work photo" style="--x:1.87%;--y:17.96%;--w:53.75%;--i:0">
+            <img src="assets/img/photography/2026-05_silly-goose-mosh_double_HIGHLIGHT.jpg" alt="Silly Goose — Mosh" width="2000" height="1341" loading="lazy" />
+          </figure>
+        </div>
+        <a class="next" href="#choose" aria-label="Next: Who do we choose to be?">↓</a>
+      </section>
+      <!-- 7. Who do we choose to be? -->
+      <section class="step" id="choose" aria-labelledby="q-choose">
+        <div class="stage">
+          <h2 class="q left" id="q-choose">Who do we choose to be?</h2>
+          <figure class="work photo" style="--x:54.91%;--y:6.67%;--w:32.69%;--i:0">
+            <img src="assets/img/photography/2026-06_Studio.jpg" alt="Studio" width="1341" height="2000" loading="lazy" />
+          </figure>
+        </div>
+        <a class="next" href="#explore" aria-label="Next: Come explore with me">↓</a>
+      </section>
+      <!-- 8. Come explore with me -->
+      <section class="step" id="explore" aria-labelledby="q-explore">
+        <div class="stage">
+          <h2 class="q right" id="q-explore">Come explore with me</h2>
+          <figure class="work photo" style="--x:12.41%;--y:6.67%;--w:32.69%;--i:0">
+            <img src="assets/img/photography/2026-03_urban-bridge-shadow.jpg" alt="Urban Bridge — Shadow I" width="1341" height="2000" loading="lazy" />
+          </figure>
+        </div>
+        <a class="next" href="#human" aria-label="Next: What does it mean to be human?">↓</a>
+      </section>
+      <!-- 9. The landing: the question, the portrait, and the way out into the rest of the site -->
+      <section class="step human" id="human" aria-labelledby="q-human">
+        <div class="hwrap">
+          <div class="htext">
+            <h1 class="q" id="q-human">What does it mean to be human?</h1>
+            <a class="out" href="home.html">Out of the darkness and into the light →</a>
           </div>
-          <!-- One row per section: a short invitation and a representative image, alternating sides -->
-          <div class="wrows">
-            <a class="wrow glass" href="paintings.html">
-              <div class="wt">
-                <b>Paintings</b>
-                <span>Painting from life: light, colour, and the people and places around me, in a style that keeps evolving.</span>
-                <em>Explore →</em>
-              </div>
-              <img src="assets/img/paintings/p-parc-caillebotte.jpg" alt="Parc Caillebotte, oil painting" loading="lazy" />
-            </a>
-            <a class="wrow glass" href="photography.html">
-              <div class="wt">
-                <b>Photography</b>
-                <span>Romanticizing the everyday: overlooked corners, fleeting moments, and the design hidden in ordinary things.</span>
-                <em>Explore →</em>
-              </div>
-              <img src="assets/img/photography/2026-05_silly-goose-mosh_double_HIGHLIGHT.jpg" alt="Double exposure of a mosh pit at a Silly Goose show" loading="lazy" />
-            </a>
-            <a class="wrow glass" href="journal.html">
-              <div class="wt">
-                <b>Journal</b>
-                <span>The notebook I carry everywhere: quick sketches, ideas and small experiments, made without worrying about the outcome.</span>
-                <em>Explore →</em>
-              </div>
-              <img src="assets/img/journal/ig048-1.jpg" alt="Sketchbook page, Shikoku no omoide" loading="lazy" />
-            </a>
-            <a class="wrow glass" href="blog.html">
-              <div class="wt">
-                <b>Chronicles</b>
-                <span>The stories behind the paintings: places, tools, and the moments shared while painting on location.</span>
-                <em>Explore →</em>
-              </div>
-              <img src="assets/img/journal/m046-1.jpg" alt="Painting on location in Santorini" loading="lazy" />
-            </a>
-            <a class="wrow glass" href="library.html">
-              <div class="wt">
-                <b>Library</b>
-                <span>A growing collection of books, ideas and influences I keep returning to.</span>
-                <em>Explore →</em>
-              </div>
-              <img src="assets/img/books/b-haul.jpg" alt="Art and design books laid out on a desk" loading="lazy" />
-            </a>
-            <a class="wrow glass" href="engineering.html">
-              <div class="wt">
-                <b>Engineering</b>
-                <span>Mechanical engineering and robotics research, from MRI-guided robots to product development.</span>
-                <em>Explore →</em>
-              </div>
-              <img src="assets/img/engineering/e-crawler.jpg" alt="The pipe-crawling inspection robot" loading="lazy" />
-            </a>
-          </div>
-          <!-- Into the Wander page: everything on one wall -->
-          <p class="wander-go">
-            <a class="btn plum" href="wander.html">Or just wander through everything →</a>
-          </p>
-        </section>
-
-        <section class="section" aria-labelledby="rec">
-          <div class="head">
-            <h2 id="rec">Recent paintings</h2>
-            <a class="pill glass" href="paintings.html">All paintings →</a>
-          </div>
-          <div id="recent"></div>
-        </section>
-
-        <section class="section" aria-labelledby="jr">
-          <div class="head">
-            <h2 id="jr">From the Journal</h2>
-            <a class="pill glass" href="journal.html">Open the Journal →</a>
-          </div>
-          <div class="jpicks" id="home-journal"></div>
-        </section>
-
-        <section class="section" id="contact" aria-labelledby="ct">
-          <div class="contact">
-            <div>
-              <h2 id="ct">Say hello</h2>
-              <p class="mt-8">
-                For commissions, collaborations, inquiries, exchanges of ideas, or simply a
-                conversation about the work.
-              </p>
-            </div>
-            <div class="chips">
-              <a class="pill" href="https://www.instagram.com/danielenrique.art/">
-                Instagram: @danielenrique.art
-              </a>
-              <!-- Add the contact email here when it is ready, e.g.
-              <a class="pill" href="mailto:name@example.com">Email: name@example.com</a> -->
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-    <footer>
-      <div class="wrap">
-        <p>What does it mean to be human?</p>
-        <nav aria-label="Footer">
-          <a href="index.html">Home</a>
-          <a href="paintings.html">Paintings</a>
-          <a href="photography.html">Photography</a>
-          <a href="journal.html">Journal</a>
-          <a href="blog.html">Chronicles</a>
-          <a href="library.html">Library</a>
-          <a href="engineering.html">Engineering</a>
-        </nav>
-      </div>
-    </footer>
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/journal-data.js"></script>
-    <script src="assets/js/lightbox.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script src="assets/js/journal.js"></script>
+          <figure class="work hportrait">
+            <img src="assets/img/about/a-human.jpg" alt="Daniel Enrique Martinez in his studio, holding a paintbrush toward the camera" width="894" height="1117" loading="lazy" />
+          </figure>
+        </div>
+        <a class="logo sig" href="home.html">Daniel Enrique Martinez</a>
+      </section>
+    </main>
+    <script src="assets/js/journey.js"></script>
   </body>
 </html>

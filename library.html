@@ -10,6 +10,7 @@
       content="Books and influences that shape the work of Daniel Enrique Martinez."
     />
     <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/fade.js"></script>
     <link rel="stylesheet" href="assets/css/library.css" />
     <link rel="stylesheet" href="assets/css/utilities.css" />
   </head>
@@ -19,7 +20,11 @@
       <span class="blob b blob-2"></span>
       <header class="top">
         <nav class="nav glass" aria-label="Main">
-          <a class="logo" href="index.html" title="Home">Daniel Enrique Martinez</a>
+          <span class="brand">
+            <!-- Back to the landing of the questions (index.html#human) -->
+            <a class="to-q" href="index.html#human" title="What does it mean to be human?" aria-label="Back to the landing: What does it mean to be human?">↑</a>
+            <a class="logo" href="home.html" title="Home">Daniel Enrique Martinez</a>
+          </span>
           <div class="links">
             <a href="paintings.html">Paintings</a>
             <a href="photography.html">Photography</a>
@@ -97,9 +102,9 @@
     </div>
     <footer>
       <div class="wrap">
-        <p>What does it mean to be human?</p>
+        <p><a class="footq" href="index.html#human">What does it mean to be human?</a></p>
         <nav aria-label="Footer">
-          <a href="index.html">Home</a>
+          <a href="home.html">Home</a>
           <a href="paintings.html">Paintings</a>
           <a href="photography.html">Photography</a>
           <a href="journal.html">Journal</a>

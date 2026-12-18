@@ -226,6 +226,39 @@ p {
   align-items: center;
   justify-content: space-between;
 }
+/* The plum ↑ before the name: back to the landing of the questions (index.html#human) */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -14px;
+}
+.brand .logo {
+  margin-left: 0;
+}
+.to-q {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #330428;
+  color: #f3e9f0;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.to-q:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+/* On the dark pages, a faint ring so it stands out from the dark bar */
+body[data-page='photography'] .to-q,
+body[data-page='wander'] .to-q {
+  box-shadow: inset 0 0 0 1.5px rgba(243, 233, 240, 0.35);
+}
 /* The name links to the home page; the solid fill shows it is a button */
 .logo {
   font-family: 'Fredoka Expanded', sans-serif;
@@ -928,3 +961,42 @@ h1.name {
 .cap {
   white-space: pre-line;
 } /* captions keep their line breaks */
+
+/* Footer question: a link back to the questions (index.html#human) */
+footer .footq {
+  color: inherit;
+  opacity: 1;
+  text-decoration: none;
+}
+footer .footq:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The slow fade between the dark journey and the light site, both ways (assets/js/fade.js):
+   a cover in the colour of the page being reached, which rises over the page being left
+   and lifts off the page that arrives. */
+html.fade-leave::after,
+html.fade-cover::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--fade);
+}
+html.fade-leave::after {
+  opacity: 0;
+  animation: fade-rise 0.9s ease forwards;
+}
+@keyframes fade-rise {
+  to {
+    opacity: 1;
+  }
+}
+html.fade-cover::after {
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+html.fade-cover.fade-lift::after {
+  opacity: 0;
+}
