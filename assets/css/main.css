@@ -963,7 +963,58 @@ footer .footq:hover {
   text-underline-offset: 4px;
 }
 
-/* The slow fade between the dark journey and the light site, both ways (assets/js/fade.js):
+/* The speaker button (bottom right of every page; made by sound.js): turns the music and
+   sounds off and on. A plum circle like the ↑ on the light pages; a pale ring in the
+   dark rooms. Pop-out views sit above it. */
+.sound {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #330428;
+  color: #f3e9f0;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.sound:hover {
+  transform: translateY(-2px);
+}
+.sound svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound[aria-pressed='false'] {
+  opacity: 0.6;
+}
+body[data-page='journey'] .sound,
+body[data-page='photography'] .sound,
+body[data-page='wander'] .sound {
+  background: rgba(243, 233, 240, 0.1);
+  box-shadow: inset 0 0 0 1.5px rgba(243, 233, 240, 0.35);
+}
+@media (max-width: 760px) {
+  .sound {
+    right: 14px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* The slow fades between the dark rooms and the light site (assets/js/fade.js):
    a cover in the colour of the page being reached, which rises over the page being left
    and lifts off the page that arrives. */
 html.fade-leave::after,
@@ -976,7 +1027,7 @@ html.fade-cover::after {
 }
 html.fade-leave::after {
   opacity: 0;
-  animation: fade-rise 0.9s ease forwards;
+  animation: fade-rise var(--fade-ms, 0.9s) ease forwards;
 }
 @keyframes fade-rise {
   to {

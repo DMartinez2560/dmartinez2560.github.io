@@ -49,13 +49,17 @@ assets/
   js/journey.js       The questions (index.html, index-a.html): steps, dots, fades, and on
                       index-a.html the full-screen view; remembers a visitor who has
                       reached the landing
-  js/fade.js          The slow fade between the dark questions and the light site, both
-                      ways (loaded in every page's <head>)
+  js/sound.js         Music and sounds (files in audio/): ambient music in the dark rooms
+                      (the questions and Wander), the transition over each slow fade, the
+                      button sound, and the speaker button (bottom right) that turns them off
+  js/fade.js          The slow fades: into the light from the questions, back to the
+                      questions with the ↑, and into Wander (loaded in every page's <head>)
   js/wander.js        Wander page: mixes and sizes the pieces on the wall
   js/photos.js        Draws the Photography page
   js/journal.js       Draws the Journal and Chronicles pages and the home page's journal picks
   img/                Images in folders: paintings/, books/, about/, engineering/,
                       journal/, photography/
+  audio/              ambient.mp3, button.mp3, transition.mp3 (used by js/sound.js)
   fonts/              Fonts used by the site
   papers/             PDFs of papers, the patent and the CV
 
