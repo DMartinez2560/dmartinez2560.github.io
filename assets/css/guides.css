@@ -1,0 +1,163 @@
+/*
+ * "Choose your guide" CONCEPT page (guides.html).
+ * Loaded after main.css, so rules here adjust the shared styles for this page only.
+ */
+
+.page {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* The kaleidoscope of shapes around the edges */
+.k1 {
+  width: 520px;
+  height: 520px;
+  top: -240px;
+  right: -160px;
+}
+.k2 {
+  width: 380px;
+  height: 380px;
+  top: -180px;
+  left: -140px;
+}
+.k3 {
+  width: 260px;
+  height: 260px;
+  bottom: -90px;
+  left: 6%;
+}
+.k4 {
+  width: 320px;
+  height: 320px;
+  bottom: -200px;
+  right: 3%;
+}
+.k5 {
+  width: 120px;
+  height: 120px;
+  top: 34%;
+  left: -40px;
+}
+
+/* The title and its three lines, centred */
+.choose {
+  position: relative;
+  z-index: 1;
+  padding-top: 72px;
+  padding-bottom: 96px;
+  text-align: center;
+}
+.choose h1 {
+  margin: 0;
+  font-size: clamp(52px, 9vw, 128px);
+  line-height: 1;
+}
+.choose .line {
+  margin: 14px auto 0;
+  max-width: 760px;
+  font-size: clamp(19px, 2.2vw, 26px);
+  color: var(--muted);
+}
+.choose h2 {
+  margin: 56px 0 24px;
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+/* The four guides to choose from */
+.guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 20px 24px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 30px rgba(35, 70, 216, 0.1);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.pick:hover {
+  transform: translateY(-6px);
+}
+.pick.on {
+  box-shadow:
+    0 0 0 3px var(--red),
+    0 18px 40px rgba(51, 4, 40, 0.18);
+}
+.pick strong {
+  font-family: 'Fredoka Expanded', 'Fredoka', sans-serif;
+  font-size: 22px;
+}
+.pick .sees {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* The pixel sprite: 28 x 42 frames shown 5 times bigger, three frames side by side */
+.sprite {
+  --px: 5;
+  width: calc(28px * var(--px));
+  height: calc(42px * var(--px));
+  background: 0 0 / calc(84px * var(--px)) 100% no-repeat;
+  image-rendering: pixelated;
+}
+.sprite[data-f='1'] {
+  background-position: 50% 0;
+}
+.sprite[data-f='2'] {
+  background-position: 100% 0;
+}
+.pick:hover .sprite,
+.pick.on .sprite {
+  animation: hop 0.6s ease-in-out infinite alternate;
+}
+@keyframes hop {
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+/* What the chosen guide says */
+.said {
+  min-height: 1.6em;
+  margin: 32px auto 0;
+  max-width: 700px;
+  font-size: 19px;
+}
+
+@media (max-width: 760px) {
+  .guides {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .sprite {
+    --px: 3;
+  }
+  .pick {
+    padding: 20px 8px;
+  }
+  .pick strong {
+    font-size: 16px;
+  }
+  .pick .sees {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick .sprite {
+    animation: none;
+  }
+}

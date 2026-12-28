@@ -1,0 +1,37 @@
+<!doctype html>
+<!--
+  CONCEPT (not linked from the rest of the site): a front page where visitors choose a little
+  Dani as their guide. Each guide would later reshape the site's layout and navigation around
+  one side of the work. The guides are listed in assets/js/guides.js.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dr. Worldwide · Daniel Enrique Martinez</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/sound.js" defer></script>
+    <link rel="stylesheet" href="assets/css/guides.css" />
+  </head>
+  <body data-page="guides">
+    <div class="page">
+      <!-- The kaleidoscope: coloured shapes all around (positions in guides.css) -->
+      <span class="blob r k1"></span>
+      <span class="blob b k2"></span>
+      <span class="blob r k3"></span>
+      <span class="blob b k4"></span>
+      <span class="blob r k5"></span>
+      <main class="wrap choose">
+        <h1>Dr. Worldwide</h1>
+        <p class="line">A man out of place and time</p>
+        <p class="line">A fragmented identity united as a beautiful kaleidoscope</p>
+        <h2>Choose your guide:</h2>
+        <!-- One button per guide (filled in by guides.js) -->
+        <div class="guides" id="guides"></div>
+        <p class="said" id="said" aria-live="polite"></p>
+      </main>
+    </div>
+    <script src="assets/js/guides.js"></script>
+  </body>
+</html>

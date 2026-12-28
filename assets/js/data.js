@@ -1,8 +1,8 @@
 /*
- * data.js - paintings, painting series and the Library bookshelf.
- * Read by app.js (home, Paintings and Library pages) and by
- * journal.js (to link journal posts to paintings).
- * Painting images are in assets/img/paintings/, book covers in assets/img/books/.
+ * data.js - paintings and painting series.
+ * Read by app.js (home and Paintings pages) and by journal.js (to link journal posts to
+ * paintings). Painting images are in assets/img/paintings/.
+ * (The Library's books are in library-data.js.)
  */
 
 /*
@@ -834,8 +834,8 @@ window.PAINTINGS = [
     medium: 'Oil on Canvas',
   },
   {
-    id: 'self-portrait-title-to-confirm',
-    title: 'Self-portrait (title to confirm)',
+    id: 'self-portrait',
+    title: 'Self-portrait',
     date: '2021-12-03',
     subjects: ['People'],
     approach: 'Studio',
@@ -962,105 +962,6 @@ window.SERIES = [
     coverImage: 'p-midnight-fire.jpg',
     headerImage: 'p-midnight-fire.jpg',
     note: 'A collection of paintings from June 2026, bringing together observations of the natural environment and more introspective work.',
-  },
-];
-
-/*
- * BOOKS - the Library shelf.
- *
- *   title         book title
- *   author        author and publisher
- *   subject       used by the Library filter, e.g. 'Design', 'Art', 'Architecture'
- *   status        e.g. 'Reading', 'To read', 'Read'
- *   image         photo of the cover in assets/img/books/
- *   Optional:
- *   hide          true to keep a book off the shelf for now (e.g. until its title is confirmed)
- */
-window.BOOKS = [
-  {
-    title: 'Design for the Real World',
-    author: 'Victor Papanek · Thames & Hudson',
-    subject: 'Design',
-    status: 'Reading',
-    image: 'b-papanek.jpg',
-  },
-  {
-    title: 'Leonardo',
-    author: 'Frank Zöllner · Taschen',
-    subject: 'Art',
-    status: 'To read',
-    image: 'b-leonardo-zollner.jpg',
-  },
-  {
-    title: 'Leonardo',
-    author: 'Taschen',
-    subject: 'Art',
-    status: 'To read',
-    image: 'b-leonardo-drawings.jpg',
-  },
-  {
-    title: 'Supplemento al dizionario italiano',
-    author: 'Bruno Munari · Corraini',
-    subject: 'Design',
-    status: 'To read',
-    image: 'b-munari-supplemento.jpg',
-  },
-  {
-    title: 'Ettore Sottsass',
-    author: 'Monograph',
-    subject: 'Design',
-    status: 'To read',
-    image: 'b-sottsass-orange.jpg',
-  },
-  {
-    title: 'Io sono un architetto',
-    author: 'Ettore Sottsass · Electa',
-    subject: 'Architecture',
-    status: 'To read',
-    image: 'b-io-sono-architetto.jpg',
-  },
-  {
-    title: 'Pierre Paulin',
-    author: 'Monograph',
-    subject: 'Design',
-    status: 'To read',
-    image: 'b-paulin.jpg',
-  },
-  {
-    title: 'Isamu Noguchi',
-    author: 'Monograph',
-    subject: 'Design',
-    status: 'To read',
-    image: 'b-noguchi.jpg',
-  },
-  {
-    title: '[Japanese title]',
-    author: 'Bon Book',
-    subject: 'Art',
-    status: 'To read',
-    image: 'b-japanese-bonbook.jpg',
-    hide: true, // title to confirm
-  },
-  {
-    title: 'Andrea Branzi by Toyo Ito: Continuous Present',
-    author: 'Triennale Milano · Electa',
-    subject: 'Architecture',
-    status: 'To read',
-    image: 'b-branzi-ito.jpg',
-  },
-  {
-    title: 'Charlotte Perriand: une architecte française au Japon',
-    author: 'Charles Berberian',
-    subject: 'Graphic novel',
-    status: 'To read',
-    image: 'b-perriand.jpg',
-  },
-  {
-    title: 'Gustave Caillebotte',
-    author: 'Laurent Colonnier · Glénat',
-    subject: 'Graphic novel',
-    status: 'To read',
-    image: 'b-caillebotte.jpg',
   },
 ];
 

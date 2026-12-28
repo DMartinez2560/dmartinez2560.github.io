@@ -1,0 +1,272 @@
+/*
+ * Painter theme, old master's atelier (EXPERIMENT, loaded by theme.js with ?theme=atelier).
+ * A dark studio at night: walnut wood, candlelight pooling from the top, parchment cards,
+ * gilded frames, oxblood and gold, and a classic serif with italics for the small labels.
+ * The clean shapes become soft candle glows that flicker.
+ * Fonts (SIL Open Font License) are in assets/fonts/themes/.
+ */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(../../fonts/themes/cormorant-garamond-600.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url(../../fonts/themes/cormorant-garamond-600-italic.woff2) format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url(../../fonts/themes/eb-garamond-400.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url(../../fonts/themes/eb-garamond-500.woff2) format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url(../../fonts/themes/eb-garamond-400-italic.woff2) format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #1c120b;
+  --ink: #f1e4c8;
+  --muted: #cdb995;
+  --card: #efe2c2;
+  --glass: rgba(42, 27, 16, 0.86);
+  --ice: #3a2616;
+  --red: #b3342a;
+  --blue: #c9a14a;
+  --gold: #c9a14a;
+  --coral: #c9a14a;
+  --sky: #e2c27a;
+  --frame: #c9a14a;
+  --parchment-ink: #2a1a0e;
+  --gilt: linear-gradient(135deg, #f3d88a, #a77a2c 30%, #f0d27e 50%, #8c6322 75%, #e7c56f);
+  --shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Walnut wood under a pool of candlelight */
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 18px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 176, 74, 0.22), transparent 70%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.7), transparent 60%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.18) 0 2px,
+      transparent 2px 9px,
+      rgba(255, 220, 170, 0.035) 9px 11px,
+      transparent 11px 23px
+    ),
+    linear-gradient(180deg, #2a1a10, #1c120b);
+  background-attachment: fixed;
+}
+::selection {
+  background: var(--gold);
+  color: #1c120b;
+}
+h1,
+h2,
+h3,
+.wt b,
+.late b,
+footer p,
+.logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+h1 {
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: #f6e8c6;
+  text-shadow: 0 0 30px rgba(255, 176, 74, 0.25);
+}
+.kicker,
+.aka,
+.wander,
+.cap,
+.hero .tags span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.hero .tags span {
+  background: transparent;
+  border: 1px solid rgba(201, 161, 74, 0.6);
+  font-size: 17px;
+}
+
+/* Candle glows that breathe, instead of the shapes */
+.blob {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 60, 0.55), transparent 65%) !important;
+  filter: blur(20px);
+  opacity: 0.55;
+  animation: flicker 5s ease-in-out infinite alternate;
+}
+.blob:nth-of-type(2n) {
+  animation-duration: 7s;
+}
+@keyframes flicker {
+  50% {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+/* Panels: dark varnished wood with a thin gold inlay */
+.glass,
+.hero .t,
+.panel {
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(201, 161, 74, 0.45);
+  box-shadow:
+    inset 0 0 0 4px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 5px rgba(201, 161, 74, 0.25),
+    var(--shadow);
+  border-radius: 4px;
+}
+.wrow,
+.jpick,
+.place,
+.map,
+.explore {
+  border-radius: 4px;
+}
+.wrow:hover,
+.jpick:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 40px rgba(255, 170, 60, 0.18);
+}
+
+.nav {
+  border-radius: 2px;
+}
+.links a {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 17px;
+  border-radius: 2px;
+}
+.links a[aria-current='page'] {
+  background: var(--red);
+  color: #f6e8c6;
+}
+.logo {
+  background: transparent;
+  border: 1px solid rgba(201, 161, 74, 0.6);
+  border-radius: 2px;
+  font-style: italic;
+  font-size: 19px;
+}
+.to-q {
+  background: var(--red);
+  border-radius: 2px;
+}
+
+/* Buttons: an oxblood wax seal and gold-leaf labels */
+.btn {
+  border-radius: 2px;
+  background: var(--red);
+  color: #f6e8c6;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+.pill,
+.chip,
+.pill.glass {
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(201, 161, 74, 0.7);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+}
+.chip[aria-pressed='true'] {
+  background: var(--gold);
+  color: #1c120b;
+}
+
+/* Pictures: gilded frames */
+.frame {
+  padding: 10px;
+  border-radius: 2px;
+  background: var(--gilt);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35),
+    var(--shadow);
+}
+.frame img {
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px #000;
+}
+.story figure img,
+.port img {
+  border: 12px solid transparent;
+  border-radius: 2px;
+  background: var(--gilt) border-box;
+  box-shadow: var(--shadow);
+}
+.port img {
+  border-radius: 50%;
+}
+.port .pill {
+  background: #1c120b;
+}
+
+/* Say hello: a parchment letter */
+.contact {
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 80, 30, 0.25)), var(--card);
+  color: var(--parchment-ink);
+}
+.contact h2 {
+  color: var(--parchment-ink);
+}
+.contact .pill {
+  color: var(--parchment-ink);
+  border-color: rgba(42, 26, 14, 0.5);
+}
+
+footer {
+  background: #120b06;
+  border-top: 1px solid rgba(201, 161, 74, 0.4);
+}
+.lbox,
+.gbubble {
+  background: var(--card);
+  color: var(--parchment-ink);
+  border-radius: 4px;
+}
+.gbubble::after {
+  border-top-color: var(--card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}

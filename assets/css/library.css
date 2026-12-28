@@ -18,6 +18,15 @@
   color: var(--muted);
 }
 
+/* The intro sits under the title, leaving the top right to the red circle */
+.hero {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero > div {
+  max-width: 600px;
+}
+
 /* "From my travels" photo and text */
 .haul {
   display: flex;
@@ -43,30 +52,481 @@
   box-shadow: 0 30px 60px rgba(51, 4, 40, 0.2);
 }
 
-/* "Currently reading" */
-.now {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px 56px;
-  align-items: center;
-}
-.now .t {
-  flex: 1 1 340px;
+/* The shelf tiles: like the rows on Home, with a fan of covers in place of a photo */
+.wrows {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+}
+.wrow {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  min-height: 240px;
+  border-radius: 32px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.wrow:hover {
+  transform: translateY(-3px);
+}
+.wrow:nth-child(even) .wt {
+  order: 2;
+}
+.wt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(24px, 4vw, 44px);
+}
+.wt b {
+  font-family: 'Fredoka Expanded', sans-serif;
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 36px);
+}
+.wt span {
+  max-width: 42ch;
+  line-height: 1.55;
+}
+.wt em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--blue);
+}
+.cnt {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--red);
+}
+/* Four covers fanned out, tilting a little more towards the edges; they spread on hover */
+.fan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  background: linear-gradient(135deg, rgba(35, 70, 216, 0.08), rgba(215, 38, 30, 0.06));
+}
+.fan img {
+  position: absolute;
+  height: 190px;
+  width: auto;
+  max-width: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 14px 30px rgba(51, 4, 40, 0.28);
+  transform-origin: bottom center;
+  transition: transform 0.35s;
+}
+.fan img:nth-child(1) {
+  transform: translateX(-138px) rotate(-7deg);
+}
+.fan img:nth-child(2) {
+  transform: translateX(-46px) rotate(-2.5deg);
+}
+.fan img:nth-child(3) {
+  transform: translateX(46px) rotate(2.5deg);
+}
+.fan img:nth-child(4) {
+  transform: translateX(138px) rotate(7deg);
+}
+.wrow:hover .fan img:nth-child(1) {
+  transform: translateX(-160px) rotate(-10deg);
+}
+.wrow:hover .fan img:nth-child(4) {
+  transform: translateX(160px) rotate(10deg);
 }
 
-/* Positions of the coloured background shapes on this page */
+/* Subject cards, in a row that scrolls sideways */
+.strip {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 24px 4px 18px;
+  scroll-snap-type: x mandatory;
+}
+.scard,
+.lcard {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.scard:hover,
+.lcard:hover {
+  transform: translateY(-3px);
+}
+.scard[aria-pressed='true'],
+.lcard[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 3px var(--blue),
+    0 8px 30px rgba(35, 70, 216, 0.12);
+}
+.scard {
+  flex: 0 0 230px;
+  scroll-snap-align: start;
+  padding: 18px;
+}
+.scard .mini {
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.scard .mini img {
+  height: 118px;
+  max-width: 74px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 8px 16px rgba(51, 4, 40, 0.2);
+}
+.scard .mini img:nth-child(2) {
+  height: 140px;
+}
+.scard b {
+  font:
+    500 19px 'Fredoka Expanded',
+    sans-serif;
+}
+.lrow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+}
+.lcard {
+  padding: 22px 20px;
+}
+.lcard b {
+  font:
+    600 26px 'Fredoka Expanded',
+    sans-serif;
+  color: var(--blue);
+}
+.lcard span {
+  font-weight: 700;
+}
+
+/* The shelves, with the rail on the left that follows the page */
+.shelves {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 40px;
+  margin-top: 72px;
+  scroll-margin-top: 8px;
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 104px;
+  border-radius: 26px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rail small {
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rail small:first-child {
+  margin-top: 0;
+}
+.rail a {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-weight: 500;
+}
+.rail a span {
+  opacity: 0.5;
+}
+.rail a.none {
+  opacity: 0.4;
+}
+.rail a[aria-current] {
+  background: var(--blue);
+  color: #fff;
+}
+#rail-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pickd {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(35, 70, 216, 0.1);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+.clear {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  color: var(--red);
+  text-align: left;
+  padding: 6px 12px;
+}
+.empty {
+  padding: 40px 0;
+  color: var(--muted);
+}
+.shelf {
+  scroll-margin-top: 8px;
+  margin-bottom: 64px;
+}
+.shelf .sh {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+/* "On my desk" and "Always open": each book with its staged photo and note */
+.big {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 52px 36px;
+}
+.bcard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 6px;
+}
+.open {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.staged {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 28px;
+  border: 8px solid var(--frame);
+  box-shadow: 0 24px 50px rgba(51, 4, 40, 0.16);
+  transition: transform 0.2s;
+}
+.open:hover .staged {
+  transform: translateY(-3px);
+}
+.note {
+  line-height: 1.6;
+}
+.tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(35, 70, 216, 0.1);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tag.lang {
+  background: rgba(215, 38, 30, 0.1);
+  color: var(--red);
+}
+/* The other shelves: walls of covers, standing on a common line */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 30px 24px;
+  align-items: end;
+}
+.cv {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 100%;
+}
+.cv img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+  box-shadow: 0 12px 26px rgba(51, 4, 40, 0.22);
+  transition: transform 0.2s;
+}
+.cv:hover img {
+  transform: translateY(-4px) rotate(-1deg);
+}
+.cv span {
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: middle;
+}
+/* The pop-out: the staged photo beside the details */
+.lb-book .lim {
+  background: none;
+  padding: 18px;
+}
+.lb-book .lim img {
+  border-radius: 20px;
+  max-height: 80vh;
+}
+.lb-book .ltx {
+  justify-content: center;
+}
+
+.haul {
+  margin-top: 24px;
+  margin-bottom: 80px;
+}
+
+@media (max-width: 900px) {
+  .wrow {
+    grid-template-columns: 1fr;
+  }
+  .wrow .wt,
+  .wrow:nth-child(even) .wt {
+    order: 2;
+  }
+  .fan {
+    min-height: 220px;
+  }
+  .fan img {
+    height: 150px;
+  }
+  .fan img:nth-child(1) {
+    transform: translateX(-100px) rotate(-7deg);
+  }
+  .fan img:nth-child(4) {
+    transform: translateX(100px) rotate(7deg);
+  }
+  .lrow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* The rail becomes a row of shelf links above the books */
+  .shelves {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .rail {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-radius: 22px;
+    padding: 10px 12px;
+  }
+  .rail small {
+    display: none;
+  }
+  #rail-shelves {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .rail a {
+    flex: none;
+    white-space: nowrap;
+    gap: 6px;
+  }
+  #rail-filter {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .big {
+    grid-template-columns: 1fr;
+  }
+  .wall {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+}
+
+/* Positions of the coloured background shapes on this page: a big red circle in the top
+   right corner, then shapes on alternating sides all the way down (placed by share of the
+   page's height, so they stay spread out however long the shelves are) */
 .page > .blob.blob-1 {
-  top: -460px;
-  right: -470px;
-  width: 700px;
-  height: 700px;
+  top: -300px;
+  right: -260px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
 }
 .page > .blob.blob-2 {
-  top: 700px;
-  left: -300px;
-  width: 540px;
-  height: 540px;
+  top: 14%;
+  left: -320px;
+  width: 560px;
+  height: 560px;
+}
+.page > .blob.blob-3 {
+  top: 30%;
+  right: -420px;
+  width: 520px;
+  height: 520px;
+}
+.page > .blob.blob-4 {
+  top: 47%;
+  left: -340px;
+  width: 600px;
+  height: 600px;
+}
+.page > .blob.blob-5 {
+  top: 64%;
+  right: -440px;
+  width: 560px;
+  height: 560px;
+}
+.page > .blob.blob-7 {
+  top: 80%;
+  right: -420px;
+  width: 520px;
+  height: 520px;
+}
+.page > .blob.blob-6 {
+  bottom: -260px;
+  left: -200px;
+  width: 620px;
+  height: 620px;
+}
+/* Phones: a smaller circle, so the title and intro stay clear */
+@media (max-width: 900px) {
+  .page > .blob.blob-1 {
+    top: -230px;
+    right: -230px;
+    width: 360px;
+    height: 360px;
+  }
 }

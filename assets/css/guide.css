@@ -1,0 +1,174 @@
+/*
+ * guide.css - little Dani, the 8-bit guide in the bottom-right corner (assets/js/guide.js).
+ * His sprite sheets have three 28×42-pixel frames side by side; he is drawn three times
+ * bigger (two on phones), with crisp pixels.
+ */
+.guide {
+  --px: 3; /* how many screen pixels per sprite pixel */
+  position: fixed;
+  right: 80px;
+  bottom: 10px;
+  z-index: 150; /* above the pop-outs, so he can talk about them */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.guide > * {
+  pointer-events: auto;
+}
+.dani,
+.gback {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.dani span,
+.gback span {
+  display: block;
+  width: calc(28px * var(--px));
+  height: calc(42px * var(--px));
+  background: url('../img/guide/dani-en.png') 0 0 / calc(84px * var(--px)) 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgba(51, 4, 40, 0.25));
+}
+.guide[data-lang='es'] .dani span,
+.guide[data-lang='es'] .gback span {
+  background-image: url('../img/guide/dani-es.png');
+}
+.guide[data-lang='ja'] .dani span,
+.guide[data-lang='ja'] .gback span {
+  background-image: url('../img/guide/dani-ja.png');
+}
+/* frames: 0 eyes open, 1 blinking, 2 talking */
+.dani span[data-f='1'] {
+  background-position: 50% 0;
+}
+.dani span[data-f='2'] {
+  background-position: 100% 0;
+}
+/* a gentle two-step bob, like an old game */
+.dani {
+  animation: bob 1.2s steps(2) infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.dani:hover {
+  animation-duration: 0.5s;
+}
+
+/* The speech bubble, with a tail pointing down at him */
+.gbubble {
+  position: relative;
+  width: min(360px, calc(100vw - 40px));
+  margin-bottom: 16px;
+  padding: 18px 20px 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 40px rgba(51, 4, 40, 0.22);
+  font-size: 16px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.gbubble::after {
+  content: '';
+  position: absolute;
+  right: calc(14px * var(--px) - 10px); /* above his head */
+  bottom: -20px;
+  border: 10px solid transparent;
+  border-top-color: rgba(255, 255, 255, 0.94);
+}
+.gbubble[hidden] {
+  display: none;
+}
+.gtext {
+  max-height: 44vh;
+  overflow: auto;
+  margin: 0 18px 12px 0;
+  min-height: 1.5em;
+  white-space: pre-wrap;
+}
+.gx {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.gfoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.glangs {
+  display: flex;
+  gap: 4px;
+}
+.glangs button,
+.ghide {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  background: rgba(35, 70, 216, 0.08);
+  color: var(--blue);
+}
+.glangs button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+.ghide {
+  background: none;
+  color: var(--muted);
+}
+
+/* Hidden: just his head peeking out of a round button */
+.gback {
+  display: none;
+  width: 48px;
+  height: 48px;
+  margin: 0 0 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 18px rgba(51, 4, 40, 0.2);
+}
+.gback span {
+  --px: 2;
+  margin: 4px 0 0 -4px;
+}
+.guide.away .dani,
+.guide.away .gbubble {
+  display: none;
+}
+.guide.away .gback {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .guide {
+    --px: 2;
+    right: 64px;
+    bottom: 8px;
+  }
+  .gbubble {
+    width: calc(100vw - 80px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dani {
+    animation: none;
+  }
+}

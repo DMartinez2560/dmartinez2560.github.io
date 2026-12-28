@@ -1,0 +1,276 @@
+/*
+ * Skater / Guitarist theme (EXPERIMENT, loaded by theme.js with ?theme=skater).
+ * Always dark. Gritty and heavy instead of glossy: brushed steel panels with bevels and
+ * rivets, hard offset shadows, spray-paint glows in place of the clean shapes, scanlines,
+ * a metal display face and a pixel font for the small labels (Y2K / Neocities).
+ * Fonts (SIL Open Font License) are in assets/fonts/themes/.
+ */
+@font-face {
+  font-family: 'Metal Mania';
+  src: url(../../fonts/themes/metal-mania-400.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  src: url(../../fonts/themes/silkscreen-400.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url(../../fonts/themes/space-mono-400.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url(../../fonts/themes/space-mono-700.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0e0d10;
+  --ink: #ece6dc;
+  --muted: #a8a0a8;
+  --card: #1b191e;
+  --glass: #1b191e;
+  --ice: #2a272e;
+  --red: #ff3b2f;
+  --blue: #5d7bff;
+  --coral: #ff3b2f;
+  --sky: #c9ccd4;
+  --frame: #050405;
+  --steel: linear-gradient(180deg, #2c2930 0%, #1b191e 55%, #141216 100%);
+  --chrome: linear-gradient(180deg, #f4f4f6 0%, #a9adb7 45%, #6f737d 55%, #d9dbe0 100%);
+  --hard: 5px 5px 0 #000;
+  --shadow: 6px 6px 0 #000;
+}
+
+/* Concrete grain under everything, scanlines over everything */
+body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--bg);
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 15px;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+::selection {
+  background: var(--red);
+  color: #000;
+}
+
+/* Type: a metal face for the big titles, pixel caps for everything small */
+h1 {
+  font-family: 'Metal Mania', serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-shadow:
+    3px 3px 0 #000,
+    0 0 24px rgba(255, 59, 47, 0.35);
+}
+h2,
+h3,
+.wt b,
+.late b,
+footer p {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.kicker,
+.aka,
+.wander,
+.hero .tags span {
+  font-family: 'Silkscreen', monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.hero .tags span {
+  background: #000;
+  border: 1px solid #3a363e;
+}
+
+/* Spray-paint glows instead of the clean shapes */
+.blob {
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+}
+.blob.b {
+  background: #3b2bff;
+  opacity: 0.25;
+}
+
+/* Panels: brushed steel with a bevel and four rivets */
+.glass,
+.hero .t,
+.panel {
+  background:
+    radial-gradient(circle at 10px 10px, #6a6670 0 2px, transparent 3px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #6a6670 0 2px, transparent 3px),
+    radial-gradient(circle at 10px calc(100% - 10px), #6a6670 0 2px, transparent 3px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #6a6670 0 2px, transparent 3px),
+    var(--steel);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid #000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    var(--hard);
+  border-radius: 6px;
+}
+.hero .t {
+  border-radius: 6px;
+}
+.wrow,
+.jpick,
+.late,
+.place,
+.work img {
+  border-radius: 6px;
+}
+.wrow:hover,
+.jpick:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    8px 8px 0 var(--red);
+}
+
+/* Top bar: a steel plate; the links are pixel caps, the current page a red sticker */
+.nav {
+  border-radius: 8px;
+}
+.links a {
+  font-family: 'Silkscreen', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+.links a[aria-current='page'] {
+  background: var(--red);
+  color: #000;
+  box-shadow: 3px 3px 0 #000;
+}
+.logo {
+  font-family: 'Metal Mania', serif;
+  font-weight: 400;
+  font-size: 20px;
+  background: #000;
+  color: var(--ink);
+  border-radius: 4px;
+  border: 1px solid #3a363e;
+}
+.logo:hover {
+  color: var(--red);
+}
+.to-q {
+  background: var(--red);
+  color: #000;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* Buttons: chrome bevels, Y2K style; the main one is red with a hard shadow */
+.btn {
+  border-radius: 4px;
+  background: var(--red);
+  color: #000;
+  font-family: 'Silkscreen', monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  border: 2px solid #000;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    var(--hard);
+}
+.btn:hover {
+  color: #000;
+  transform: translate(-1px, -1px);
+}
+.pill,
+.pill.glass,
+.chip,
+.contact .pill {
+  border-radius: 4px;
+  background: var(--chrome);
+  color: #111;
+  border: 2px solid #000;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    3px 3px 0 #000;
+  font-family: 'Silkscreen', monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.chip[aria-pressed='true'] {
+  background: var(--red);
+  color: #000;
+}
+
+/* Pictures: black frames with a hard red shadow */
+.frame,
+.story figure img,
+.port img {
+  border-radius: 4px;
+  border-color: #000;
+  box-shadow: 8px 8px 0 var(--red);
+}
+.port img {
+  border-radius: 8px;
+}
+.port .pill {
+  background: #000;
+  color: var(--ink);
+}
+
+/* Say hello: a hazard-striped plate */
+.contact {
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 0 14px, transparent 14px 28px), var(--red);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: var(--hard);
+}
+.contact h2 {
+  color: #000;
+}
+
+footer {
+  background: #000;
+  border-top: 3px solid var(--red);
+}
+
+/* Pop-outs and little Dani's bubble */
+.lbox,
+.gbubble {
+  background: #17151a;
+  color: var(--ink);
+  border: 2px solid #000;
+  border-radius: 6px;
+}
+.gbubble::after {
+  border-top-color: #17151a;
+}
+.lim {
+  background: #0b0a0c;
+}
+
+/* Text on the blue (white would be too faint on this lighter blue) */
+.chip[aria-pressed='true'],
+.pill.solid {
+  color: #000;
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  Places page (MOCKUP). The map is one image (assets/img/places/map.svg); the pins and the cards
+  under it are filled in by assets/js/places.js from PLACES in that same file.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A life spread across continents · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="The places that shaped Daniel Enrique Martinez: Cartagena, Miami, Atlanta, Tokyo, Paris and Milan."
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/fade.js"></script>
+    <script src="assets/js/sound.js" defer></script>
+    <link rel="stylesheet" href="assets/css/places.css" />
+    <link rel="stylesheet" href="assets/css/guide.css" />
+    <link rel="stylesheet" href="assets/css/utilities.css" />
+    <!-- EXPERIMENT: ?theme=skater|painter|atelier|engineer previews a guide's style -->
+    <script src="assets/js/theme.js"></script>
+  </head>
+  <body data-page="places">
+    <div class="page">
+      <!-- Coloured shapes all the way down the page (positions in library.css) -->
+      <span class="blob r blob-1"></span>
+      <span class="blob b blob-2"></span>
+      <span class="blob r blob-3"></span>
+      <header class="top">
+        <nav class="nav glass" aria-label="Main">
+          <span class="brand">
+            <!-- Back to the landing of the questions (index.html#human) -->
+            <a
+              class="to-q"
+              href="index.html#human"
+              title="What does it mean to be human?"
+              aria-label="Back to the landing: What does it mean to be human?"
+              >↑</a
+            >
+            <a class="logo" href="home.html" title="Home">Daniel Enrique Martinez</a>
+          </span>
+          <div class="links">
+            <a href="paintings.html">Paintings</a>
+            <a href="photography.html">Photography</a>
+            <a href="journal.html">Journal</a>
+            <a href="blog.html">Chronicles</a>
+            <a href="library.html">Library</a>
+            <a href="engineering.html">Engineering</a>
+          </div>
+        </nav>
+      </header>
+      <main class="wrap">
+        <section class="hero">
+          <h1>
+            A life spread
+            <br />
+            across continents
+          </h1>
+          <p>
+            Six places, three continents, five languages. Click a place on the map and little Dani
+            will tell you what it means to me.
+          </p>
+        </section>
+
+        <!-- The map: a dotted world image with the pins laid over it (pins come from places.js) -->
+        <section class="map glass" aria-label="Map of the places">
+          <img src="assets/img/places/map.svg" alt="" width="1200" height="520" />
+          <div class="pins" id="pins"></div>
+        </section>
+
+        <!-- What comes from the chosen place (filled in by places.js) -->
+        <section class="explore glass" id="explore" aria-live="polite" hidden></section>
+
+        <!-- One card per place (filled in by places.js) -->
+        <section class="cards" id="cards" aria-label="The places"></section>
+      </main>
+    </div>
+    <footer>
+      <div class="wrap">
+        <p><a class="footq" href="index.html#human">What does it mean to be human?</a></p>
+        <nav aria-label="Footer">
+          <a href="home.html">Home</a>
+          <a href="paintings.html">Paintings</a>
+          <a href="photography.html">Photography</a>
+          <a href="journal.html">Journal</a>
+          <a href="blog.html">Chronicles</a>
+          <a href="library.html">Library</a>
+          <a href="engineering.html">Engineering</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/journal-data.js"></script>
+    <script src="assets/js/library-data.js"></script>
+    <script src="assets/js/guide.js"></script>
+    <script src="assets/js/places.js"></script>
+  </body>
+</html>

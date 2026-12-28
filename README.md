@@ -31,7 +31,7 @@ journal.html          Journal: sketchbook and notebook entries, each opening in 
                       (journal.html#<entry-id> opens one directly)
 blog.html             Chronicles: painting, life drawing and studio posts
                       (blog.html#<entry-id>; the file keeps its old name so links work)
-library.html          Bookshelf
+library.html          Library: shelf tiles, subject and language cards, then the shelves
 wander.html           Wander: every painting, photo, journal page and Chronicles picture
                       hung on one dark wall, no labels (drawn by js/wander.js)
 engineering.html      One scrolling page: overview, projects (each opens in a pop-out
@@ -41,11 +41,13 @@ assets/
   css/main.css        Styles shared by every page (colours are set at the top)
   css/<page>.css      Styles for one page (e.g. journal.css)
   css/utilities.css   Small helper classes (spacing, alignment)
-  js/data.js          Paintings, books, and painting series (series not shown for now)
+  js/data.js          Paintings and painting series (series not shown for now)
+  js/library-data.js  The Library's books (shelf, language, subject, Dani's note)
   js/photos-data.js   Photographs
   js/journal-data.js  Journal entries
-  js/app.js           Draws the Paintings page, the painting pop-out, the home page's
-                      recent paintings and the Library from data.js
+  js/app.js           Draws the Paintings page, the painting pop-out and the home page's
+                      recent paintings from data.js
+  js/library.js       Draws the Library's shelves, its pop-out, the rail and the choices
   js/lightbox.js      The pop-out view shared by Paintings, Home, Photography, Journal,
                       Chronicles, Engineering, Wander and the questions
   js/engineering.js   Engineering page: project pop-outs and the section menu
@@ -60,8 +62,9 @@ assets/
   js/wander.js        Wander page: mixes and sizes the pieces on the wall
   js/photos.js        Draws the Photography page
   js/journal.js       Draws the Journal and Chronicles pages and the home page's journal picks
-  img/                Images in folders: paintings/, books/, about/, engineering/,
-                      journal/, photography/
+  img/                Images in folders: paintings/, library/ (book covers c-*.jpg and
+                      staged photos s-*.jpg), books/, about/, engineering/, journal/,
+                      photography/
   audio/              ambient.mp3, button.mp3, transition.mp3 (used by js/sound.js)
   fonts/              Fonts used by the site
   papers/             PDFs of papers, the patent and the CV
@@ -108,8 +111,10 @@ the `.html` file.
    Journal, every other type goes on Chronicles (set in `JOURNAL_TYPES` at the end
    of `journal-data.js`).
 
-**Add a book.** Save a photo of the cover as `assets/img/books/b-<name>.jpg` and add
-an entry to `BOOKS` in `assets/js/data.js`.
+**Add a book.** Save the cover as `assets/img/library/c-<name>.jpg` (600 px wide) and
+the staged photo as `s-<name>.jpg` (1200×800), then add an entry to `BOOKS` in
+`assets/js/library-data.js` (its comment lists the fields). To move a book to another
+shelf, change its `shelf`.
 
 **Feature a journal entry on the home page.** Add `featured: true,` to the
 entry in `assets/js/journal-data.js`.

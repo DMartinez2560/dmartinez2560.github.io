@@ -1,18 +1,16 @@
 /*
- * app.js - shared script for the Paintings page, the home page and the Library.
+ * app.js - shared script for the Paintings page and the home page.
  *
  * Every page sets <body data-page="..."> and this file runs only the block
- * for that page. Paintings and books come from data.js (window.PAINTINGS and
- * window.BOOKS); images are in assets/img/paintings/ and assets/img/books/.
+ * for that page. Paintings come from data.js (window.PAINTINGS); images are in
+ * assets/img/paintings/. (The Library has its own script, library.js.)
  *
  * Clicking a painting tile opens the pop-out view (lightbox.js) with the painting's
  * details and its journal posts. paintings.html#p=<painting-id> opens it directly.
  */
 {
-  const P = window.PAINTINGS,
-    B = window.BOOKS.filter((b) => !b.hide); // books marked hide: true stay off the shelf
+  const P = window.PAINTINGS;
   const IMG = 'assets/img/paintings/'; // painting images
-  const BOOK_IMG = 'assets/img/books/'; // book covers
   // Escape text before inserting it as HTML.
   const esc = (v) =>
     String(v ?? '').replace(
@@ -233,31 +231,5 @@
     };
     addEventListener('hashchange', fromHash);
     fromHash();
-  }
-
-  /* ---------- Library (library.html): the bookshelf with its subject filter ---------- */
-  if (page === 'library') {
-    const tags = ['All', ...new Set(B.map((b) => b.subject))];
-    let cur = 'All';
-    const f = document.getElementById('f-tag');
-    f.innerHTML = tags
-      .map((t) => `<button class="chip" type="button" data-v="${t}">${t}</button>`)
-      .join('');
-    const draw = () => {
-      for (const b of f.querySelectorAll('button'))
-        b.setAttribute('aria-pressed', String(b.dataset.v === cur));
-      const list = B.filter((b) => cur === 'All' || b.subject === cur);
-      document.getElementById('count').textContent = list.length;
-      document.getElementById('shelf').innerHTML =
-        `<div class="grid alt">${list.map((b) => `<div class="tile"><div class="box"><span class="frame"><img src="${BOOK_IMG + b.image}" alt="Cover of ${esc(b.title)}" loading="lazy"></span></div><div class="lab"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><span>${esc(b.subject)} · ${esc(b.status)}</span></div></div>`).join('')}</div>`;
-    };
-    f.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (b) {
-        cur = b.dataset.v;
-        draw();
-      }
-    });
-    draw();
   }
 }

@@ -1,5 +1,8 @@
 <!doctype html>
-<!-- Library page. The bookshelf is filled in by assets/js/app.js from BOOKS in assets/js/data.js; the rest is written here. -->
+<!--
+  Library page. The tiles, subject and language cards are written here; the shelves of books
+  are filled in by assets/js/library.js from BOOKS in assets/js/library-data.js.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,11 +17,19 @@
     <script src="assets/js/sound.js" defer></script>
     <link rel="stylesheet" href="assets/css/library.css" />
     <link rel="stylesheet" href="assets/css/utilities.css" />
+    <!-- EXPERIMENT: ?theme=skater|painter|atelier|engineer previews a guide's style -->
+    <script src="assets/js/theme.js"></script>
   </head>
   <body data-page="library">
     <div class="page">
+      <!-- Coloured shapes all the way down the page (positions in library.css) -->
       <span class="blob r blob-1"></span>
       <span class="blob b blob-2"></span>
+      <span class="blob r blob-3"></span>
+      <span class="blob b blob-4"></span>
+      <span class="blob r blob-5"></span>
+      <span class="blob b blob-6"></span>
+      <span class="blob r blob-7"></span>
       <header class="top">
         <nav class="nav glass" aria-label="Main">
           <span class="brand">
@@ -54,6 +65,163 @@
             </p>
           </div>
         </section>
+        <!-- The shelves, one big tile each (like the rows on Home); a tile glides down to its
+             shelf. The covers fanned out on each tile are chosen here by hand. -->
+        <section aria-label="Shelves">
+          <div class="wrows">
+            <a class="wrow glass" href="#desk" data-shelf="desk">
+              <div class="wt">
+                <b>On my desk</b>
+                <span>The books I'm making my way through right now: what I'm reading, and what I'm getting inspired by.</span>
+                <em>Browse →</em>
+              </div>
+              <div class="fan" aria-hidden="true">
+                <img src="assets/img/library/c-the-artists-way.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-anatomy-for-artists.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-andrea-branzi-by-toyo-ito.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-charlotte-perriand.jpg" alt="" loading="lazy" />
+              </div>
+            </a>
+            <a class="wrow glass" href="#open" data-shelf="open">
+              <div class="wt">
+                <b>Always open</b>
+                <span>Never finished, always in rotation: the art books I keep dipping into for colour, ideas and inspiration.</span>
+                <em>Browse →</em>
+              </div>
+              <div class="fan" aria-hidden="true">
+                <img src="assets/img/library/c-henri-matisse.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-dragon-ball-visual-history.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-egon-schiele.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-kartell.jpg" alt="" loading="lazy" />
+              </div>
+            </a>
+            <a class="wrow glass" href="#next" data-shelf="next">
+              <div class="wt">
+                <b>Next up</b>
+                <span>What I've got slated next, waiting their turn on the shelf.</span>
+                <em>Browse →</em>
+              </div>
+              <div class="fan" aria-hidden="true">
+                <img src="assets/img/library/c-degas.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-leonardo.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-the-story-of-art.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-bauhaus.jpg" alt="" loading="lazy" />
+              </div>
+            </a>
+            <a class="wrow glass" href="#read" data-shelf="read">
+              <div class="wt">
+                <b>Read</b>
+                <span>Finished, with the stories of where they came from and what stayed with me.</span>
+                <em>Browse →</em>
+              </div>
+              <div class="fan" aria-hidden="true">
+                <img src="assets/img/library/c-monet.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-giger.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-rodin.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-jojo6251.jpg" alt="" loading="lazy" />
+              </div>
+            </a>
+            <a class="wrow glass" href="#long" data-shelf="long">
+              <div class="wt">
+                <b>From long ago</b>
+                <span>Books I read a while back and only half remember, but that are still part of the story.</span>
+                <em>Browse →</em>
+              </div>
+              <div class="fan" aria-hidden="true">
+                <img src="assets/img/library/c-homo-deus.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-the-art-of-innovation.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-a-woman-looking-at-men.jpg" alt="" loading="lazy" />
+                <img src="assets/img/library/c-la-republica.jpg" alt="" loading="lazy" />
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Subjects: each card shows only those books on the shelves below. data-subjects
+             lists the subjects (from library-data.js) that the card gathers. -->
+        <section class="section" aria-labelledby="sj">
+          <h2 id="sj">What would you like to read about?</h2>
+          <div class="strip">
+            <button class="scard glass" type="button" data-subjects="Art">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-monet.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-klimt.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-toulouse-lautrec-arnold.jpg" alt="" loading="lazy" /></span>
+              <b>Art</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Design, Architecture">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-bauhaus.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-io-sono-un-architetto.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-andrea-branzi-by-toyo-ito.jpg" alt="" loading="lazy" /></span>
+              <b>Design &amp; architecture</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Language">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-genki-ii.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-tobira.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-easy-french-step-by-step.jpg" alt="" loading="lazy" /></span>
+              <b>Learning languages</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Literature, Graphic novel">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-gustave-caillebotte.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-eileen-gray-house.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-the-agony-and-the-ecstasy.jpg" alt="" loading="lazy" /></span>
+              <b>Stories &amp; graphic novels</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Philosophy">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-le-mythe-de-sisyphe.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-meditaciones.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-la-republica.jpg" alt="" loading="lazy" /></span>
+              <b>Philosophy</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Science, Textbook, Engineering">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-surely-youre-joking-mr-feynman.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-introduction-to-robotics.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-artificial-intelligence.jpg" alt="" loading="lazy" /></span>
+              <b>Science &amp; engineering</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Photography">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-araki.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-photography.jpg" alt="" loading="lazy" /></span>
+              <b>Photography</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="scard glass" type="button" data-subjects="Cooking, Reference">
+              <span class="mini" aria-hidden="true"><img src="assets/img/library/c-ryujis-devil-recipes.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-world-recipes-from-196-countries.jpg" alt="" loading="lazy" /><img src="assets/img/library/c-le-dictionnaire-des-reves.jpg" alt="" loading="lazy" /></span>
+              <b>Cooking &amp; more</b>
+              <small class="cnt"></small>
+            </button>
+          </div>
+        </section>
+
+        <!-- Languages: each card shows only the books in that language -->
+        <section class="section" aria-labelledby="lg">
+          <h2 id="lg">Read in five languages</h2>
+          <div class="lrow">
+            <button class="lcard glass" type="button" data-lang="English">
+              <b lang="en">English</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="lcard glass" type="button" data-lang="Japanese">
+              <b lang="ja">日本語</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="lcard glass" type="button" data-lang="French">
+              <b lang="fr">Français</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="lcard glass" type="button" data-lang="Spanish">
+              <b lang="es">Español</b>
+              <small class="cnt"></small>
+            </button>
+            <button class="lcard glass" type="button" data-lang="Italian">
+              <b lang="it">Italiano</b>
+              <small class="cnt"></small>
+            </button>
+          </div>
+        </section>
+
+        <!-- The shelves: filled in by library.js. The rail on the left follows the page and
+             shows which shelf you're on and any subject or language chosen above. -->
+        <section class="shelves" id="shelves" aria-label="The books">
+          <nav class="rail glass" aria-label="Shelves">
+            <small>Shelves</small>
+            <div id="rail-shelves"></div>
+            <div id="rail-filter"></div>
+          </nav>
+          <div id="books"></div>
+        </section>
 
         <section class="haul panel glass" aria-labelledby="hh">
           <div class="t">
@@ -68,36 +236,9 @@
             <img
               src="assets/img/books/b-haul.jpg"
               alt="Twelve art and design books laid out on a dark desk"
+              loading="lazy"
             />
           </figure>
-        </section>
-        <section class="section now" aria-labelledby="nw">
-          <div class="t">
-            <p class="kicker m-0">Currently reading</p>
-            <h2 id="nw">Design for the Real World</h2>
-            <p class="muted">Victor Papanek · Thames &amp; Hudson</p>
-            <p>
-              As both an engineer and an artist, I am interested in the responsibility that comes
-              with creating things. Papanek's writing challenges me to consider whom we design for,
-              what needs we choose to address, and the consequences of the things we introduce into
-              the world.
-            </p>
-          </div>
-        </section>
-        <section class="section" aria-labelledby="sh">
-          <div class="head">
-            <h2 id="sh">
-              On the shelf
-              <span class="text-red" id="count"></span>
-            </h2>
-          </div>
-          <div class="bar glass">
-            <div class="chips">
-              <small>Subject</small>
-              <span class="chips" id="f-tag"></span>
-            </div>
-          </div>
-          <div id="shelf"></div>
         </section>
       </main>
     </div>
@@ -115,7 +256,8 @@
         </nav>
       </div>
     </footer>
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/app.js"></script>
+    <script src="assets/js/library-data.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/library.js"></script>
   </body>
 </html>
