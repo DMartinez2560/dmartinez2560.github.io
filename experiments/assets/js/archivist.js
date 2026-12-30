@@ -1324,7 +1324,7 @@
     const open = Math.max(0, (o - 0.45) / 0.55);
     const phone = innerWidth <= 760;
     jbook.position.set(0, lerp(NICHE.y - 0.12, 1.55, out), lerp(-0.2, 1.2, out));
-    jbook.scale.setScalar(lerp(0.5, phone ? 1.06 : 1.65, out));
+    jbook.scale.setScalar(lerp(0.5, phone ? 1.4 : 1.92, out));
     jbook.rotation.x = lerp(0, -0.08, out); // tipped back a little, like holding it
     leftHalf.rotation.y = lerp(Math.PI, 0, open);
     jbook.updateMatrixWorld(true);
@@ -2321,9 +2321,6 @@
     $('detail-body').innerHTML = `<h2>${esc(b.title)}</h2><p class="meta">${esc(
       [b.author, b.publisher, b.subject, b.lang].filter(Boolean).join(' · '),
     )}</p><p class="text">${esc(b.note || 'No note for this one yet.')}</p>`;
-    $('detail-open').href = 'library.html';
-    $('detail-open').textContent = 'See it in the library';
-    $('detail-open').hidden = false;
     $('detail-more').hidden = true;
     $('detail-prev').disabled = lib.at === 0;
     $('detail-next').disabled = lib.at === shelf.length - 1;
@@ -2339,38 +2336,59 @@
       .map((e) => `${when(e.date, true)} · ${e.title || e.type}`)
       .join('   ·   ');
     $('detail-body').innerHTML = '';
-    $('detail-open').hidden = true;
     $('detail-more').hidden = !sp;
     $('detail-prev').disabled = s === 0;
     $('detail-next').disabled = !!sp && spreads.length === s + 1 && used.size >= items.length;
   }
   // The pop-out with an entry's words (and, on a computer, its picture large beside them)
   const jentry = $('jentry');
+  let popAt = 0; // the picture in the pop-out (its number in `items`)
   const openEntry = (i) => {
     const sp = spreads[journal.spread];
-    if (!sp) return;
-    const at = i === undefined ? sp.at[0] : i;
-    const shown = [...new Set([at, ...sp.at].map((k) => items[k].e))];
-    $('jentry-img').src = `assets/img/journal/${items[at].src}`;
-    $('jentry-img').alt = items[at].e.title || items[at].e.type;
-    $('jentry-text').innerHTML = shown
-      .map(
-        (e) =>
-          `<article><p class="meta">${esc(
-            [when(e.date, true), e.type, e.location].filter(Boolean).join(' · '),
-          )}</p><h2>${esc(e.title || e.type)}</h2><p class="words">${esc(
-            e.caption && e.caption !== e.title ? e.caption : '',
-          )}</p><a class="btn" href="${esc(
-            window.entryUrl ? window.entryUrl(e) : 'journal.html',
-          )}">See it in the journal</a></article>`,
-      )
-      .join('');
-    jentry.hidden = false;
-    $('jentry-close').focus({ preventScroll: true });
+    if (i === undefined && !sp) return;
+    popAt = Math.max(0, Math.min(items.length - 1, i === undefined ? sp.at[0] : i));
+    const { e, src } = items[popAt];
+    $('jentry-img').src = `assets/img/journal/${src}`;
+    $('jentry-img').alt = e.title || e.type;
+    // the words of this picture's entry only
+    $('jentry-text').innerHTML = `<article><p class="meta">${popAt + 1} of ${items.length} · ${esc(
+      [when(e.date, true), e.type, e.location].filter(Boolean).join(' · '),
+    )}</p><h2>${esc(e.title || e.type)}</h2><p class="words">${esc(
+      e.caption && e.caption !== e.title ? e.caption : '',
+    )}</p></article>`;
+    $('jentry-text').scrollTop = 0;
+    $('jentry-prev').disabled = popAt === 0;
+    $('jentry-next').disabled = popAt === items.length - 1;
+    if (jentry.hidden) {
+      jentry.hidden = false;
+      $('jentry-close').focus({ preventScroll: true });
+    }
   };
-  const closeEntry = () => (jentry.hidden = true);
+  // Closing: the book opens at the spread with the last picture you looked at (if it's been
+  // laid out already)
+  const closeEntry = () => {
+    jentry.hidden = true;
+    const n = spreads.findIndex((sp) => sp.at.includes(popAt));
+    if (n >= 0 && n !== journal.spread && !journal.flip) {
+      journal.spread = n;
+      showSpread();
+      showJournalDetail();
+    }
+  };
   $('jentry-close').addEventListener('click', closeEntry);
+  $('jentry-prev').addEventListener('click', () => openEntry(popAt - 1));
+  $('jentry-next').addEventListener('click', () => openEntry(popAt + 1));
   jentry.addEventListener('click', (e) => e.target === jentry && closeEntry());
+  // on a phone, swipe across the picture for the next one
+  let popTouch = null;
+  $('jentry-img').addEventListener('touchstart', (e) => (popTouch = e.touches[0].clientX), {
+    passive: true,
+  });
+  $('jentry-img').addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - popTouch;
+    if (popTouch !== null && Math.abs(dx) > 50) openEntry(popAt + (dx < 0 ? 1 : -1));
+    popTouch = null;
+  });
   $('detail-more').addEventListener('click', () => openEntry());
   const detailStep = (n) => (state === 'journal' ? turnPage(n) : libStep(n));
   $('detail-prev').addEventListener('click', () => detailStep(-1));
@@ -2579,6 +2597,8 @@
   addEventListener('keydown', (e) => {
     if (!jentry.hidden) {
       if (e.key === 'Escape') closeEntry();
+      if (e.key === 'ArrowRight') openEntry(popAt + 1);
+      if (e.key === 'ArrowLeft') openEntry(popAt - 1);
       return;
     }
     if (e.key === 'Escape') {
