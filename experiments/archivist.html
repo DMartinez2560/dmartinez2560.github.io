@@ -70,8 +70,6 @@
       <p class="piece-count" id="piece-count"></p>
       <h2 id="piece-title">Painting</h2>
       <p id="piece-where"></p>
-      <!-- my note, for a book -->
-      <p class="piece-note" id="piece-note" hidden></p>
       <div class="piece-buttons">
         <button type="button" id="piece-prev" aria-label="Previous">←</button>
         <button type="button" id="piece-next" aria-label="Next">→</button>
@@ -82,6 +80,19 @@
       </div>
     </div>
 
+    <!-- At the computer: a big way out to the real site, on the page the computer shows -->
+    <a class="full-site" id="full-site" href="home.html">Open this on the full site →</a>
+    <!-- The box below the library's book in the middle, or the journal's open pages -->
+    <div class="detail" id="detail" hidden>
+      <p class="detail-count" id="detail-count"></p>
+      <div class="detail-body" id="detail-body"></div>
+      <div class="detail-buttons">
+        <button type="button" id="detail-prev" aria-label="Previous">←</button>
+        <button type="button" id="detail-next" aria-label="Next">→</button>
+        <a class="btn" id="detail-open" href="library.html">See it in the library</a>
+        <button type="button" id="detail-close">Back to the hall</button>
+      </div>
+    </div>
     <!-- What you've found so far; found collections can be clicked to go straight there -->
     <div class="found">
       <span id="found-count">0 of 6 found</span>

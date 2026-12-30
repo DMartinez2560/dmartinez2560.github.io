@@ -45,7 +45,8 @@
   const subtitle = $('subtitle');
   const leave = $('leave');
   const card = $('piece');
-  const note = $('piece-note');
+  const detail = $('detail');
+  const fullSite = $('full-site'); // at the computer: the page it shows, on the real site
   const roomsNav = $('rooms');
   const fade = $('fade');
   const mapBox = $('map');
@@ -615,7 +616,10 @@
     monitor.position.set(0, 1.22, -0.17);
     g.add(monitor);
     box(0.88, 0.56, 0.04, '#151515', 0, 0, 0, monitor);
-    box(0.45, 0.02, 0.15, '#d8d2c8', 0, 0.795, 0.12, g); // keyboard
+    // the keyboard: click it at the computer to go to the full site
+    const keys = box(0.45, 0.02, 0.15, '#d8d2c8', 0, 0.795, 0.12, g);
+    keys.userData.keyboard = true;
+    targets.push(keys);
     const screen = new T.Mesh(
       new T.PlaneGeometry(0.82, 0.512),
       new T.MeshBasicMaterial({ color: '#ffffff', fog: false }),
@@ -804,21 +808,21 @@
     places.push({ ...p, w, h, group: g, back, glow, center, out, found: false, light: 0 });
   }
 
-  // ---- The library chest ---------------------------------------------------------------
-  // On the floor under the Library niche. Opening the Library lifts its lid and the books
-  // rise out into a ring that turns: scroll, swipe, the arrow keys or a click on a book bring
-  // the next one to the front, and the card shows it with my note. Covers are
-  // assets/img/library/c-<img>.jpg (see library-data.js).
+  // ---- The library chest, and the library room ------------------------------------------
+  // A chest sits under the Library niche. Opening the Library lifts its lid, and you drop into
+  // a square room of books piled everywhere. The books you haven't looked at yet are stacked on
+  // the left; one at a time they fly to the middle, where the box underneath tells you about
+  // it (with my note), then on to the stacks on the right as you go on. Scroll, swipe or use
+  // the arrows. Covers are assets/img/library/c-<img>.jpg (see library-data.js).
   const libPlace = places.find((p) => p.key === 'library');
   const shelf = (window.BOOKS || []).filter((b) => !b.hide);
-  const RING = { radius: 0.7, step: (Math.PI * 2) / 14, show: 6.5, y: 1.3, z: 0.95 };
   const chest = new T.Group(); // the niche's directions: x along the wall, z out into the hall
   chest.position.copy(libPlace.group.position).setY(0);
   chest.rotation.y = libPlace.group.rotation.y;
   scene.add(chest);
   const lid = new T.Group(); // hinged at the back
-  const ring = new T.Group();
   const chestGlow = glowSprite('#ffc27a', 1.4);
+  let lidWant = 0; // 1 to open the lid
   {
     const g = chest;
     const body = box(0.8, 0.44, 0.5, '#5a2e16', 0, 0.22, 0.3, g);
@@ -835,32 +839,133 @@
     chestGlow.position.set(0, 0.6, 0.3);
     chestGlow.material.opacity = 0;
     g.add(chestGlow);
-    ring.position.set(0, RING.y, RING.z);
-    ring.visible = false;
-    g.add(ring);
     g.updateMatrixWorld(true);
   }
-  const ringCenter = new T.Vector3(0, RING.y, RING.z).applyMatrix4(chest.matrixWorld);
-  // where you stand to look at the books (further back on a phone, with the ring up high
-  // so the card fits underneath)
+  // the chest seen up close, lid open, just before you drop in
   const chestPose = () => {
-    const phone = innerWidth <= 760;
     const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(chest.matrixWorld);
-    return phone
-      ? { pos: at(0, 2.0, 3.3), look: at(0, 1.0, RING.z) }
-      : { pos: at(0, 1.95, 3.0), look: at(0, 1.1, RING.z) };
+    return { pos: at(0, 1.9, 1.6), look: at(0, 0.4, 0.3) };
   };
-  // One book: a box with its cover on the front, made when it first comes round the ring
-  const bookMeshes = [];
+
+  // The room: far off to the side of everything else (you only ever get there by the chest).
+  // Its own directions: you stand near z = 0 facing −z.
+  const LIB = { size: 9, height: 5.2, cap: 20 }; // cap: books in one stack
+  const libRoom = new T.Group();
+  libRoom.position.set(40, 0, -24);
+  libRoom.visible = false;
+  scene.add(libRoom);
+  {
+    const S = LIB.size;
+    const H = LIB.height;
+    const z0 = 2; // the wall behind you
+    add(
+      new T.Mesh(
+        new T.PlaneGeometry(S, S).rotateX(-Math.PI / 2).translate(0, 0, z0 - S / 2),
+        lit(floorTex(S)),
+      ),
+      libRoom,
+    );
+    add(
+      new T.Mesh(
+        new T.PlaneGeometry(S, S).rotateX(Math.PI / 2).translate(0, H, z0 - S / 2),
+        new T.MeshStandardMaterial({ color: '#160c10', roughness: 1 }),
+      ),
+      libRoom,
+    );
+    // shelves on all four walls
+    for (const [x, z, turn] of [
+      [0, z0 - S, 0],
+      [S / 2, z0 - S / 2, -Math.PI / 2],
+      [0, z0, Math.PI],
+      [-S / 2, z0 - S / 2, Math.PI / 2],
+    ]) {
+      const wg = new T.Group();
+      wg.position.set(x, 0, z);
+      wg.rotation.y = turn;
+      libRoom.add(wg);
+      add(new T.Mesh(wallGeo(S, H), lit(shelfTex)), wg);
+    }
+    // two tall arched windows on the far wall, glowing
+    for (const x of [-1.9, 1.9]) {
+      const w = 1.5;
+      const shape = new T.Shape();
+      shape.moveTo(-w / 2, 0);
+      shape.lineTo(w / 2, 0);
+      shape.lineTo(w / 2, 2.2);
+      shape.absarc(0, 2.2, w / 2, 0, Math.PI, false);
+      shape.lineTo(-w / 2, 0);
+      const win = new T.Mesh(
+        new T.ShapeGeometry(shape, 24),
+        new T.MeshBasicMaterial({ color: '#ffd9a8', fog: false }),
+      );
+      win.position.set(x, 1.6, z0 - S + 0.02);
+      libRoom.add(win);
+      const frame = new T.Mesh(
+        new T.ShapeGeometry(shape, 24),
+        new T.MeshBasicMaterial({ color: '#3a1f10', fog: false }),
+      );
+      frame.scale.setScalar(1.08);
+      frame.position.set(x, 1.5, z0 - S + 0.015);
+      libRoom.add(frame);
+      box(0.05, 2.9, 0.02, '#3a1f10', x, 3.0, z0 - S + 0.03, libRoom); // the glazing bars
+      box(w, 0.05, 0.02, '#3a1f10', x, 3.0, z0 - S + 0.03, libRoom);
+      const shine = glowSprite('#ffd2a0', 3.4);
+      shine.material.opacity = 0.45;
+      shine.position.set(x, 3, z0 - S + 0.4);
+      libRoom.add(shine);
+    }
+    // a lamp-warm light over the middle (this room's own)
+    const lamp = new T.PointLight('#ffcf9e', 30, 14, 1.6);
+    lamp.position.set(0, 3.6, -2.2);
+    libRoom.add(lamp);
+    // books piled everywhere (just for looks; the ones you browse are below)
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (const [x, z] of [
+      [-3.6, -5.8],
+      [-2.6, -6.1],
+      [3.5, -6.0],
+      [2.7, -5.6],
+      [-3.7, -2.5],
+      [3.8, -2.2],
+      [-3.5, -0.3],
+      [3.6, 0.4],
+      [-0.9, -6.2],
+      [0.9, -6.0],
+      [-2.9, -4.2],
+      [3.1, -4.1],
+    ]) {
+      let y = 0;
+      const n = 4 + Math.floor(rnd() * 12);
+      for (let i = 0; i < n; i++) {
+        const d = 0.03 + rnd() * 0.04;
+        const b = box(
+          0.3 + rnd() * 0.12,
+          d,
+          0.4 + rnd() * 0.12,
+          SPINES[i % SPINES.length],
+          x,
+          y + d / 2,
+          z,
+          libRoom,
+        );
+        b.rotation.y = (rnd() - 0.5) * 0.5;
+        y += d;
+      }
+    }
+  }
+  libRoom.updateMatrixWorld(true);
+
+  // The books you browse: each a box, its cover on the front
+  const lib = { at: 0, swipe: 0, wide: 1.45 }; // at: the book in the middle
   const pages = new T.MeshStandardMaterial({ color: '#efe4cf', roughness: 0.9 });
-  const getBook = (i) => {
-    if (bookMeshes[i]) return bookMeshes[i];
-    const b = shelf[i];
+  const libBooks = shelf.map((b, i) => {
     const bw = 0.3;
     const bh = Math.min(0.44, (bw * (b.h || 800)) / 600);
-    const cover = new T.MeshBasicMaterial({ color: '#ffffff', fog: false });
+    const depth = 0.03 + (i % 4) * 0.008;
+    const cover = new T.MeshBasicMaterial({ color: SPINES[i % SPINES.length], fog: false }); // its colour until the cover loads
     const spine = new T.MeshStandardMaterial({ color: SPINES[i % SPINES.length], roughness: 0.7 });
-    const m = new T.Mesh(new T.BoxGeometry(bw, bh, 0.035 + (i % 4) * 0.01), [
+    const m = new T.Mesh(new T.BoxGeometry(bw, bh, depth), [
       pages,
       spine,
       pages,
@@ -868,18 +973,17 @@
       cover,
       spine,
     ]);
-    m.userData.book = i;
-    targets.push(m);
-    ring.add(m);
-    m.userData.cover = cover;
-    return (bookMeshes[i] = m);
-  };
+    m.userData = { book: i, cover, depth, tw: null };
+    libRoom.add(m);
+    return m;
+  });
   const coverOn = (m, on) => {
     const mat = m.userData.cover;
     if (on && !mat.map && !m.userData.loading) {
       const b = shelf[m.userData.book];
       if (fromFolder) {
         mat.map = label([[b.title, 34, 700]], 300, 440, { center: true, pad: 30 });
+        mat.color.set('#ffffff');
         mat.needsUpdate = true;
         return;
       }
@@ -888,37 +992,236 @@
         m.userData.loading = false;
         t.colorSpace = T.SRGBColorSpace;
         mat.map = t;
+        mat.color.set('#ffffff');
         mat.needsUpdate = true;
       });
     } else if (!on && mat.map) {
-      mat.map.dispose(); // covers far round the ring are let go, to save memory
+      mat.map.dispose(); // covers far from the middle are let go, to save memory
       mat.map = null;
+      mat.color.set(SPINES[m.userData.book % SPINES.length]);
       mat.needsUpdate = true;
     }
   };
-  const books = { turn: 0, goal: 0, open: 0, want: 0, swipe: 0 };
-  const bookAt = () => ((Math.round(books.goal) % shelf.length) + shelf.length) % shelf.length;
-  // places the books round the ring, the one at the front (`turn`) facing you
-  const placeBooks = () => {
+  // Where every book should be for the book in the middle (lib.at): the ones still to come in
+  // stacks on the left (the nearest stack on top), the ones you've seen in stacks on the right
+  const LIB_MID = new T.Vector3(0, 1.75, -2.4);
+  const lying = new T.Quaternion().setFromEuler(new T.Euler(-Math.PI / 2, 0, 0));
+  const upright = new T.Quaternion();
+  const libLayout = (instant) => {
     const n = shelf.length;
-    for (let i = 0; i < n; i++) {
-      let o = (((i - books.turn) % n) + n) % n; // how far round from the front
-      if (o > n / 2) o -= n;
-      const near = Math.abs(o) <= RING.show;
-      if (!near && !bookMeshes[i]) continue;
-      const m = getBook(i);
-      m.visible = near;
-      coverOn(m, Math.abs(o) <= RING.show + 2);
-      if (!near) continue;
-      const a = o * RING.step;
-      m.position.set(
-        Math.sin(a) * RING.radius,
-        Math.sin(i * 1.7) * 0.015,
-        Math.cos(a) * RING.radius,
-      );
-      m.rotation.set(0, a, 0);
-      m.scale.setScalar(1 + 0.3 * Math.max(0, 1 - Math.abs(o))); // the one at the front, bigger
+    const stacks = Math.ceil(n / LIB.cap);
+    const heights = {};
+    const want = libBooks.map(() => null);
+    // the left, bottom to top: the last book first
+    for (let j = 0, k = n - 1; k > lib.at; j++, k--) {
+      const s = stacks - 1 - Math.floor(j / LIB.cap);
+      want[k] = ['L', s];
     }
+    for (let k = 0; k < lib.at; k++) want[k] = ['R', Math.floor(k / LIB.cap)];
+    const order = [...want.keys()].sort((a, b) => (want[a] && want[a][0] === 'L' ? b - a : a - b));
+    for (const k of order) {
+      const m = libBooks[k];
+      const ud = m.userData;
+      let pos;
+      let rot;
+      let scale = 1;
+      if (k === lib.at) {
+        pos = LIB_MID.clone();
+        rot = upright;
+        scale = innerWidth <= 760 ? 1.6 : 2.1;
+      } else {
+        const [side, s] = want[k];
+        const key = side + s;
+        const y = heights[key] || 0;
+        heights[key] = y + ud.depth;
+        const x = (side === 'L' ? -1 : 1) * (lib.wide + s * 0.5);
+        pos = new T.Vector3(x, y + ud.depth / 2, -3.3 - s * 0.15);
+        rot = lying
+          .clone()
+          .multiply(new T.Quaternion().setFromEuler(new T.Euler(0, 0, Math.sin(k * 2.3) * 0.25)));
+      }
+      coverOn(m, Math.abs(k - lib.at) <= 2);
+      if (instant) {
+        m.position.copy(pos);
+        m.quaternion.copy(rot);
+        m.scale.setScalar(scale);
+        ud.tw = null;
+      } else if (!ud.tw || !ud.tw.p1.equals(pos)) {
+        // fly there: in an arc if it's going far (between a stack and the middle)
+        const far = m.position.distanceTo(pos) > 0.5;
+        ud.tw = {
+          p0: m.position.clone(),
+          q0: m.quaternion.clone(),
+          s0: m.scale.x,
+          p1: pos,
+          q1: rot,
+          s1: scale,
+          t: 0,
+          arc: far ? 0.6 : 0,
+        };
+      }
+    }
+  };
+  // where you stand in the room (further back on a phone, with the stacks closer in)
+  const libPose = () => {
+    const phone = innerWidth <= 760;
+    const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(libRoom.matrixWorld);
+    return phone
+      ? { pos: at(0, 1.8, 1.0), look: at(0, 1.15, -2.4) }
+      : { pos: at(0, 1.85, 0.2), look: at(0, 1.3, -2.4) };
+  };
+  const libStep = (n) => {
+    const next = Math.max(0, Math.min(shelf.length - 1, lib.at + n));
+    if (next === lib.at) return;
+    lib.at = next;
+    libLayout();
+    showBookDetail();
+  };
+
+  // ---- The journal ------------------------------------------------------------------------
+  // Opening the Journal takes a book off its shelf; it comes to you and opens. Each page holds
+  // one journal entry's picture (newest first), and the box below tells you about the two you
+  // can see. Scroll, swipe, the arrows or a click on a page turn the pages.
+  const jPlace = places.find((p) => p.key === 'journal');
+  const entries = [...(window.JOURNAL || [])]
+    .filter((e) => e.images && e.images.length)
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+  const JB = { w: 0.42, h: 0.56 }; // one page, in metres
+  const jg = new T.Group(); // the niche's directions: x along the wall, z out into the hall
+  jg.position.copy(jPlace.group.position).setY(0);
+  jg.rotation.y = jPlace.group.rotation.y;
+  scene.add(jg);
+  const jbook = new T.Group(); // the spine is at x = 0; open, the pages face +z
+  jg.add(jbook);
+  const leftHalf = new T.Group(); // folds over the right half to close
+  jbook.add(leftHalf);
+  const pageMat = () => new T.MeshBasicMaterial({ color: '#ffffff', fog: false });
+  const pagePlane = (mat, x, parent, back) => {
+    const m = new T.Mesh(new T.PlaneGeometry(JB.w - 0.02, JB.h - 0.02), mat);
+    m.position.set(x, 0, back ? -0.001 : 0.001);
+    if (back) m.rotation.y = Math.PI;
+    parent.add(m);
+    return m;
+  };
+  const coverCol = '#7a2234';
+  box(JB.w + 0.02, JB.h + 0.03, 0.012, coverCol, JB.w / 2, 0, -0.034, jbook); // right cover
+  box(JB.w, JB.h, 0.026, '#f3ead8', JB.w / 2, 0, -0.014, jbook); // right pages
+  box(JB.w + 0.02, JB.h + 0.03, 0.012, coverCol, -JB.w / 2, 0, -0.034, leftHalf); // left cover
+  box(JB.w, JB.h, 0.026, '#f3ead8', -JB.w / 2, 0, -0.014, leftHalf); // left pages
+  box(0.03, JB.h + 0.03, 0.05, '#5a1626', 0, 0, -0.03, jbook); // the spine
+  const rightPage = pagePlane(pageMat(), JB.w / 2, jbook);
+  const leftPage = pagePlane(pageMat(), -JB.w / 2, leftHalf);
+  rightPage.userData.turn = 1; // clicking a page turns it
+  leftPage.userData.turn = -1;
+  // the page being turned: its front is the right page now, its back the next left page
+  const flipper = new T.Group();
+  flipper.position.z = 0.002; // just above the pages
+  jbook.add(flipper);
+  const flipFront = pagePlane(pageMat(), JB.w / 2, flipper);
+  const flipBack = pagePlane(pageMat(), JB.w / 2, flipper, true);
+  flipper.visible = false;
+  // and closed, it sits on the shelf: clicking it opens the Journal too
+  for (const m of [rightPage, leftPage]) targets.push(m);
+  const jhit = new T.Mesh(
+    new T.BoxGeometry(JB.w * 2, JB.h, 0.08),
+    new T.MeshBasicMaterial({ visible: false }),
+  );
+  jhit.userData.place = 'journal';
+  jbook.add(jhit);
+  targets.push(jhit);
+  const journal = { t: 0, want: 0, spread: 0, flip: null, swipe: 0 };
+  // One page: the entry's first picture on paper, with its date (made once, then kept)
+  const pageTex = new Map();
+  const texFor = (i) => {
+    if (i < 0 || i >= entries.length) return null;
+    if (pageTex.has(i)) return pageTex.get(i);
+    const e = entries[i];
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 683;
+    const x = c.getContext('2d');
+    x.fillStyle = '#f6efe2';
+    x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#7a3a5a';
+    x.font = '400 22px "DM Sans", sans-serif';
+    x.fillText(when(e.date, true), 40, 640);
+    const t = new T.CanvasTexture(c);
+    t.colorSpace = T.SRGBColorSpace;
+    if (fromFolder) {
+      x.fillStyle = '#330428';
+      x.font = '700 30px "DM Sans", sans-serif';
+      x.fillText((e.title || e.type || '').slice(0, 28), 40, 80);
+    } else {
+      const img = new Image();
+      img.onload = () => {
+        // fitted inside the margins
+        const k = Math.min(432 / img.width, 540 / img.height);
+        const w = img.width * k;
+        const h = img.height * k;
+        x.drawImage(img, (c.width - w) / 2, 40 + (540 - h) / 2, w, h);
+        t.needsUpdate = true;
+      };
+      img.src = `assets/img/journal/${e.images[0]}`;
+    }
+    pageTex.set(i, t);
+    return t;
+  };
+  const blank = null; // (a page with nothing on it)
+  const showPage = (mesh, i) => {
+    mesh.material.map = texFor(i) || blank;
+    mesh.material.color.set(i < 0 || i >= entries.length ? '#f6efe2' : '#ffffff');
+    mesh.material.needsUpdate = true;
+  };
+  const showSpread = () => {
+    const s = journal.spread;
+    showPage(leftPage, 2 * s);
+    showPage(rightPage, 2 * s + 1);
+    // let go of pages far away
+    for (const [i, t] of pageTex)
+      if (Math.abs(i - 2 * s) > 6) {
+        t.dispose();
+        pageTex.delete(i);
+      }
+  };
+  const lastSpread = () => Math.ceil(entries.length / 2) - 1;
+  // Turns one page forward (n = 1) or back (n = −1)
+  const turnPage = (n) => {
+    if (journal.flip) return;
+    const s = journal.spread;
+    const to = s + n;
+    if (to < 0 || to > lastSpread()) return;
+    if (n > 0) {
+      showPage(flipFront, 2 * s + 1);
+      showPage(flipBack, 2 * to);
+      showPage(rightPage, 2 * to + 1);
+    } else {
+      showPage(flipFront, 2 * to + 1);
+      showPage(flipBack, 2 * s);
+      showPage(leftPage, 2 * to);
+    }
+    flipper.visible = true;
+    journal.flip = { n, t: 0, to };
+    journal.spread = to;
+    showJournalDetail();
+  };
+  // Lays the book out for how far it's come out and opened (journal.t: 0 on the shelf, 1 open)
+  const shapeJournal = () => {
+    const o = ease(Math.min(1, Math.max(0, journal.t)));
+    const out = Math.min(1, o / 0.45);
+    const open = Math.max(0, (o - 0.45) / 0.55);
+    const phone = innerWidth <= 760;
+    jbook.position.set(lerp(0, 0, out), lerp(NICHE.y - 0.12, 1.55, out), lerp(-0.2, 1.2, out));
+    jbook.scale.setScalar(lerp(0.55, phone ? 1 : 1.15, out));
+    jbook.rotation.x = lerp(0, -0.12, out); // tipped back a little, like holding it
+    leftHalf.rotation.y = lerp(Math.PI, 0, open);
+    jbook.updateMatrixWorld(true);
+  };
+  const journalPose = () => {
+    const phone = innerWidth <= 760;
+    const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(jg.matrixWorld);
+    return phone
+      ? { pos: at(0, 1.6, 3.1), look: at(0, 1.22, 1.2) }
+      : { pos: at(0, 1.62, 2.55), look: at(0, 1.38, 1.2) };
   };
 
   // ---- Corridors -----------------------------------------------------------------------
@@ -1700,7 +2003,8 @@
     gallery: touch ? 'Swipe to walk · tap a painting' : 'Scroll to walk · click a painting',
     photos: touch ? 'Swipe to walk · tap a photograph' : 'Scroll to walk · click a photograph',
     rooms: 'Choose a room',
-    books: touch ? 'Swipe to turn the books · tap one' : 'Scroll to turn the books · click one',
+    books: touch ? 'Swipe for the next book' : 'Scroll (or use the arrows) for the next book',
+    journal: touch ? 'Swipe to turn the pages' : 'Scroll, or click a page, to turn it',
     studio: touch ? 'Tap the window' : 'Click the window',
     square: touch
       ? 'Drag to look around · tap the floor to walk · tap a painting'
@@ -1715,12 +2019,14 @@
     document.body.classList.remove('bare');
     sheet.hidden = true;
     card.hidden = true;
-    note.hidden = true;
+    detail.hidden = true;
     card.classList.remove('more');
     $('piece-more').textContent = 'More';
-    books.want = 0; // the books sink back into the chest
+    lidWant = 0; // the chest closes
+    journal.want = 0; // the journal closes and goes back on its shelf
     scroll.want = 0; // and the scroll rolls up
     monitorWant = 0; // and the monitor turns back
+    document.body.classList.remove('at-computer');
     reading = null;
     document.body.classList.remove('reading');
     document.body.classList.remove('open');
@@ -1736,7 +2042,9 @@
           ? openChest()
           : p.key === 'engineering'
             ? openScroll()
-            : openNiche(p);
+            : p.key === 'journal'
+              ? openJournal()
+              : openNiche(p);
     if (state === 'hall' || state === 'niche') return go();
     // from somewhere else: back to the hall first
     backToHall(go);
@@ -1791,6 +2099,13 @@
       showHint('hall');
       if (typeof next === 'function') next();
     };
+    if (libRoom.visible)
+      // back up out of the library room
+      return jump(() => {
+        libRoom.visible = false;
+        to = hallPose();
+        then = done;
+      });
     if (!cur) return goTo(hallPose(), done, 1);
     const c = cur;
     if (!c.parent && along < 6 && !deep) {
@@ -1820,7 +2135,6 @@
     if (!k.holder.isRoom) along = alongGoal = Math.min(maxAlong(k.holder), k.along);
     goTo(piecePose(k), 'piece', 1);
     hint.classList.add('gone');
-    note.hidden = true;
     card.classList.remove('more');
     $('piece-more').textContent = 'More';
     loadFull(k);
@@ -1836,54 +2150,93 @@
       : 'See it on the paintings page';
   }
   const step = (n) => {
-    if (state === 'books') return spin(n);
+    if (state === 'books' || state === 'journal') return detailStep(n);
     const list = current.holder.pieces;
     openPiece(list[(list.indexOf(current) + n + list.length) % list.length]);
   };
-  // ---- The books ------------------------------------------------------------------------
+  // ---- The library and the journal: opening them, and the box below ------------------
   function openChest() {
     closePanels();
     current = null;
     hallZ = hallGoal = clampHall(libPlace.z + 0.2);
     facing = facingGoal = 0;
-    books.want = 1;
-    ring.visible = true;
-    placeBooks();
+    lidWant = 1;
+    document.body.classList.add('reading');
     goTo(
       chestPose(),
-      () => {
-        state = 'books';
-        showHint('books');
-        showBook();
-      },
-      1.3,
+      () =>
+        jump(() => {
+          // and down into the room
+          libRoom.visible = true;
+          lib.wide = innerWidth <= 760 ? 0.62 : 2.05;
+          libLayout(true);
+          to = libPose();
+          then = () => {
+            state = 'books';
+            showHint('books');
+            showBookDetail();
+          };
+        }),
+      1.1,
     );
   }
-  // the card for the book at the front
-  function showBook() {
-    const b = shelf[bookAt()];
-    card.hidden = false;
-    $('piece-count').textContent = `${bookAt() + 1} of ${shelf.length} · ${b.shelf}`;
-    $('piece-title').textContent = b.title;
-    $('piece-where').textContent = [b.author, b.publisher, b.subject, b.lang]
-      .filter(Boolean)
-      .join(' · ');
-    note.textContent = b.note || 'No note for this one yet.';
-    note.hidden = false;
-    $('piece-open').href = 'library.html';
-    $('piece-open').textContent = 'See it in the library';
+  function openJournal() {
+    closePanels();
+    current = null;
+    hallZ = hallGoal = clampHall(jPlace.z + 0.3);
+    facing = facingGoal = 0;
+    journal.want = 1;
+    document.body.classList.add('reading');
+    showSpread();
+    goTo(
+      journalPose(),
+      () => {
+        state = 'journal';
+        showHint('journal');
+        showJournalDetail();
+      },
+      1.5,
+    );
   }
-  // turn the ring by n books, or round to book i the shortest way
-  const spin = (n) => {
-    books.goal += n;
-    showBook();
-  };
-  const spinTo = (i) => {
-    const n = shelf.length;
-    let d = (((i - bookAt()) % n) + n) % n;
-    if (d > n / 2) d -= n;
-    if (d) spin(d);
-  };
+  // The box below (outlined in blue): the book in the middle...
+  function showBookDetail() {
+    const b = shelf[lib.at];
+    detail.hidden = false;
+    detail.className = 'detail';
+    $('detail-count').textContent = `${lib.at + 1} of ${shelf.length} · ${b.shelf}`;
+    $('detail-body').innerHTML = `<h2>${esc(b.title)}</h2><p class="meta">${esc(
+      [b.author, b.publisher, b.subject, b.lang].filter(Boolean).join(' · '),
+    )}</p><p class="text">${esc(b.note || 'No note for this one yet.')}</p>`;
+    $('detail-open').href = 'library.html';
+    $('detail-open').textContent = 'See it in the library';
+    $('detail-prev').disabled = lib.at === 0;
+    $('detail-next').disabled = lib.at === shelf.length - 1;
+  }
+  // ...or the two journal pages you can see
+  function showJournalDetail() {
+    const s = journal.spread;
+    detail.hidden = false;
+    detail.className = 'detail two';
+    $('detail-count').textContent =
+      `Pages ${2 * s + 1}–${Math.min(entries.length, 2 * s + 2)} of ${entries.length}`;
+    $('detail-body').innerHTML = [entries[2 * s], entries[2 * s + 1]]
+      .filter(Boolean)
+      .map(
+        (e) =>
+          `<div><p class="meta">${esc([when(e.date, true), e.type, e.location].filter(Boolean).join(' · '))}</p><h2>${esc(
+            e.title || e.type,
+          )}</h2><p class="text">${esc(e.caption && e.caption !== e.title ? e.caption : '')}</p></div>`,
+      )
+      .join('');
+    $('detail-open').href = 'journal.html';
+    $('detail-open').textContent = 'Open the journal';
+    $('detail-prev').disabled = s === 0;
+    $('detail-next').disabled = s === lastSpread();
+  }
+  const detailStep = (n) => (state === 'journal' ? turnPage(n) : libStep(n));
+  $('detail-prev').addEventListener('click', () => detailStep(-1));
+  $('detail-next').addEventListener('click', () => detailStep(1));
+  $('detail-close').addEventListener('click', () => backToHall());
 
   const backToGallery = () => {
     card.hidden = true;
@@ -1987,9 +2340,7 @@
 
   $('back').addEventListener('click', () => backToHall());
   leave.addEventListener('click', () => backToHall());
-  $('piece-close').addEventListener('click', () =>
-    state === 'books' ? backToHall() : backToGallery(),
-  );
+  $('piece-close').addEventListener('click', backToGallery);
   $('piece-prev').addEventListener('click', () => step(-1));
   $('piece-next').addEventListener('click', () => step(1));
 
@@ -2013,13 +2364,14 @@
       alongGoal = Math.min(maxAlong(cur), alongGoal);
       if (cur.square && alongGoal > cur.length - 0.3) return enterSquare();
     } else if (state === 'square') return walkSquare(d * 0.35);
-    else if (state === 'books') {
-      // a notch of the wheel (or a bit of a swipe) turns the ring by one book
-      books.swipe += d;
-      while (Math.abs(books.swipe) >= 1) {
-        const n = Math.sign(books.swipe);
-        books.swipe -= n;
-        spin(n);
+    else if (state === 'books' || state === 'journal') {
+      // a notch of the wheel (or a bit of a swipe) is one book, or one page
+      const acc = state === 'books' ? lib : journal;
+      acc.swipe += d;
+      while (Math.abs(acc.swipe) >= 1) {
+        const n = Math.sign(acc.swipe);
+        acc.swipe -= n;
+        detailStep(n);
       }
       return;
     } else if (state === 'piece') return backToGallery();
@@ -2061,7 +2413,7 @@
         if (Math.hypot(dx, dy) < 10) return;
         touchAt.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
       }
-      if (state === 'books')
+      if (state === 'books' || state === 'journal')
         walk((touchAt.axis === 'x' ? touchAt.x - t.clientX : touchAt.y - t.clientY) * 0.012);
       else if (touchAt.axis === 'y') walk((touchAt.y - t.clientY) * 0.03);
       else touchLook = Math.max(-1, Math.min(1, (touchAt.x0 - t.clientX) * 0.004)); // drag right, look right
@@ -2079,12 +2431,13 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (state === 'piece') return backToGallery();
-      if (['niche', 'corridor', 'square', 'books', 'scroll', 'computer'].includes(state))
+      if (['niche', 'corridor', 'square', 'books', 'journal', 'scroll', 'computer'].includes(state))
         return backToHall();
     }
     if (state === 'painting' && ['Enter', 'ArrowDown', ' '].includes(e.key)) return enter();
-    if ((state === 'piece' || state === 'books') && e.key === 'ArrowRight') return step(1);
-    if ((state === 'piece' || state === 'books') && e.key === 'ArrowLeft') return step(-1);
+    const browsing = ['piece', 'books', 'journal'].includes(state);
+    if (browsing && e.key === 'ArrowRight') return step(1);
+    if (browsing && e.key === 'ArrowLeft') return step(-1);
     if (state === 'square') {
       const turn = { ArrowLeft: 0.3, ArrowRight: -0.3 }[e.key];
       if (turn) return (sq.yawGoal += turn);
@@ -2124,7 +2477,8 @@
       return document.body.classList.toggle('bare');
     if (u.place && state === 'hall') choose(u.place);
     else if (u.desk && state === 'hall') openDesk();
-    else if (u.book !== undefined && state === 'books') spinTo(u.book);
+    else if (u.keyboard && state === 'computer') location.href = fullSite.href;
+    else if (u.turn && state === 'journal') turnPage(u.turn);
     else if (u.corridor && state === 'corridor') enterCorridor(u.corridor);
     else if (u.piece && ['corridor', 'piece', 'square'].includes(state)) openPiece(u.piece);
     else if (u.window && state === 'corridor') toStudio();
@@ -2197,7 +2551,12 @@
     }
     roll.updateMatrixWorld(true);
   };
-  requestAnimationFrame(shapeScroll); // (once everything below is set up)
+  requestAnimationFrame(() => {
+    // (once everything below is set up)
+    shapeScroll();
+    shapeJournal();
+    libLayout(true);
+  });
   // where you stand to read it (it fills most of the screen)
   const scrollPose = () => {
     const phone = innerWidth <= 760;
@@ -2215,14 +2574,15 @@
       src: 'engineering.html',
       only: true, // its links to other pages don't go anywhere
       width: [1000, 390], // the page is drawn this wide (computer, phone), then fitted
-      hide: '.top, .sound', // the site's menu and speaker button
+      // the site's menu and speaker button hidden; the page's own section menu sits at the top
+      css: '.top, .sound { display: none !important } .subnav { top: 10px !important }',
       mesh: paper,
       ready: () => state === 'scroll' && scroll.t > 0.97,
     },
     desk: {
       src: 'home.html',
       width: [1280, 390],
-      hide: '.sound',
+      css: '.sound { display: none !important }',
       mesh: deskMesh,
       ready: () => state === 'computer' && Math.abs(monitor.rotation.z - monitorWant) < 0.01,
     },
@@ -2242,7 +2602,8 @@
         // the scroll: always back to its page
         if (r.only && f.contentWindow.location.pathname !== home) return (f.src = r.src);
         const st = doc.createElement('style');
-        st.textContent = `${r.hide}{display:none!important}`;
+        st.textContent = r.css;
+        if (r === READERS.desk) fullSite.href = f.contentWindow.location.href; // its page, full size
         doc.head.appendChild(st);
         if (r.only)
           doc.addEventListener(
@@ -2282,6 +2643,7 @@
     leave.hidden = false;
     document.body.classList.add('reading');
     monitorWant = innerWidth <= 760 ? Math.PI / 2 : 0;
+    document.body.classList.add('at-computer');
     openReader(READERS.desk);
     goTo(deskPose(), 'computer', 1.4);
   }
@@ -2341,10 +2703,12 @@
             ? 'Through the unmarked door'
             : `Enter ${p.name}`
           : p.key === 'library'
-            ? 'Open the book chest'
+            ? 'Open the library chest'
             : p.key === 'engineering'
               ? 'Read the engineering scroll'
-              : `Open ${p.name}`,
+              : p.key === 'journal'
+                ? 'Read the journal'
+                : `Open ${p.name}`,
         () => choose(p.key),
       ),
     ),
@@ -2658,6 +3022,7 @@
   let yaw = 0;
   let last = performance.now();
   let tidyAt = 0;
+  let lidOpen = 0;
   let goAt = 0;
   const frame = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -2751,8 +3116,8 @@
       lanternPower += (lanternWant - lanternPower) * Math.min(1, dt * 3);
     }
     // holding ▲ or ▼ (phones)
-    if (holdDir && state === 'square') walkSquare(holdDir * dt * 1.6);
-    else if (holdDir && (state === 'hall' || state === 'corridor')) walk(holdDir * dt * 2.6);
+    if (holdDir && state === 'square') walkSquare(holdDir * dt * 3);
+    else if (holdDir && (state === 'hall' || state === 'corridor')) walk(holdDir * dt * 5.5);
     // the monitor turns upright (on a phone) or back
     if (Math.abs(monitorWant - monitor.rotation.z) > 0.001)
       monitor.rotation.z += (monitorWant - monitor.rotation.z) * Math.min(1, dt * 4);
@@ -2762,19 +3127,44 @@
       scroll.t += (scroll.want - scroll.t) * Math.min(1, dt * (scroll.want ? 2.2 : 3));
       shapeScroll();
     }
-    // the chest: the lid lifts, the books rise and the ring turns
-    books.open += (books.want - books.open) * Math.min(1, dt * 2.5);
-    if (books.open > 0.002 || books.want) {
-      const o = ease(Math.min(1, books.open));
-      lid.rotation.x = -1.9 * o;
-      chestGlow.material.opacity = 0.55 * o;
-      ring.visible = true;
-      ring.position.y = lerp(0.3, RING.y, o);
-      ring.scale.setScalar(lerp(0.2, 1, o));
-      ring.rotation.y = reduce ? 0 : Math.sin(now * 0.0006) * 0.03;
-      books.turn += (books.goal - books.turn) * Math.min(1, dt * 6);
-      placeBooks();
-    } else if (ring.visible) ring.visible = false;
+    // the chest's lid
+    lidOpen += (lidWant - lidOpen) * Math.min(1, dt * 3);
+    lid.rotation.x = -1.9 * ease(Math.min(1, lidOpen));
+    chestGlow.material.opacity = 0.55 * lidOpen;
+    // the library room: books fly between the stacks and the middle
+    if (libRoom.visible) {
+      for (const m of libBooks) {
+        const tw = m.userData.tw;
+        if (!tw) continue;
+        tw.t = Math.min(1, tw.t + dt / (reduce ? 0.01 : 0.75));
+        const e = ease(tw.t);
+        m.position.lerpVectors(tw.p0, tw.p1, e);
+        m.position.y += Math.sin(Math.PI * e) * tw.arc;
+        m.quaternion.slerpQuaternions(tw.q0, tw.q1, e);
+        m.scale.setScalar(lerp(tw.s0, tw.s1, e));
+        if (tw.t >= 1) m.userData.tw = null;
+      }
+      // the one in the middle turns gently, so you see it's a book
+      const mid = libBooks[lib.at];
+      if (mid && !mid.userData.tw && !reduce) mid.rotation.y = Math.sin(now * 0.0008) * 0.18;
+    }
+    // the journal comes off the shelf and opens (or closes and goes back)
+    if (Math.abs(journal.want - journal.t) > 0.001) {
+      journal.t += (journal.want - journal.t) * Math.min(1, dt * 2.2);
+      shapeJournal();
+    }
+    // ...and a page turns
+    if (journal.flip) {
+      const f = journal.flip;
+      f.t = Math.min(1, f.t + dt / (reduce ? 0.01 : 0.7));
+      const e = ease(f.t);
+      flipper.rotation.y = f.n > 0 ? -Math.PI * e : -Math.PI * (1 - e);
+      if (f.t >= 1) {
+        showSpread();
+        flipper.visible = false;
+        journal.flip = null;
+      }
+    }
     flame.material.opacity = Math.min(0.8, lanternPower / 20);
     camera.updateMatrixWorld();
 
@@ -2784,9 +3174,14 @@
         lanternGoal.copy(deskScreen).add(new T.Vector3(0.6, 0.5, -0.8));
       } else if (state === 'scroll' || scroll.want) {
         lanternGoal.copy(scrollPose().pos).add(new T.Vector3(0, 0.7, 0));
-      } else if (state === 'books' || books.want) {
+      } else if (state === 'books' || libRoom.visible) {
         // over your shoulder, lighting the books
-        lanternGoal.copy(ringCenter).addScaledVector(libPlace.out, 1.1).setY(2.1);
+        lanternGoal.copy(camera.position).add(new T.Vector3(0.5, 0.6, -1.2));
+      } else if (state === 'journal' || journal.want) {
+        lanternGoal
+          .copy(journalPose().pos)
+          .add(new T.Vector3(0, 0.8, 0))
+          .lerp(jbook.getWorldPosition(tmp), 0.4);
       } else if (current && current.out) {
         lanternGoal.copy(current.center).addScaledVector(current.out, 0.9);
       } else if (current && current.normal) {
