@@ -105,11 +105,16 @@
       <button type="button" id="turn" aria-label="Turn around">↻</button>
       <button type="button" class="help" id="help" aria-label="How to move around">?</button>
     </div>
+    <div class="hold">
+      <button type="button" id="walk-on" aria-label="Walk forward (hold)">▲</button>
+      <button type="button" id="walk-back" aria-label="Step back (hold)">▼</button>
+    </div>
     <div class="howto" id="howto" role="dialog" aria-labelledby="howto-title" hidden>
       <div>
         <h2 id="howto-title">Walking around</h2>
         <p><b>Swipe up</b> to walk the way you're facing, down to step back</p>
         <p><b>Drag sideways</b> to look around</p>
+        <p>Or <b>hold ▲ ▼</b> to walk</p>
         <p><b>↻</b> turns you around</p>
         <p>When something's in front of you, <b>a button appears</b>: tap it to go in</p>
         <button class="btn" type="button" id="howto-ok">Got it</button>

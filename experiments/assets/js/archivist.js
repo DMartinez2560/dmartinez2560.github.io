@@ -600,6 +600,9 @@
   desk.rotation.y = Math.PI;
   scene.add(desk);
   let deskScreen = null; // the middle of the screen
+  let deskMesh = null; // the screen itself
+  const monitor = new T.Group();
+  let monitorWant = 0; // turned upright (π/2) or not
   {
     const g = desk;
     add(box(1.5, 0.05, 0.7, '#6b3a1f', 0, 0.76, 0, g), g);
@@ -608,14 +611,18 @@
     // the computer
     box(0.25, 0.02, 0.18, '#222', 0, 0.795, -0.15, g);
     box(0.06, 0.32, 0.06, '#222', 0, 0.95, -0.17, g);
-    box(0.88, 0.56, 0.04, '#151515', 0, 1.22, -0.17, g);
+    // the monitor turns upright (like a pivot monitor) on a phone, to show the site tall
+    monitor.position.set(0, 1.22, -0.17);
+    g.add(monitor);
+    box(0.88, 0.56, 0.04, '#151515', 0, 0, 0, monitor);
     box(0.45, 0.02, 0.15, '#d8d2c8', 0, 0.795, 0.12, g); // keyboard
     const screen = new T.Mesh(
       new T.PlaneGeometry(0.82, 0.512),
       new T.MeshBasicMaterial({ color: '#ffffff', fog: false }),
     );
-    screen.position.set(0, 1.22, -0.148);
-    g.add(screen);
+    screen.position.set(0, 0, 0.022);
+    monitor.add(screen);
+    deskMesh = screen;
     // the home page on the screen (a picture of it; words only, opened straight from the folder)
     if (fromFolder) {
       screen.material.map = label(
@@ -1713,6 +1720,8 @@
     $('piece-more').textContent = 'More';
     books.want = 0; // the books sink back into the chest
     scroll.want = 0; // and the scroll rolls up
+    monitorWant = 0; // and the monitor turns back
+    reading = null;
     document.body.classList.remove('reading');
     document.body.classList.remove('open');
   };
@@ -1934,7 +1943,7 @@
     if (!drag || state !== 'square') return;
     // like grabbing the view: drag right and it turns left
     const dx = e.clientX - drag.x;
-    sq.yawGoal += dx * 0.005;
+    sq.yawGoal += dx * (touch ? -0.005 : 0.005); // a phone: drag right, look right
     // on a phone, up and down walks (the way you're looking); with a mouse, it looks up and down
     if (touch) walkSquare(-(e.clientY - drag.y) * 0.012);
     else sq.pitchGoal = Math.max(-0.5, Math.min(0.5, sq.pitchGoal + (e.clientY - drag.y) * 0.004));
@@ -1967,23 +1976,10 @@
       2.2,
     );
   }
-  // Into the computer on the desk: glide up to the screen, then the website opens
-  function toSite() {
-    state = 'moving';
-    flame.visible = false;
-    goTo(
-      { pos: deskScreen.clone().add(new T.Vector3(0, 0, -0.6)), look: deskScreen.clone() },
-      () => {
-        fade.classList.add('on', 'site');
-        setTimeout(() => (location.href = 'index.html'), reduce ? 0 : 800);
-      },
-      1.6,
-    );
-  }
   // Coming back with the browser's Back button: undo the glide and stand in the hall
   addEventListener('pageshow', (e) => {
     if (!e.persisted || state !== 'moving') return;
-    fade.classList.remove('on', 'site', 'studio');
+    fade.classList.remove('on', 'studio');
     flame.visible = true;
     studio.glow.visible = true;
     backToHall();
@@ -2008,7 +2004,7 @@
       facingGoal = d < 0 ? Math.PI : 0;
       if (d < 0 && !turnedOnce && hallGoal > START_Z - 3) {
         turnedOnce = true;
-        say('Behind you: the computer opens the website', 3500);
+        say('Behind you: a computer with the whole website on it', 3500);
       }
     } else if (state === 'corridor') {
       alongGoal += d * 0.5 * way; // slower in the galleries
@@ -2068,7 +2064,7 @@
       if (state === 'books')
         walk((touchAt.axis === 'x' ? touchAt.x - t.clientX : touchAt.y - t.clientY) * 0.012);
       else if (touchAt.axis === 'y') walk((touchAt.y - t.clientY) * 0.03);
-      else touchLook = Math.max(-1, Math.min(1, (t.clientX - touchAt.x0) * 0.004));
+      else touchLook = Math.max(-1, Math.min(1, (touchAt.x0 - t.clientX) * 0.004)); // drag right, look right
       touchAt.x = t.clientX;
       touchAt.y = t.clientY;
     },
@@ -2083,7 +2079,8 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (state === 'piece') return backToGallery();
-      if (['niche', 'corridor', 'square', 'books', 'scroll'].includes(state)) return backToHall();
+      if (['niche', 'corridor', 'square', 'books', 'scroll', 'computer'].includes(state))
+        return backToHall();
     }
     if (state === 'painting' && ['Enter', 'ArrowDown', ' '].includes(e.key)) return enter();
     if ((state === 'piece' || state === 'books') && e.key === 'ArrowRight') return step(1);
@@ -2126,7 +2123,7 @@
     if (touch && state === 'piece' && u.piece === current)
       return document.body.classList.toggle('bare');
     if (u.place && state === 'hall') choose(u.place);
-    else if (u.desk && state === 'hall') toSite();
+    else if (u.desk && state === 'hall') openDesk();
     else if (u.book !== undefined && state === 'books') spinTo(u.book);
     else if (u.corridor && state === 'corridor') enterCorridor(u.corridor);
     else if (u.piece && ['corridor', 'piece', 'square'].includes(state)) openPiece(u.piece);
@@ -2207,73 +2204,124 @@
     const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(scrollG.matrixWorld);
     return { pos: at(0, 1.55, phone ? 2.85 : 2.75), look: at(0, 1.55, 0.9) };
   };
+  // ---- Pages inside the 3D world: the scroll and the computer ----------------------------
+  // When the scroll is open or you sit at the computer, a real page (in an iframe) is laid
+  // exactly over the paper or the screen. The scroll only ever shows the engineering page; the
+  // computer shows the whole site, from the home page. Each is made the first time and kept,
+  // so it remembers where you were.
   const reader = $('reader');
-  let readerFrame = null;
+  const READERS = {
+    scroll: {
+      src: 'engineering.html',
+      only: true, // its links to other pages don't go anywhere
+      width: [1000, 390], // the page is drawn this wide (computer, phone), then fitted
+      hide: '.top, .sound', // the site's menu and speaker button
+      mesh: paper,
+      ready: () => state === 'scroll' && scroll.t > 0.97,
+    },
+    desk: {
+      src: 'home.html',
+      width: [1280, 390],
+      hide: '.sound',
+      mesh: deskMesh,
+      ready: () => state === 'computer' && Math.abs(monitor.rotation.z - monitorWant) < 0.01,
+    },
+  };
+  let reading = null; // the one open
+  const openReader = (r) => {
+    reading = r;
+    for (const x of Object.values(READERS)) if (x.frame) x.frame.hidden = x !== r;
+    if (r.frame) return;
+    const f = (r.frame = document.createElement('iframe'));
+    f.title = r.src;
+    f.src = r.src;
+    f.addEventListener('load', () => {
+      try {
+        const doc = f.contentDocument;
+        const home = new URL(r.src, document.baseURI).pathname; // (from the site root)
+        // the scroll: always back to its page
+        if (r.only && f.contentWindow.location.pathname !== home) return (f.src = r.src);
+        const st = doc.createElement('style');
+        st.textContent = `${r.hide}{display:none!important}`;
+        doc.head.appendChild(st);
+        if (r.only)
+          doc.addEventListener(
+            'click',
+            (e) => {
+              const a = e.target.closest('a[href]');
+              if (!a || a.target === '_blank') return;
+              const u = new URL(a.href, f.contentWindow.location.href);
+              if (u.origin === location.origin && u.pathname !== home) e.preventDefault();
+            },
+            true,
+          );
+      } catch (e) {} // (not allowed when the page is opened straight from the folder)
+    });
+    reader.appendChild(f);
+  };
   function openScroll() {
     closePanels();
     current = null;
     hallZ = hallGoal = clampHall(engPlace.z + 0.3);
     facing = facingGoal = 0;
-    const phone = innerWidth <= 760;
-    scroll.w = phone ? 1.3 : 1.9;
+    scroll.w = innerWidth <= 760 ? 1.3 : 1.9;
     scroll.want = 1;
     leave.hidden = false;
     document.body.classList.add('reading');
-    goTo(
-      scrollPose(),
-      () => {
-        state = 'scroll';
-        if (!readerFrame) {
-          // the page itself, made once and kept, so it remembers where you'd scrolled to
-          readerFrame = document.createElement('iframe');
-          readerFrame.title = 'Engineering';
-          readerFrame.src = 'engineering.html';
-          readerFrame.addEventListener('load', () => {
-            // inside the scroll the page doesn't need its own speaker button
-            try {
-              const st = readerFrame.contentDocument.createElement('style');
-              st.textContent = '.sound{display:none!important}';
-              readerFrame.contentDocument.head.appendChild(st);
-            } catch (e) {} // (not allowed when the page is opened straight from the folder)
-          });
-          reader.appendChild(readerFrame);
-        }
-      },
-      1.6,
-    );
+    openReader(READERS.scroll);
+    goTo(scrollPose(), 'scroll', 1.6);
   }
-  // Keeps the page laid exactly over the paper (the paper faces you square on, so a flat
-  // rectangle fits). The page is drawn 1000 px wide on a computer (390 on a phone) and
-  // shrunk to fit.
+  // Sitting at the computer: lean in until the screen fills most of yours
+  const deskPose = () => ({
+    pos: deskScreen.clone().add(new T.Vector3(0, 0, innerWidth <= 760 ? -1.05 : -0.56)),
+    look: deskScreen.clone(),
+  });
+  function openDesk() {
+    closePanels();
+    current = null;
+    leave.hidden = false;
+    document.body.classList.add('reading');
+    monitorWant = innerWidth <= 760 ? Math.PI / 2 : 0;
+    openReader(READERS.desk);
+    goTo(deskPose(), 'computer', 1.4);
+  }
+  // Keeps the page laid exactly over the paper or screen (it faces you square on, so a flat
+  // rectangle fits), drawn at the page's width and shrunk to fit
   const corner = new T.Vector3();
   const placeReader = () => {
-    const show = state === 'scroll' && scroll.t > 0.97;
+    const show = !!reading && reading.ready();
     reader.classList.toggle('on', show);
     if (!show) return;
-    const pt = (x, y) => {
-      corner.set(x, y, 0).applyMatrix4(paper.matrixWorld).project(camera);
-      return [((corner.x + 1) / 2) * innerWidth, ((1 - corner.y) / 2) * innerHeight];
-    };
-    const [x0, y0] = pt(-0.5, 0.5);
-    const [x1, y1] = pt(0.5, -0.5);
-    const left = Math.min(x0, x1);
-    const top = Math.min(y0, y1);
-    const w = Math.abs(x1 - x0);
-    const h = Math.abs(y1 - y0);
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of [
+      [-0.5, 0.5],
+      [0.5, 0.5],
+      [-0.5, -0.5],
+      [0.5, -0.5],
+    ]) {
+      const { width: gw, height: gh } = reading.mesh.geometry.parameters; // its real size
+      corner
+        .set(x * gw, y * gh, 0)
+        .applyMatrix4(reading.mesh.matrixWorld)
+        .project(camera);
+      const sx = ((corner.x + 1) / 2) * innerWidth;
+      const sy = ((1 - corner.y) / 2) * innerHeight;
+      [x0, y0, x1, y1] = [Math.min(x0, sx), Math.min(y0, sy), Math.max(x1, sx), Math.max(y1, sy)];
+    }
+    const w = x1 - x0;
+    const h = y1 - y0;
     Object.assign(reader.style, {
-      left: `${left}px`,
-      top: `${top}px`,
+      left: `${x0}px`,
+      top: `${y0}px`,
       width: `${w}px`,
       height: `${h}px`,
     });
-    if (readerFrame) {
-      const k = Math.min(1, w / (innerWidth <= 760 ? 390 : 1000)); // drawn as on a phone
-      Object.assign(readerFrame.style, {
-        width: `${w / k}px`,
-        height: `${h / k}px`,
-        transform: `scale(${k})`,
-      });
-    }
+    const k = Math.min(1, w / reading.width[innerWidth <= 760 ? 1 : 0]);
+    Object.assign(reading.frame.style, {
+      width: `${w / k}px`,
+      height: `${h / k}px`,
+      transform: `scale(${k})`,
+    });
   };
 
   // ---- On phones ------------------------------------------------------------------------
@@ -2300,7 +2348,7 @@
         () => choose(p.key),
       ),
     ),
-    goTo3(deskScreen, 'Go to the website', () => toSite()),
+    goTo3(deskScreen, 'Use the computer', () => openDesk()),
   ];
   const doorGo = targets
     .filter((t) => t.userData.corridor)
@@ -2336,6 +2384,22 @@
     return best;
   };
   goBtn.addEventListener('click', () => goNow && goNow.go());
+  // ▲ ▼: press and hold to walk
+  let holdDir = 0;
+  for (const [id, d] of [
+    ['walk-on', 1],
+    ['walk-back', -1],
+  ]) {
+    const btn = $(id);
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      holdDir = d;
+      hint.classList.add('gone');
+    });
+    for (const type of ['pointerup', 'pointerleave', 'pointercancel'])
+      btn.addEventListener(type, () => (holdDir = 0));
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
   $('turn').addEventListener('click', () => {
     if (state === 'square') sq.yawGoal += Math.PI;
     else if (state === 'hall' || state === 'corridor') facingGoal = facingGoal > 1.5 ? 0 : Math.PI;
@@ -2588,6 +2652,8 @@
   const ENTER_SECONDS = 4.2;
   const tmp = new T.Vector3();
   const yawLook = new T.Vector3();
+  const dirA = new T.Vector3();
+  const dirB = new T.Vector3();
   const up = new T.Vector3(0, 1, 0);
   let yaw = 0;
   let last = performance.now();
@@ -2645,7 +2711,21 @@
         tween = Math.min(1, tween + dt / tweenTime);
         const t = ease(tween);
         view.pos.lerpVectors(from.pos, to.pos, t);
-        view.look.lerpVectors(from.look, to.look, t);
+        // turn smoothly from one way of looking to the other (not through the middle of the
+        // room, which made the camera dip when going between paintings on opposite walls)
+        dirA.subVectors(from.look, from.pos);
+        dirB.subVectors(to.look, to.pos);
+        const la = dirA.length();
+        const lb = dirB.length();
+        const ya = Math.atan2(dirA.x, dirA.z);
+        let dy = Math.atan2(dirB.x, dirB.z) - ya;
+        dy -= Math.round(dy / (2 * Math.PI)) * 2 * Math.PI;
+        const yw = ya + dy * t;
+        const pt = lerp(Math.asin(dirA.y / la), Math.asin(dirB.y / lb), t);
+        view.look
+          .set(Math.sin(yw) * Math.cos(pt), Math.sin(pt), Math.cos(yw) * Math.cos(pt))
+          .multiplyScalar(lerp(la, lb, t))
+          .add(view.pos);
         if (tween >= 1) arrive();
       }
       camera.position.copy(view.pos);
@@ -2670,6 +2750,13 @@
       lanternWant = state === 'piece' ? SETTINGS.lanternUpClose : SETTINGS.lantern;
       lanternPower += (lanternWant - lanternPower) * Math.min(1, dt * 3);
     }
+    // holding ▲ or ▼ (phones)
+    if (holdDir && state === 'square') walkSquare(holdDir * dt * 1.6);
+    else if (holdDir && (state === 'hall' || state === 'corridor')) walk(holdDir * dt * 2.6);
+    // the monitor turns upright (on a phone) or back
+    if (Math.abs(monitorWant - monitor.rotation.z) > 0.001)
+      monitor.rotation.z += (monitorWant - monitor.rotation.z) * Math.min(1, dt * 4);
+    else monitor.rotation.z = monitorWant;
     // the scroll comes out and unrolls (or rolls back up)
     if (Math.abs(scroll.want - scroll.t) > 0.001) {
       scroll.t += (scroll.want - scroll.t) * Math.min(1, dt * (scroll.want ? 2.2 : 3));
@@ -2693,7 +2780,9 @@
 
     // the lantern goes where the pointer points (or ahead, before you've moved it)
     if (state !== 'painting') {
-      if (state === 'scroll' || scroll.want) {
+      if (state === 'computer') {
+        lanternGoal.copy(deskScreen).add(new T.Vector3(0.6, 0.5, -0.8));
+      } else if (state === 'scroll' || scroll.want) {
         lanternGoal.copy(scrollPose().pos).add(new T.Vector3(0, 0.7, 0));
       } else if (state === 'books' || books.want) {
         // over your shoulder, lighting the books
