@@ -2260,6 +2260,7 @@
     const list = k.holder.pieces;
     $('piece-count').textContent = `${list.indexOf(k) + 1} of ${list.length}`;
     $('piece-beyond').hidden = !!k.photo; // paintings only
+    card.classList.toggle('painting', !k.photo);
   }
   const step = (n) => {
     if (state === 'books' || state === 'journal') return detailStep(n);
@@ -2952,7 +2953,9 @@
       localStorage.setItem('archivist-howto', '1');
     } catch (e) {}
   });
-  // "Beyond the canvas" (on a computer): the same pop-out as the Paintings page, with the
+  // On a phone the button is called "More", like the photos' one
+  if (touch) $('piece-beyond').textContent = 'More';
+  // "Beyond the canvas" (called "More" on a phone): the same pop-out as the Paintings page, with the
   // details, journal posts and behind-the-scenes photos (app.js). Its arrows step through
   // the paintings in this gallery.
   $('piece-beyond').addEventListener('click', () => {

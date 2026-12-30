@@ -896,8 +896,11 @@ body:not(.touch) .pad #turn:hover {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .touch .piece:not(.more) #piece-where,
-  .touch #piece-beyond {
+  .touch .piece:not(.more) #piece-where {
+    display: none;
+  }
+  /* paintings on a phone: "More" opens the Beyond the canvas pop-out instead */
+  .touch .piece.painting .piece-more {
     display: none;
   }
   .touch .piece-buttons {
