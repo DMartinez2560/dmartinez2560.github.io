@@ -98,7 +98,7 @@
   const PAINTING = { l: -1.065, r: 0.285, t: 0.496, b: -0.437 };
   const START_Z = -3; // where you stand after stepping in
   const BACK_Z = -0.5; // how far back you can walk, toward the desk
-  const END_Z = FAR + 24; // how far down the hall you can walk
+  const END_Z = FAR + 4; // how far down the hall you can walk (the studio is near the end)
 
   // The square room of large paintings: one series, oldest first
   const SQUARE_SERIES = 'inner-world';
@@ -139,20 +139,22 @@
       door: 'exhibit',
       sign: 'Painting exhibits',
     },
+    { key: 'journal', name: 'Journal', side: 'left', z: -19 },
+    { key: 'library', name: 'Library', side: 'right', z: -24 },
+    { key: 'engineering', name: 'Engineering', side: 'left', z: -29 },
+    // past the library; its set hallways reach about 25 m either way, so keep the studio
+    // further down than that
     {
       key: 'photography',
       name: 'Photography',
       side: 'right',
-      z: -12,
+      z: -32,
       door: 'photos',
       sign: 'Photography',
     },
-    { key: 'journal', name: 'Journal', side: 'left', z: -19 },
-    { key: 'library', name: 'Library', side: 'right', z: -24 },
-    { key: 'engineering', name: 'Engineering', side: 'left', z: -29 },
-    { key: 'music', name: 'Music', side: 'right', z: -34 },
     { key: 'square', name: SQUARE.title, side: 'left', z: -36, door: 'square', sign: SQUARE.title },
-    { key: 'studio', name: 'The studio', side: 'right', z: -40, door: 'studio', secret: true },
+    // hidden right at the far end, for those who keep walking
+    { key: 'studio', name: 'The studio', side: 'right', z: -62, door: 'studio', secret: true },
   ];
   const NICHE = { w: 1.4, h: 0.85, y: 1.45, depth: 0.5 }; // size of a niche, in metres
   const DOOR = { w: 1.8, h: 2.7 };
@@ -273,15 +275,6 @@
         ),
         'engineering.html',
         'All the engineering work →',
-      ),
-    music: () =>
-      panel(
-        'A record and its sleeve',
-        'Music',
-        'Put the music on and wander through everything: paintings, photos and the journal, all mixed together.',
-        '',
-        'wander.html',
-        'Feel free to wander →',
       ),
   };
 
@@ -730,22 +723,6 @@
       );
       gear.position.set(0.42, -0.25, 0.15);
       g.add(gear);
-    },
-    music: (g) => {
-      framed(RA['ransack-reality'], 0.5, -0.15, g, 0.08);
-      const rec = new T.Mesh(
-        new T.CylinderGeometry(0.22, 0.22, 0.01, 40),
-        new T.MeshStandardMaterial({ color: '#111', roughness: 0.3 }),
-      );
-      rec.rotation.x = Math.PI / 2;
-      rec.position.set(0.26, -0.18, 0.06);
-      g.add(rec);
-      const middle = new T.Mesh(
-        new T.CircleGeometry(0.06, 24),
-        new T.MeshBasicMaterial({ color: '#d7261e' }),
-      );
-      middle.position.set(0.26, -0.18, 0.066);
-      g.add(middle);
     },
   };
 
