@@ -212,10 +212,6 @@ body {
   display: none !important;
 }
 
-.piece-buttons .piece-more {
-  display: none;
-}
-
 /* At the computer, on a phone: the way to the real site, big and easy to hit (on a computer
    the site is easy enough to browse on the monitor) */
 .full-site {
@@ -734,9 +730,10 @@ body[data-page='archivist'] .sound {
   height: 50px;
   border: 0;
   border-radius: 50%;
-  background: rgba(20, 8, 4, 0.6);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 236, 220, 0.35);
-  color: #fff;
+  /* light, like "Back to the hall", so they stand out against the dark hall */
+  background: rgba(255, 236, 220, 0.92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  color: #330428;
   font-size: 18px;
   user-select: none;
   -webkit-user-select: none;
@@ -744,7 +741,8 @@ body[data-page='archivist'] .sound {
   touch-action: none;
 }
 .hold button:active {
-  background: rgba(215, 38, 30, 0.75);
+  background: #d7261e;
+  color: #fff;
 }
 /* Turning around (and, on phones, how to move): on a computer, a pill just above the bar at
    the bottom; on a phone, a round button at the bottom left */
@@ -767,7 +765,7 @@ body[data-page='archivist'] .sound {
   margin-left: 6px;
   font-size: 15px;
 }
-body:not(.touch) .pad #turn {
+.pad #turn {
   width: auto;
   height: 40px;
   padding: 0 16px;
@@ -778,20 +776,23 @@ body:not(.touch) .pad #turn {
 body:not(.touch).inside .hint {
   bottom: 128px; /* above the Turn around pill */
 }
-body:not(.touch) .pad #turn:hover {
-  background: rgba(215, 38, 30, 0.75);
+body:not(.touch) .pad #turn:hover,
+.pad #turn:active {
+  background: #d7261e;
+  color: #fff;
 }
-.touch .pad .turn-label {
-  display: none;
+/* on a phone: a bigger pill, easier to tap */
+.touch .pad #turn {
+  height: 46px;
 }
 .pad button {
   width: 50px;
   height: 50px;
   border: 0;
   border-radius: 50%;
-  background: rgba(20, 8, 4, 0.6);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 236, 220, 0.35);
-  color: #fff;
+  background: rgba(255, 236, 220, 0.92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  color: #330428;
   font:
     600 24px 'DM Sans',
     sans-serif;
@@ -896,18 +897,12 @@ body:not(.touch) .pad #turn:hover {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .touch .piece:not(.more) #piece-where {
-    display: none;
-  }
-  /* paintings on a phone: "More" opens the Beyond the canvas pop-out instead */
-  .touch .piece.painting .piece-more {
+  /* paintings on a phone: the date and place are in the Beyond the canvas pop-out */
+  .touch .piece.painting #piece-where {
     display: none;
   }
   .touch .piece-buttons {
     margin-top: 8px;
-  }
-  .touch .piece-buttons .piece-more {
-    display: inline-block;
   }
   /* while looking at something up close: nothing else on screen but the way back */
   .touch.up-close .found,

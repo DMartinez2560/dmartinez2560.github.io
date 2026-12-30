@@ -2111,8 +2111,6 @@
     card.hidden = true;
     detail.hidden = true;
     jentry.hidden = true;
-    card.classList.remove('more');
-    $('piece-more').textContent = 'More';
     lidWant = 0; // the chest closes
     journal.want = 0; // the journal closes and goes back on its shelf
     scroll.want = 0; // and the scroll rolls up
@@ -2227,8 +2225,6 @@
     if (!k.holder.isRoom) along = alongGoal = Math.min(maxAlong(k.holder), k.along);
     goTo(piecePose(k), 'piece', 1);
     hint.classList.add('gone');
-    card.classList.remove('more');
-    $('piece-more').textContent = 'More';
     loadFull(k);
     card.hidden = false;
     $('piece-title').textContent = k.title || 'Untitled';
@@ -2375,7 +2371,6 @@
   const backToGallery = () => {
     card.hidden = true;
     document.body.classList.remove('bare');
-    card.classList.remove('more');
     const inRoom = current && current.holder === sq;
     if (current && current.pic) dropFull(current);
     current = null;
@@ -2930,9 +2925,7 @@
       localStorage.setItem('archivist-howto', '1');
     } catch (e) {}
   });
-  // On a phone the button is called "More", like the photos' one
-  if (touch) $('piece-beyond').textContent = 'More';
-  // "Beyond the canvas" (called "More" on a phone): the same pop-out as the Paintings page, with the
+  // "Beyond the canvas": the same pop-out as the Paintings page, with the
   // details, journal posts and behind-the-scenes photos (app.js). Its arrows step through
   // the paintings in this gallery.
   $('piece-beyond').addEventListener('click', () => {
@@ -2940,11 +2933,6 @@
       .map((x) => (window.PAINTINGS || []).find((p) => p.id === x.id))
       .filter(Boolean);
     if (window.openPainting) openPainting(current.id, list);
-  });
-  $('piece-more').addEventListener('click', () => {
-    const more = card.classList.toggle('more');
-    $('piece-more').textContent = more ? 'Less' : 'More';
-    $('piece-more').setAttribute('aria-expanded', String(more));
   });
   // the list of places moves into the map panel, so the bar at the bottom stays short
   if (touch) {
@@ -3218,7 +3206,7 @@
         if (touch && !seen) showHowto();
         if (arriving !== 'studio') {
           subtitle.classList.add('show');
-          setTimeout(() => subtitle.classList.remove('show'), 7000);
+          setTimeout(() => subtitle.classList.remove('show'), 3500);
         }
       }
     } else {
