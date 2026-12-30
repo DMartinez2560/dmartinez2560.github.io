@@ -45,6 +45,7 @@
   const subtitle = $('subtitle');
   const leave = $('leave');
   const card = $('piece');
+  const note = $('piece-note');
   const roomsNav = $('rooms');
   const fade = $('fade');
   const mapBox = $('map');
@@ -796,6 +797,123 @@
     places.push({ ...p, w, h, group: g, back, glow, center, out, found: false, light: 0 });
   }
 
+  // ---- The library chest ---------------------------------------------------------------
+  // On the floor under the Library niche. Opening the Library lifts its lid and the books
+  // rise out into a ring that turns: scroll, swipe, the arrow keys or a click on a book bring
+  // the next one to the front, and the card shows it with my note. Covers are
+  // assets/img/library/c-<img>.jpg (see library-data.js).
+  const libPlace = places.find((p) => p.key === 'library');
+  const shelf = (window.BOOKS || []).filter((b) => !b.hide);
+  const RING = { radius: 0.7, step: (Math.PI * 2) / 14, show: 6.5, y: 1.3, z: 0.95 };
+  const chest = new T.Group(); // the niche's directions: x along the wall, z out into the hall
+  chest.position.copy(libPlace.group.position).setY(0);
+  chest.rotation.y = libPlace.group.rotation.y;
+  scene.add(chest);
+  const lid = new T.Group(); // hinged at the back
+  const ring = new T.Group();
+  const chestGlow = glowSprite('#ffc27a', 1.4);
+  {
+    const g = chest;
+    const body = box(0.8, 0.44, 0.5, '#5a2e16', 0, 0.22, 0.3, g);
+    add(body, g);
+    body.userData.place = 'library'; // clicking the chest opens the Library too
+    targets.push(body);
+    for (const x of [-0.3, 0.3]) box(0.04, 0.45, 0.51, '#b08a3e', x, 0.22, 0.3, g); // brass bands
+    box(0.74, 0.02, 0.44, '#1a0c06', 0, 0.445, 0.3, g); // the dark inside
+    lid.position.set(0, 0.44, 0.05);
+    g.add(lid);
+    box(0.84, 0.07, 0.52, '#6b3a1f', 0, 0.035, 0.25, lid);
+    for (const x of [-0.3, 0.3]) box(0.045, 0.075, 0.53, '#b08a3e', x, 0.035, 0.25, lid);
+    box(0.08, 0.08, 0.02, '#d9b45a', 0, -0.03, 0.52, lid); // the clasp
+    chestGlow.position.set(0, 0.6, 0.3);
+    chestGlow.material.opacity = 0;
+    g.add(chestGlow);
+    ring.position.set(0, RING.y, RING.z);
+    ring.visible = false;
+    g.add(ring);
+    g.updateMatrixWorld(true);
+  }
+  const ringCenter = new T.Vector3(0, RING.y, RING.z).applyMatrix4(chest.matrixWorld);
+  // where you stand to look at the books (further back on a phone, with the ring up high
+  // so the card fits underneath)
+  const chestPose = () => {
+    const phone = innerWidth <= 760;
+    const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(chest.matrixWorld);
+    return phone
+      ? { pos: at(0, 2.0, 3.3), look: at(0, 1.0, RING.z) }
+      : { pos: at(0, 1.95, 3.0), look: at(0, 1.1, RING.z) };
+  };
+  // One book: a box with its cover on the front, made when it first comes round the ring
+  const bookMeshes = [];
+  const pages = new T.MeshStandardMaterial({ color: '#efe4cf', roughness: 0.9 });
+  const getBook = (i) => {
+    if (bookMeshes[i]) return bookMeshes[i];
+    const b = shelf[i];
+    const bw = 0.3;
+    const bh = Math.min(0.44, (bw * (b.h || 800)) / 600);
+    const cover = new T.MeshBasicMaterial({ color: '#ffffff', fog: false });
+    const spine = new T.MeshStandardMaterial({ color: SPINES[i % SPINES.length], roughness: 0.7 });
+    const m = new T.Mesh(new T.BoxGeometry(bw, bh, 0.035 + (i % 4) * 0.01), [
+      pages,
+      spine,
+      pages,
+      pages,
+      cover,
+      spine,
+    ]);
+    m.userData.book = i;
+    targets.push(m);
+    ring.add(m);
+    m.userData.cover = cover;
+    return (bookMeshes[i] = m);
+  };
+  const coverOn = (m, on) => {
+    const mat = m.userData.cover;
+    if (on && !mat.map && !m.userData.loading) {
+      const b = shelf[m.userData.book];
+      if (fromFolder) {
+        mat.map = label([[b.title, 34, 700]], 300, 440, { center: true, pad: 30 });
+        mat.needsUpdate = true;
+        return;
+      }
+      m.userData.loading = true;
+      loader.load(`assets/img/library/c-${b.img}.jpg`, (t) => {
+        m.userData.loading = false;
+        t.colorSpace = T.SRGBColorSpace;
+        mat.map = t;
+        mat.needsUpdate = true;
+      });
+    } else if (!on && mat.map) {
+      mat.map.dispose(); // covers far round the ring are let go, to save memory
+      mat.map = null;
+      mat.needsUpdate = true;
+    }
+  };
+  const books = { turn: 0, goal: 0, open: 0, want: 0, swipe: 0 };
+  const bookAt = () => ((Math.round(books.goal) % shelf.length) + shelf.length) % shelf.length;
+  // places the books round the ring, the one at the front (`turn`) facing you
+  const placeBooks = () => {
+    const n = shelf.length;
+    for (let i = 0; i < n; i++) {
+      let o = (((i - books.turn) % n) + n) % n; // how far round from the front
+      if (o > n / 2) o -= n;
+      const near = Math.abs(o) <= RING.show;
+      if (!near && !bookMeshes[i]) continue;
+      const m = getBook(i);
+      m.visible = near;
+      coverOn(m, Math.abs(o) <= RING.show + 2);
+      if (!near) continue;
+      const a = o * RING.step;
+      m.position.set(
+        Math.sin(a) * RING.radius,
+        Math.sin(i * 1.7) * 0.015,
+        Math.cos(a) * RING.radius,
+      );
+      m.rotation.set(0, a, 0);
+      m.scale.setScalar(1 + 0.3 * Math.max(0, 1 - Math.abs(o))); // the one at the front, bigger
+    }
+  };
+
   // ---- Corridors -----------------------------------------------------------------------
   // A corridor starts at a doorway (`start`, on the floor) and runs along `dir`. Paintings
   // hang on alternating walls, right first. Everything is built in the corridor's own
@@ -1412,6 +1530,7 @@
 
   // ---- The found counter ---------------------------------------------------------------
   const counted = places.filter((p) => !p.secret);
+  foundCount.textContent = `0 of ${counted.length} found`;
   const dots = new Map();
   for (const p of counted) {
     const b = document.createElement('button');
@@ -1500,7 +1619,8 @@
       .clone()
       .addScaledVector(k.normal, k.view[innerWidth <= 760 ? 1 : 0])
       .setY(1.6),
-    look: k.center.clone(),
+    // on a phone, look a little below it, so it sits above the card
+    look: k.center.clone().setY(k.center.y - (innerWidth <= 760 ? k.size * 0.22 : 0)),
   });
   // in the square room: where you stand and the way you look, from sq
   const sqLook = new T.Vector3();
@@ -1568,11 +1688,12 @@
   // ---- What you can do -----------------------------------------------------------------
   const hints = {
     hall: touch
-      ? 'Swipe to walk · tap to shine your light'
+      ? 'Swipe up to walk · drag sideways to look'
       : 'Scroll to walk · move your light over the shelves',
     gallery: touch ? 'Swipe to walk · tap a painting' : 'Scroll to walk · click a painting',
     photos: touch ? 'Swipe to walk · tap a photograph' : 'Scroll to walk · click a photograph',
     rooms: 'Choose a room',
+    books: touch ? 'Swipe to turn the books · tap one' : 'Scroll to turn the books · click one',
     studio: touch ? 'Tap the window' : 'Click the window',
     square: touch
       ? 'Drag to look around · tap the floor to walk · tap a painting'
@@ -1584,15 +1705,25 @@
     hint.classList.remove('gone');
   };
   const closePanels = () => {
+    document.body.classList.remove('bare');
     sheet.hidden = true;
     card.hidden = true;
+    note.hidden = true;
+    card.classList.remove('more');
+    $('piece-more').textContent = 'More';
+    books.want = 0; // the books sink back into the chest
     document.body.classList.remove('open');
   };
   function choose(key) {
     const p = places.find((x) => x.key === key);
     if (!p || state === 'painting' || state === 'entering') return;
     find(p);
-    const go = () => (p.door ? enterCorridor(corridors.find((c) => c.door === p)) : openNiche(p));
+    const go = () =>
+      p.door
+        ? enterCorridor(corridors.find((c) => c.door === p))
+        : p.key === 'library'
+          ? openChest()
+          : openNiche(p);
     if (state === 'hall' || state === 'niche') return go();
     // from somewhere else: back to the hall first
     backToHall(go);
@@ -1676,6 +1807,9 @@
     if (!k.holder.isRoom) along = alongGoal = Math.min(maxAlong(k.holder), k.along);
     goTo(piecePose(k), 'piece', 1);
     hint.classList.add('gone');
+    note.hidden = true;
+    card.classList.remove('more');
+    $('piece-more').textContent = 'More';
     loadFull(k);
     card.hidden = false;
     $('piece-title').textContent = k.title || 'Untitled';
@@ -1689,11 +1823,59 @@
       : 'See it on the paintings page';
   }
   const step = (n) => {
+    if (state === 'books') return spin(n);
     const list = current.holder.pieces;
     openPiece(list[(list.indexOf(current) + n + list.length) % list.length]);
   };
+  // ---- The books ------------------------------------------------------------------------
+  function openChest() {
+    closePanels();
+    current = null;
+    hallZ = hallGoal = clampHall(libPlace.z + 0.2);
+    facing = facingGoal = 0;
+    books.want = 1;
+    ring.visible = true;
+    placeBooks();
+    goTo(
+      chestPose(),
+      () => {
+        state = 'books';
+        showHint('books');
+        showBook();
+      },
+      1.3,
+    );
+  }
+  // the card for the book at the front
+  function showBook() {
+    const b = shelf[bookAt()];
+    card.hidden = false;
+    $('piece-count').textContent = `${bookAt() + 1} of ${shelf.length} · ${b.shelf}`;
+    $('piece-title').textContent = b.title;
+    $('piece-where').textContent = [b.author, b.publisher, b.subject, b.lang]
+      .filter(Boolean)
+      .join(' · ');
+    note.textContent = b.note || 'No note for this one yet.';
+    note.hidden = false;
+    $('piece-open').href = 'library.html';
+    $('piece-open').textContent = 'See it in the library';
+  }
+  // turn the ring by n books, or round to book i the shortest way
+  const spin = (n) => {
+    books.goal += n;
+    showBook();
+  };
+  const spinTo = (i) => {
+    const n = shelf.length;
+    let d = (((i - bookAt()) % n) + n) % n;
+    if (d > n / 2) d -= n;
+    if (d) spin(d);
+  };
+
   const backToGallery = () => {
     card.hidden = true;
+    document.body.classList.remove('bare');
+    card.classList.remove('more');
     const inRoom = current && current.holder === sq;
     if (current && current.pic) dropFull(current);
     current = null;
@@ -1749,7 +1931,9 @@
     // like grabbing the view: drag right and it turns left
     const dx = e.clientX - drag.x;
     sq.yawGoal += dx * 0.005;
-    sq.pitchGoal = Math.max(-0.5, Math.min(0.5, sq.pitchGoal + (e.clientY - drag.y) * 0.004));
+    // on a phone, up and down walks (the way you're looking); with a mouse, it looks up and down
+    if (touch) walkSquare(-(e.clientY - drag.y) * 0.012);
+    else sq.pitchGoal = Math.max(-0.5, Math.min(0.5, sq.pitchGoal + (e.clientY - drag.y) * 0.004));
     drag = { x: e.clientX, y: e.clientY };
     if (Math.abs(dx) > 2) hint.classList.add('gone');
   });
@@ -1803,7 +1987,9 @@
 
   $('back').addEventListener('click', () => backToHall());
   leave.addEventListener('click', () => backToHall());
-  $('piece-close').addEventListener('click', backToGallery);
+  $('piece-close').addEventListener('click', () =>
+    state === 'books' ? backToHall() : backToGallery(),
+  );
   $('piece-prev').addEventListener('click', () => step(-1));
   $('piece-next').addEventListener('click', () => step(1));
 
@@ -1811,7 +1997,9 @@
   // you to face the way you're walking
   let turnedOnce = false;
   const walk = (d) => {
-    if (state === 'hall') {
+    const way = touch && facingGoal > 1.5 ? -1 : 1; // on a phone: the way you're facing
+    if (state === 'hall' && touch) hallGoal = clampHall(hallGoal - d * way);
+    else if (state === 'hall') {
       hallGoal = clampHall(hallGoal - d);
       facingGoal = d < 0 ? Math.PI : 0;
       if (d < 0 && !turnedOnce && hallGoal > START_Z - 3) {
@@ -1819,13 +2007,22 @@
         say('Behind you: the computer opens the website', 3500);
       }
     } else if (state === 'corridor') {
-      alongGoal += d * 0.5; // slower in the galleries
-      facingGoal = d < 0 ? Math.PI : 0;
+      alongGoal += d * 0.5 * way; // slower in the galleries
+      if (!touch) facingGoal = d < 0 ? Math.PI : 0;
       if (alongGoal < 0.5) return exitCorridor();
       alongGoal = Math.min(maxAlong(cur), alongGoal);
       if (cur.square && alongGoal > cur.length - 0.3) return enterSquare();
     } else if (state === 'square') return walkSquare(d * 0.35);
-    else if (state === 'piece') return backToGallery();
+    else if (state === 'books') {
+      // a notch of the wheel (or a bit of a swipe) turns the ring by one book
+      books.swipe += d;
+      while (Math.abs(books.swipe) >= 1) {
+        const n = Math.sign(books.swipe);
+        books.swipe -= n;
+        spin(n);
+      }
+      return;
+    } else if (state === 'piece') return backToGallery();
     else return;
     hint.classList.add('gone');
   };
@@ -1841,26 +2038,52 @@
     },
     { passive: true },
   );
-  let touchY = null;
-  canvas.addEventListener('touchstart', (e) => (touchY = e.touches[0].clientY), { passive: true });
+  // A swipe: up and down walks; sideways looks around (springing back when you let go), or
+  // turns the ring of books. Which one is decided by the way the finger first moves.
+  let touchAt = null;
+  let touchLook = 0;
   canvas.addEventListener(
-    'touchmove',
+    'touchstart',
     (e) => {
-      if (touchY === null || state === 'square') return; // there, a swipe looks around
-      const y = e.touches[0].clientY;
-      walk((touchY - y) * 0.03);
-      touchY = y;
+      const t = e.touches[0];
+      touchAt = { x: t.clientX, y: t.clientY, x0: t.clientX, y0: t.clientY, axis: null };
     },
     { passive: true },
   );
+  canvas.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!touchAt || state === 'square') return; // there, dragging looks and walks (above)
+      const t = e.touches[0];
+      if (!touchAt.axis) {
+        const dx = t.clientX - touchAt.x0;
+        const dy = t.clientY - touchAt.y0;
+        if (Math.hypot(dx, dy) < 10) return;
+        touchAt.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (state === 'books')
+        walk((touchAt.axis === 'x' ? touchAt.x - t.clientX : touchAt.y - t.clientY) * 0.012);
+      else if (touchAt.axis === 'y') walk((touchAt.y - t.clientY) * 0.03);
+      else touchLook = Math.max(-1, Math.min(1, (t.clientX - touchAt.x0) * 0.004));
+      touchAt.x = t.clientX;
+      touchAt.y = t.clientY;
+    },
+    { passive: true },
+  );
+  const touchEnd = () => {
+    touchAt = null;
+    touchLook = 0;
+  };
+  canvas.addEventListener('touchend', touchEnd);
+  canvas.addEventListener('touchcancel', touchEnd);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (state === 'piece') return backToGallery();
-      if (state === 'niche' || state === 'corridor' || state === 'square') return backToHall();
+      if (['niche', 'corridor', 'square', 'books'].includes(state)) return backToHall();
     }
     if (state === 'painting' && ['Enter', 'ArrowDown', ' '].includes(e.key)) return enter();
-    if (state === 'piece' && e.key === 'ArrowRight') return step(1);
-    if (state === 'piece' && e.key === 'ArrowLeft') return step(-1);
+    if ((state === 'piece' || state === 'books') && e.key === 'ArrowRight') return step(1);
+    if ((state === 'piece' || state === 'books') && e.key === 'ArrowLeft') return step(-1);
     if (state === 'square') {
       const turn = { ArrowLeft: 0.3, ArrowRight: -0.3 }[e.key];
       if (turn) return (sq.yawGoal += turn);
@@ -1896,8 +2119,11 @@
     const hit = ray.intersectObjects(visibleTargets())[0];
     if (!hit || hit.distance > (state === 'square' ? 20 : 12)) return;
     const u = hit.object.userData;
+    if (touch && state === 'piece' && u.piece === current)
+      return document.body.classList.toggle('bare');
     if (u.place && state === 'hall') choose(u.place);
     else if (u.desk && state === 'hall') toSite();
+    else if (u.book !== undefined && state === 'books') spinTo(u.book);
     else if (u.corridor && state === 'corridor') enterCorridor(u.corridor);
     else if (u.piece && ['corridor', 'piece', 'square'].includes(state)) openPiece(u.piece);
     else if (u.window && state === 'corridor') toStudio();
@@ -1908,6 +2134,90 @@
       clampSquare();
     }
   });
+
+  // ---- On phones ------------------------------------------------------------------------
+  // A button for what's in front of you (so you don't have to hit small things), a button to
+  // turn around, and a card the first time that shows how to move. Not used with a mouse.
+  if (touch) document.body.classList.add('touch');
+  const goBtn = $('go');
+  const howto = $('howto');
+  let goNow = null; // what the button does right now
+  const goTo3 = (at, label, go) => ({ at, label, go });
+  const hallGo = [
+    ...places.map((p) =>
+      goTo3(
+        p.center,
+        p.door
+          ? p.secret
+            ? 'Through the unmarked door'
+            : `Enter ${p.name}`
+          : p.key === 'library'
+            ? 'Open the book chest'
+            : `Open ${p.name}`,
+        () => choose(p.key),
+      ),
+    ),
+    goTo3(deskScreen, 'Go to the website', () => toSite()),
+  ];
+  const doorGo = targets
+    .filter((t) => t.userData.corridor)
+    .map((t) =>
+      goTo3(t.getWorldPosition(new T.Vector3()), `Enter ${t.userData.corridor.name}`, () =>
+        enterCorridor(t.userData.corridor),
+      ),
+    );
+  const pieceGo = (k) => goTo3(k.center, `Look at “${k.title || 'Untitled'}”`, () => openPiece(k));
+  const ahead = new T.Vector3();
+  const towards = new T.Vector3();
+  const pickGo = () => {
+    let list = [];
+    if (state === 'hall') list = hallGo;
+    else if (state === 'corridor') {
+      list = [...doorGo, ...cur.pieces.map(pieceGo)];
+      if (cur === studio) list.push(goTo3(studio.window, 'Look through the window', toStudio));
+    } else if (state === 'square') list = sq.pieces.map(pieceGo);
+    camera.getWorldDirection(ahead).setY(0).normalize();
+    const far = state === 'square' ? 7 : 4.5;
+    const wide = state === 'square' ? 0.9 : 0.35; // how close to straight ahead it must be
+    let best = null;
+    let bestScore = Infinity;
+    for (const o of list) {
+      towards.subVectors(o.at, camera.position).setY(0);
+      const dist = towards.length();
+      if (dist > far || dist < 0.3) continue;
+      const cos = towards.dot(ahead) / dist;
+      if (cos < wide) continue;
+      const score = dist * (2 - cos);
+      if (score < bestScore) [best, bestScore] = [o, score];
+    }
+    return best;
+  };
+  goBtn.addEventListener('click', () => goNow && goNow.go());
+  $('turn').addEventListener('click', () => {
+    if (state === 'square') sq.yawGoal += Math.PI;
+    else if (state === 'hall' || state === 'corridor') facingGoal = facingGoal > 1.5 ? 0 : Math.PI;
+  });
+  const showHowto = () => {
+    howto.hidden = false;
+    $('howto-ok').focus({ preventScroll: true });
+  };
+  $('help').addEventListener('click', showHowto);
+  $('howto-ok').addEventListener('click', () => {
+    howto.hidden = true;
+    try {
+      localStorage.setItem('archivist-howto', '1');
+    } catch (e) {}
+  });
+  $('piece-more').addEventListener('click', () => {
+    const more = card.classList.toggle('more');
+    $('piece-more').textContent = more ? 'Less' : 'More';
+    $('piece-more').setAttribute('aria-expanded', String(more));
+  });
+  // the list of places moves into the map panel, so the bar at the bottom stays short
+  if (touch) {
+    $('map').prepend(foundNav);
+    $('map-toggle').textContent = 'Places';
+  }
 
   // ---- Paintings: loaded when you get near ---------------------------------------------
   // A small copy for the wall (drawn into a canvas, so it takes little memory), the full
@@ -2139,6 +2449,7 @@
   let yaw = 0;
   let last = performance.now();
   let tidyAt = 0;
+  let goAt = 0;
   const frame = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -2164,6 +2475,11 @@
         hallPose(view);
         showHint('hall');
         document.body.classList.add('inside');
+        let seen = false;
+        try {
+          seen = localStorage.getItem('archivist-howto');
+        } catch (e) {}
+        if (touch && !seen) showHowto();
         if (arriving !== 'studio') {
           subtitle.classList.add('show');
           setTimeout(() => subtitle.classList.remove('show'), 7000);
@@ -2173,7 +2489,7 @@
       // walking eases toward where you're heading
       hallZ += (hallGoal - hallZ) * Math.min(1, dt * 4);
       along += (alongGoal - along) * Math.min(1, dt * 4);
-      facing += (facingGoal - facing) * Math.min(1, dt * 3.5);
+      facing += (facingGoal - facing) * Math.min(1, dt * (touch ? 2 : 3.5)); // gentler on a phone
       if (state === 'hall') hallPose(view);
       if (state === 'corridor') corridorPose(cur, along, view);
       if (state === 'square') {
@@ -2193,7 +2509,7 @@
       // a little look toward the pointer while walking (more in the branching room)
       const inRooms = state === 'corridor' && cur === exhibit && along > exhibit.length - 0.6;
       const free = state === 'hall' || state === 'corridor';
-      const turn = touch || !free ? 0 : -pointer.x * (inRooms ? 0.8 : 0.35);
+      const turn = !free ? 0 : touch ? touchLook : -pointer.x * (inRooms ? 0.8 : 0.35);
       yaw += (turn - yaw) * Math.min(1, dt * 3);
       yawLook.subVectors(view.look, view.pos).applyAxisAngle(up, yaw).add(view.pos);
       camera.lookAt(yawLook);
@@ -2211,12 +2527,28 @@
       lanternWant = state === 'piece' ? SETTINGS.lanternUpClose : SETTINGS.lantern;
       lanternPower += (lanternWant - lanternPower) * Math.min(1, dt * 3);
     }
+    // the chest: the lid lifts, the books rise and the ring turns
+    books.open += (books.want - books.open) * Math.min(1, dt * 2.5);
+    if (books.open > 0.002 || books.want) {
+      const o = ease(Math.min(1, books.open));
+      lid.rotation.x = -1.9 * o;
+      chestGlow.material.opacity = 0.55 * o;
+      ring.visible = true;
+      ring.position.y = lerp(0.3, RING.y, o);
+      ring.scale.setScalar(lerp(0.2, 1, o));
+      ring.rotation.y = reduce ? 0 : Math.sin(now * 0.0006) * 0.03;
+      books.turn += (books.goal - books.turn) * Math.min(1, dt * 6);
+      placeBooks();
+    } else if (ring.visible) ring.visible = false;
     flame.material.opacity = Math.min(0.8, lanternPower / 20);
     camera.updateMatrixWorld();
 
     // the lantern goes where the pointer points (or ahead, before you've moved it)
     if (state !== 'painting') {
-      if (current && current.out) {
+      if (state === 'books' || books.want) {
+        // over your shoulder, lighting the books
+        lanternGoal.copy(ringCenter).addScaledVector(libPlace.out, 1.1).setY(2.1);
+      } else if (current && current.out) {
         lanternGoal.copy(current.center).addScaledVector(current.out, 0.9);
       } else if (current && current.normal) {
         // stepped up to a painting: the lantern hangs back, above your shoulder
@@ -2257,6 +2589,13 @@
       for (const r of areas)
         if (!r.seen && e.x > r.x0 - 0.3 && e.x < r.x1 + 0.3 && e.z > r.z0 - 0.3 && e.z < r.z1 + 0.3)
           r.seen = true;
+    }
+    if (touch && now > goAt) {
+      goAt = now + 200;
+      goNow = ['hall', 'corridor', 'square'].includes(state) ? pickGo() : null;
+      document.body.classList.toggle('up-close', !card.hidden); // a card on screen
+      goBtn.hidden = !goNow;
+      if (goNow && goBtn.textContent !== goNow.label) goBtn.textContent = goNow.label;
     }
     if (now > tidyAt) {
       tidyAt = now + 400;

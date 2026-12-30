@@ -174,6 +174,21 @@ body {
   font-size: 14px;
 }
 
+/* A book's note (in the card, under the details) */
+.piece .piece-note {
+  max-height: 32vh;
+  margin-top: 10px;
+  overflow-y: auto;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+.piece .piece-note[hidden] {
+  display: none;
+}
+.piece-buttons .piece-more {
+  display: none;
+}
+
 /* The map button and the map */
 .found .map-toggle {
   height: 30px;
@@ -407,5 +422,175 @@ body[data-page='archivist'] .sound {
   .map {
     right: 12px;
     bottom: 64px;
+  }
+}
+
+/* ---- Phones (touch screens, body.touch): bigger, simpler controls --------------------- */
+/* The button for what's in front of you */
+.go {
+  position: fixed;
+  left: 50%;
+  bottom: 138px;
+  z-index: 5;
+  max-width: calc(100vw - 48px);
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6b73c, #f48fb1);
+  color: #330428;
+  font:
+    700 15px 'DM Sans',
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.go[hidden],
+.pad {
+  display: none;
+}
+/* Turning around, and how to move */
+.touch.inside .pad {
+  position: fixed;
+  left: 14px;
+  bottom: 74px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pad button {
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 8, 4, 0.6);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 236, 220, 0.35);
+  color: #fff;
+  font:
+    600 24px 'DM Sans',
+    sans-serif;
+}
+.pad .help {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+.touch.open .pad,
+.touch.up-close .pad {
+  display: none;
+}
+/* The first-time card */
+.howto {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(11, 6, 4, 0.7);
+}
+.howto[hidden] {
+  display: none;
+}
+.howto > div {
+  width: min(340px, 100%);
+  padding: 24px;
+  border-radius: 22px;
+  background: #fff8f2;
+  color: #330428;
+}
+.howto h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+.howto p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.howto .btn {
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  /* the bar at the bottom: just the count and a Places button (the places are in its panel) */
+  .touch .found #found-count {
+    display: inline;
+  }
+  .touch .found {
+    padding-left: 16px;
+  }
+  .touch .map {
+    left: 12px;
+    right: 12px;
+  }
+  .touch .map nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .touch .map nav button {
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 240, 225, 0.45);
+    font:
+      14px 'DM Sans',
+      sans-serif;
+  }
+  .touch .map nav button.on {
+    background: linear-gradient(90deg, #f6b73c, #f48fb1);
+    color: #330428;
+  }
+  .touch .map canvas {
+    margin: 0 auto;
+  }
+  .touch .hint {
+    bottom: 200px;
+  }
+  /* a small card: the title and arrows; More opens the rest */
+  .touch .piece {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    width: auto;
+    padding: 12px 16px;
+  }
+  .touch .piece h2 {
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .touch .piece:not(.more) #piece-where,
+  .touch .piece:not(.more) .piece-note,
+  .touch .piece:not(.more) #piece-open {
+    display: none;
+  }
+  .touch .piece-buttons {
+    margin-top: 8px;
+  }
+  .touch .piece-buttons .piece-more {
+    display: inline-block;
+  }
+  /* while looking at something up close: nothing else on screen but the way back */
+  .touch.up-close .found,
+  .touch.up-close .go,
+  .touch.up-close .sound,
+  .touch.up-close .leave {
+    display: none;
+  }
+  .touch.bare .piece,
+  .touch.bare .room-top,
+  .touch.bare .leave,
+  .touch.bare .sound,
+  .touch.bare .hint {
+    opacity: 0;
+    pointer-events: none;
   }
 }

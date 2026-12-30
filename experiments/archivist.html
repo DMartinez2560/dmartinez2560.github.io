@@ -70,9 +70,13 @@
       <p class="piece-count" id="piece-count"></p>
       <h2 id="piece-title">Painting</h2>
       <p id="piece-where"></p>
+      <!-- my note, for a book -->
+      <p class="piece-note" id="piece-note" hidden></p>
       <div class="piece-buttons">
-        <button type="button" id="piece-prev" aria-label="Previous painting">←</button>
-        <button type="button" id="piece-next" aria-label="Next painting">→</button>
+        <button type="button" id="piece-prev" aria-label="Previous">←</button>
+        <button type="button" id="piece-next" aria-label="Next">→</button>
+        <!-- on phones the card starts small; this opens the rest -->
+        <button type="button" class="piece-more" id="piece-more" aria-expanded="false">More</button>
         <a class="btn" id="piece-open" href="paintings.html">See it on the paintings page</a>
         <button type="button" id="piece-close">Step back</button>
       </div>
@@ -93,6 +97,22 @@
       </button>
     </div>
 
+    <!-- Phones only: what's in front of you, as a button to tap; turning around; how to move -->
+    <button class="go" id="go" type="button" hidden></button>
+    <div class="pad" id="pad">
+      <button type="button" id="turn" aria-label="Turn around">↻</button>
+      <button type="button" class="help" id="help" aria-label="How to move around">?</button>
+    </div>
+    <div class="howto" id="howto" role="dialog" aria-labelledby="howto-title" hidden>
+      <div>
+        <h2 id="howto-title">Walking around</h2>
+        <p><b>Swipe up</b> to walk the way you're facing, down to step back</p>
+        <p><b>Drag sideways</b> to look around</p>
+        <p><b>↻</b> turns you around</p>
+        <p>When something's in front of you, <b>a button appears</b>: tap it to go in</p>
+        <button class="btn" type="button" id="howto-ok">Got it</button>
+      </div>
+    </div>
     <!-- The map: only the places you've been -->
     <div class="map" id="map" role="img" aria-label="A map of the places you have been" hidden>
       <canvas id="map-canvas" width="300" height="300"></canvas>
