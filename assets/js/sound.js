@@ -3,7 +3,8 @@
  * The audio files are in assets/audio/.
  *
  * - Music (ambient.mp3) loops softly in the dark rooms: the questions (index.html,
- *   index-a.html) and the Wander page. It picks up where it left off from room to room.
+ *   index-a.html), the Wander page, and the 3D studio and The Archivist in experiments/. It
+ *   picks up where it left off from room to room.
  * - transition.mp3 plays over each slow fade (see fade.js): out of the questions into the
  *   light, back to the questions with the ↑, and into the Wander page. With sound on,
  *   those fades last a little longer (OUT_MS) so the sound can ring out.
@@ -28,7 +29,8 @@
   const CLICKABLE = 'a[href], button, summary, [role="button"]';
 
   const page = document.body.dataset.page;
-  const musicHere = page === 'journey' || page === 'wander';
+  const musicHere =
+    page === 'journey' || page === 'wander' || page === 'room' || page === 'archivist';
 
   const remember = (k, v) => {
     try {

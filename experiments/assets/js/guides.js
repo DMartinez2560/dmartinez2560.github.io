@@ -2,8 +2,9 @@
  * guides.js - the "Choose your guide" CONCEPT page (guides.html).
  *
  * GUIDES is the list of little Danis to choose from. Each has a sprite sheet in
- * assets/img/guide/ (three frames side by side: eyes open, blinking, talking), a name, what
- * you'd see with him, and what he says when chosen. For now choosing one only makes him talk;
+ * experiments/assets/img/guide/ (three frames side by side: eyes open, blinking, talking), a
+ * name, what you'd see with him, and what he says when chosen. For now choosing one only
+ * makes him talk;
  * later it would reshape the site's layout and navigation around his side of the work.
  */
 const GUIDES = [
@@ -38,7 +39,7 @@ const GUIDES = [
   const said = document.getElementById('said');
   list.innerHTML = GUIDES.map(
     (g) => `<button type="button" class="pick" data-id="${g.id}">
-      <span class="sprite" style="background-image:url(assets/img/guide/dani-${g.id}.png)"></span>
+      <span class="sprite" style="background-image:url(experiments/assets/img/guide/dani-${g.id}.png)"></span>
       <strong>${g.name}</strong>
       <span class="sees">${g.sees}</span>
     </button>`,

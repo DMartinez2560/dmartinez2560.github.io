@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  experiments/index.html - the list of experimental pages: prototypes and concepts that are not
+  part of the site yet. Nothing on the main site links here; share the address with friends to
+  try them (danielenriquemartinez.com/experiments/). To add one, copy a <li> below.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Experiments · Daniel Enrique Martinez</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <style>
+      .exp {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 72px 24px;
+      }
+      .exp .logo {
+        margin: 0 0 28px;
+      }
+      .exp p {
+        color: var(--ink);
+        opacity: 0.75;
+      }
+      .exp ul {
+        list-style: none;
+        padding: 0;
+        margin: 32px 0 0;
+        display: grid;
+        gap: 14px;
+      }
+      .exp a.card {
+        display: block;
+        padding: 20px 22px;
+        border-radius: 20px;
+        background: #fff;
+        color: var(--ink);
+        text-decoration: none;
+        box-shadow: 0 1px 0 rgba(51, 4, 40, 0.08);
+      }
+      .exp a.card:hover {
+        box-shadow: inset 0 0 0 2px var(--red);
+      }
+      .exp a.card b {
+        display: block;
+        font-family: 'Fredoka Expanded', sans-serif;
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+      .exp a.card span {
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="exp">
+      <a class="logo" href="../home.html">Daniel Enrique Martinez</a>
+      <h1>Experiments</h1>
+      <p>
+        Ideas I'm trying out for this site. They're unfinished and may change or disappear. I'd love
+        to hear what you think.
+      </p>
+      <ul>
+        <li>
+          <a class="card" href="archivist.html"
+            ><b>The Archivist</b
+            ><span>Step into my first painting and explore the archive with a lantern.</span></a
+          >
+        </li>
+        <li>
+          <a class="card" href="room.html"
+            ><b>The studio</b
+            ><span>Walk around a 3D version of my studio and click things to see the work.</span></a
+          >
+        </li>
+        <li>
+          <a class="card" href="places.html"
+            ><b>Places</b><span>The work, sorted by where in the world it was made.</span></a
+          >
+        </li>
+        <li>
+          <a class="card" href="guides.html"
+            ><b>Choose your guide</b
+            ><span>Different little Danis who each show you a different side of the work.</span></a
+          >
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

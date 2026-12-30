@@ -1,0 +1,411 @@
+/*
+ * archivist.css - The Archivist (PROTOTYPE, experiments/archivist.html). Builds on room.css,
+ * which styles the canvas, the top bar, the hint and the side panel.
+ */
+
+body {
+  background: #0b0604;
+}
+
+/* The opening: the painting in a mat on a dark wall. When you step in, the wall and the mat
+   fade first, showing the hall carrying on around the painting; then the painting itself
+   fades, and the 3D hall underneath lines up with it exactly. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  padding: 80px 24px 40px;
+  background: #0b0604;
+  transition: background 0.7s;
+}
+.intro figure {
+  margin: 0;
+  padding: clamp(14px, 2.4vw, 30px);
+  background: #f1ece4;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+  transition:
+    background 0.7s,
+    box-shadow 0.7s;
+}
+.intro img {
+  display: block;
+  width: min(78vw, 860px, calc((100vh - 260px) * 1.448));
+  aspect-ratio: 776 / 536;
+  cursor: pointer;
+  transition: opacity 0.5s 0.35s;
+}
+.intro-text {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  transition: opacity 0.4s;
+}
+.intro .caption {
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 240, 225, 0.8);
+  font-size: 15px;
+}
+.intro .caption b {
+  color: #fff;
+}
+.intro.going {
+  background: transparent;
+  pointer-events: none;
+}
+.intro.going figure {
+  background: transparent;
+  box-shadow: none;
+}
+.intro.going img {
+  opacity: 0;
+}
+.intro.going .intro-text {
+  opacity: 0;
+}
+
+/* "my first painting", in the site's red; the second line quieter */
+.intro .mine {
+  color: #ff8a7a;
+  font-weight: 600;
+}
+.intro .kept {
+  margin-top: -8px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* A line under the lantern once you're inside */
+.subtitle {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  z-index: 3;
+  width: min(520px, calc(100vw - 48px));
+  margin: 0;
+  transform: translateX(-50%);
+  color: rgba(255, 236, 220, 0.85);
+  font-style: italic;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.4s;
+  pointer-events: none;
+}
+.subtitle.show {
+  opacity: 1;
+}
+
+/* Back out of the painting gallery */
+.leave {
+  position: fixed;
+  top: 76px;
+  left: 16px;
+  z-index: 5;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 236, 220, 0.92);
+  color: #330428;
+  font:
+    600 14px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+.leave[hidden] {
+  display: none;
+}
+
+/* The card for the painting you're looking at */
+.piece {
+  position: fixed;
+  left: 16px;
+  bottom: 84px;
+  z-index: 5;
+  width: min(380px, calc(100vw - 32px));
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 248, 242, 0.95);
+  color: #330428;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.piece[hidden] {
+  display: none;
+}
+.piece h2 {
+  margin: 2px 0 4px;
+  font-size: 22px;
+}
+.piece p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.piece .piece-count {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d7261e;
+  opacity: 1;
+}
+.piece-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.piece-buttons button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #edf2f6;
+  color: #330428;
+  font:
+    600 14px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+.piece-buttons .btn {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+/* The map button and the map */
+.found .map-toggle {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 236, 220, 0.9);
+  color: #330428;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.map {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 5;
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(20, 8, 4, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 190, 0.2);
+}
+.map[hidden] {
+  display: none;
+}
+.map canvas {
+  display: block;
+  width: 220px;
+  height: 220px;
+}
+
+/* The gallery buttons in the branching room */
+.rooms {
+  position: fixed;
+  left: 50%;
+  bottom: 120px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.rooms[hidden] {
+  display: none;
+}
+.rooms button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2b134;
+  color: #3a1404;
+  font:
+    700 14px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+
+/* A moment of darkness (or the view through the window, on the way into the studio, or the
+   home page on the computer, on the way to the website) */
+.fade {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #0b0604;
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+}
+.fade.on {
+  opacity: 1;
+}
+.fade.studio {
+  background: #0b0604 url('../img/studio-window.jpg') center / cover;
+  transition-duration: 0.85s;
+}
+.fade.site {
+  background: #24061f url('../img/desk-screen.jpg') center / cover;
+  transition-duration: 0.75s;
+}
+
+/* In the square room you drag to look around */
+body.in-square #room {
+  cursor: grab;
+}
+body.in-square #room:active {
+  cursor: grabbing;
+}
+
+/* The speaker button (made by sound.js), in the top bar like the studio's */
+body[data-page='archivist'] .sound {
+  top: 16px;
+  bottom: auto;
+  right: 196px;
+  z-index: 8;
+  background: rgba(20, 8, 4, 0.55);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 236, 220, 0.35);
+}
+@media (min-width: 761px) {
+  body[data-page='archivist'].open .sound {
+    right: 456px;
+  }
+}
+
+/* The counter: how many collections you've found, and a button for each one found */
+.found {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 4;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+  background: rgba(20, 8, 4, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 190, 0.18);
+  color: rgba(255, 240, 225, 0.85);
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.inside .found {
+  opacity: 1;
+  pointer-events: auto;
+}
+.found span {
+  white-space: nowrap;
+}
+.found nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+.found button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 240, 225, 0.45);
+  font: inherit;
+  white-space: nowrap;
+}
+.found button.on {
+  background: linear-gradient(90deg, #f6b73c, #f48fb1);
+  color: #330428;
+  cursor: pointer;
+}
+.found button.on:hover {
+  filter: brightness(1.08);
+}
+
+/* "You found …" */
+.toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 4;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 236, 220, 0.92);
+  color: #330428;
+  font-weight: 600;
+  transform: translate(-50%, -8px);
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* At the far end of the hall */
+.end {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  z-index: 3;
+  margin: 0;
+  transform: translateX(-50%);
+  color: rgba(255, 236, 220, 0.7);
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+.end.show {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  body[data-page='archivist'] .sound {
+    top: auto;
+    bottom: 78px;
+    right: 14px;
+    z-index: 4;
+  }
+  .found {
+    bottom: 12px;
+  }
+  .found #found-count {
+    display: none;
+  }
+  .open .found {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hint {
+    bottom: 128px;
+  }
+  .piece {
+    bottom: 70px;
+  }
+  .in-gallery .found {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rooms {
+    bottom: 160px;
+    width: calc(100vw - 32px);
+  }
+  .map {
+    right: 12px;
+    bottom: 64px;
+  }
+}

@@ -6,6 +6,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <!-- This page lives in experiments/: links and files below are written from the site root,
+         so "assets/..." means the main assets folder and "experiments/assets/..." this one. -->
+    <base href="../" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>A life spread across continents · Daniel Enrique Martinez</title>
     <meta
@@ -15,11 +19,11 @@
     <link rel="stylesheet" href="assets/css/main.css" />
     <script src="assets/js/fade.js"></script>
     <script src="assets/js/sound.js" defer></script>
-    <link rel="stylesheet" href="assets/css/places.css" />
-    <link rel="stylesheet" href="assets/css/guide.css" />
+    <link rel="stylesheet" href="experiments/assets/css/places.css" />
+    <link rel="stylesheet" href="experiments/assets/css/guide.css" />
     <link rel="stylesheet" href="assets/css/utilities.css" />
     <!-- EXPERIMENT: ?theme=skater|painter|atelier|engineer previews a guide's style -->
-    <script src="assets/js/theme.js"></script>
+    <script src="experiments/assets/js/theme.js"></script>
   </head>
   <body data-page="places">
     <div class="page">
@@ -65,7 +69,7 @@
 
         <!-- The map: a dotted world image with the pins laid over it (pins come from places.js) -->
         <section class="map glass" aria-label="Map of the places">
-          <img src="assets/img/places/map.svg" alt="" width="1200" height="520" />
+          <img src="experiments/assets/img/places/map.svg" alt="" width="1200" height="520" />
           <div class="pins" id="pins"></div>
         </section>
 
@@ -93,7 +97,7 @@
     <script src="assets/js/data.js"></script>
     <script src="assets/js/journal-data.js"></script>
     <script src="assets/js/library-data.js"></script>
-    <script src="assets/js/guide.js"></script>
-    <script src="assets/js/places.js"></script>
+    <script src="experiments/assets/js/guide.js"></script>
+    <script src="experiments/assets/js/places.js"></script>
   </body>
 </html>

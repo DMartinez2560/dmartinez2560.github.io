@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  The studio (PROTOTYPE, not linked from the rest of the site): a little 3D version of my home
+  office. Click an object to open the work that goes with it. The room is built in
+  assets/js/room.js with three.js (assets/js/vendor/three.min.js); the panels use the same data
+  files as the rest of the site. Everything here also works without 3D: the list of objects at
+  the bottom opens the same panels, and "Skip to the site" goes to the normal pages.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- This page lives in experiments/: links and files below are written from the site root,
+         so "assets/..." means the main assets folder and "experiments/assets/..." this one. -->
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The studio · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="Step into Daniel Enrique Martinez's studio: paintings, photography, books, music and robots."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="experiments/assets/css/room.css" />
+    <script src="assets/js/sound.js" defer></script>
+    <!-- Arriving through the window from The Archivist: show the view through the window
+         straight away (room.css), until the 3D room is ready to take over -->
+    <script>
+      if (/from=archivist/.test(location.search))
+        document.documentElement.classList.add('arriving');
+    </script>
+  </head>
+  <body data-page="room">
+    <!-- The 3D room is drawn into this canvas -->
+    <canvas
+      id="room"
+      role="img"
+      aria-label="A 3D model of Daniel's studio. Use the list of objects below to explore."
+    ></canvas>
+
+    <div class="room-top">
+      <a class="logo" href="home.html">Daniel Enrique Martinez</a>
+      <a class="skip" href="home.html">Skip to the site →</a>
+    </div>
+
+    <!-- The name of whatever the pointer is over -->
+    <div class="tag" id="tag" hidden></div>
+
+    <!-- Every object, as buttons: for keyboards, screen readers and anyone who'd rather not click in 3D -->
+    <nav class="objects" id="objects" aria-label="Things in the studio"></nav>
+    <p class="hint" id="hint">Click anything in the studio</p>
+
+    <!-- The panel that opens for an object (filled in by room.js) -->
+    <aside class="sheet" id="sheet" aria-live="polite" hidden>
+      <button class="back" id="back" type="button" aria-label="Back to the room">
+        ← Back to the room
+      </button>
+      <div id="sheet-body"></div>
+    </aside>
+
+    <!-- Shown instead when the browser can't draw 3D -->
+    <div class="no3d" id="no3d" hidden>
+      <p>Your browser can't show the 3D studio, but everything is on the site.</p>
+      <a class="btn" href="home.html">Go to the site →</a>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/photos-data.js"></script>
+    <script src="assets/js/journal-data.js"></script>
+    <script src="assets/js/library-data.js"></script>
+    <script src="experiments/assets/js/room-art.js"></script>
+    <script src="experiments/assets/js/room-sprites.js"></script>
+    <script src="experiments/assets/js/vendor/three.min.js"></script>
+    <script src="experiments/assets/js/room.js"></script>
+  </body>
+</html>

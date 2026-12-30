@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+  The Archivist (PROTOTYPE, not linked from the rest of the site): the site as my archive.
+  It opens on my first painting, The Archivist (2021); step inside and the painting becomes a
+  3D hall of shelves you walk down with a lantern, finding the collections as you go. Built in
+  experiments/assets/js/archivist.js with three.js. "Skip to the site" always goes to the
+  normal pages, and the counter at the bottom jumps to any collection you've found.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- This page lives in experiments/: links and files below are written from the site root,
+         so "assets/..." means the main assets folder and "experiments/assets/..." this one. -->
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Archivist · Daniel Enrique Martinez</title>
+    <meta
+      name="description"
+      content="Step into The Archivist, Daniel Enrique Martinez's first painting, and explore his archive."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="experiments/assets/css/room.css" />
+    <link rel="stylesheet" href="experiments/assets/css/archivist.css" />
+    <script src="assets/js/sound.js" defer></script>
+  </head>
+  <body data-page="archivist">
+    <!-- The 3D hall is drawn into this canvas -->
+    <canvas
+      id="room"
+      role="img"
+      aria-label="A long hall of bookshelves from the painting The Archivist. The collections are listed at the bottom once found, and every page is also reachable with Skip to the site."
+    ></canvas>
+
+    <!-- The opening: the painting on its own -->
+    <div class="intro" id="intro">
+      <figure>
+        <img
+          id="intro-img"
+          src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+          alt="The Archivist: a long hall of colourful bookshelves running into darkness, watercolor"
+        />
+      </figure>
+      <div class="intro-text">
+        <p class="caption">
+          <b>The Archivist</b> · watercolor, 2021 · <span class="mine">my first painting</span>
+        </p>
+        <p class="caption kept">Everything I've made since is kept inside it.</p>
+        <button class="btn" id="enter" type="button">Step inside ↓</button>
+      </div>
+    </div>
+
+    <div class="room-top">
+      <a class="logo" href="home.html">Daniel Enrique Martinez</a>
+      <a class="skip" href="home.html">Skip to the site →</a>
+    </div>
+
+    <p class="hint" id="hint" hidden>Scroll to walk</p>
+    <p class="toast" id="toast" aria-live="polite"></p>
+    <p class="end" id="end">The archive keeps growing.</p>
+    <p class="subtitle" id="subtitle">
+      The Archivist, 2021, my first painting. Everything since lives here.
+    </p>
+
+    <!-- In the painting gallery: the way back out -->
+    <button class="leave" id="leave" type="button" hidden>← Back to the hall</button>
+
+    <!-- Looking closely at one painting in the gallery -->
+    <div class="piece" id="piece" hidden>
+      <p class="piece-count" id="piece-count"></p>
+      <h2 id="piece-title">Painting</h2>
+      <p id="piece-where"></p>
+      <div class="piece-buttons">
+        <button type="button" id="piece-prev" aria-label="Previous painting">←</button>
+        <button type="button" id="piece-next" aria-label="Next painting">→</button>
+        <a class="btn" id="piece-open" href="paintings.html">See it on the paintings page</a>
+        <button type="button" id="piece-close">Step back</button>
+      </div>
+    </div>
+
+    <!-- What you've found so far; found collections can be clicked to go straight there -->
+    <div class="found">
+      <span id="found-count">0 of 6 found</span>
+      <nav id="found" aria-label="Collections in the archive"></nav>
+      <button
+        class="map-toggle"
+        id="map-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="map"
+      >
+        Map
+      </button>
+    </div>
+
+    <!-- The map: only the places you've been -->
+    <div class="map" id="map" role="img" aria-label="A map of the places you have been" hidden>
+      <canvas id="map-canvas" width="300" height="300"></canvas>
+    </div>
+
+    <!-- In the room where the galleries branch off: a button for each -->
+    <nav class="rooms" id="rooms" aria-label="Painting galleries" hidden></nav>
+
+    <!-- Covers the screen for a moment on long jumps -->
+    <div class="fade" id="fade" aria-hidden="true"></div>
+
+    <!-- The panel that opens for a niche (filled in by archivist.js) -->
+    <aside class="sheet" id="sheet" aria-live="polite" hidden>
+      <button class="back" id="back" type="button" aria-label="Back to the hall">
+        ← Back to the hall
+      </button>
+      <div id="sheet-body"></div>
+    </aside>
+
+    <!-- Shown instead when the browser can't draw 3D -->
+    <div class="no3d" id="no3d" hidden>
+      <p>Your browser can't show the 3D archive, but everything is on the site.</p>
+      <a class="btn" href="home.html">Go to the site →</a>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/photos-data.js"></script>
+    <script src="assets/js/journal-data.js"></script>
+    <script src="assets/js/library-data.js"></script>
+    <script src="experiments/assets/js/room-art.js"></script>
+    <script src="experiments/assets/js/archivist-art.js"></script>
+    <script src="experiments/assets/js/vendor/three.min.js"></script>
+    <script src="experiments/assets/js/archivist.js"></script>
+  </body>
+</html>

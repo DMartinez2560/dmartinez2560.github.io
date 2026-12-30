@@ -1,6 +1,6 @@
 /*
  * guide.js - little Dani, the 8-bit guide in the bottom-right corner (a test on the
- * Library page for now). Sprites are in assets/img/guide/: one sheet per language, each with
+ * Library page for now). Sprites are in experiments/assets/img/guide/: one sheet per language, each with
  * three frames side by side (eyes open, blinking, talking).
  *
  * - Click him and he says hello. He speaks English, Spanish or Japanese, and dresses for each

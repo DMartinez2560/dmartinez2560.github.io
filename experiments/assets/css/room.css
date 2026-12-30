@@ -1,0 +1,358 @@
+/*
+ * The studio (room.html), a PROTOTYPE: the 3D room fills the window; the name, a skip link,
+ * the list of objects and the panel float over it. Colours and fonts come from main.css.
+ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: #1a0a18;
+}
+#room {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: default;
+}
+#room.pointing {
+  cursor: pointer;
+}
+
+/* Top: the name (home) and a way out */
+.room-top {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.room-top a {
+  pointer-events: auto;
+}
+.room-top .logo {
+  margin: 0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font:
+    700 15px 'Fredoka Expanded',
+    sans-serif;
+  color: var(--ink);
+  text-decoration: none;
+}
+.room-top .skip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(30, 2, 24, 0.55);
+}
+.room-top .skip:hover {
+  background: var(--red);
+}
+
+/* The speaker button (made by sound.js) sits in the top bar here, left of "Skip to the
+   site", clear of the buttons and the panel */
+body[data-page='room'] .sound {
+  top: 16px;
+  bottom: auto;
+  right: 196px;
+  z-index: 8;
+  background: rgba(30, 2, 24, 0.55);
+  box-shadow: inset 0 0 0 1.5px rgba(243, 233, 240, 0.35);
+}
+@media (min-width: 761px) {
+  body[data-page='room'].open .sound {
+    right: 456px; /* beside the open panel */
+  }
+}
+/* on phones: just above the buttons, under the panel when it's open */
+@media (max-width: 760px) {
+  body[data-page='room'] .sound {
+    top: auto;
+    bottom: 78px;
+    right: 14px;
+    z-index: 4;
+  }
+}
+
+/* Arriving from The Archivist: the view through the window covers the page from the first
+   moment, then fades into the live room (room.js adds .arrived) */
+html.arriving body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #1a0a18 url('../img/studio-window.jpg') center / cover;
+  transition: opacity 1.6s;
+  pointer-events: none;
+}
+html.arriving.arrived body::after {
+  opacity: 0;
+}
+.room-top .back-to-archive {
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  .room-top .back-to-archive span {
+    display: none;
+  }
+}
+
+/* The label that follows the pointer */
+.tag {
+  position: fixed;
+  z-index: 6;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    600 15px 'Fredoka Expanded',
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+  box-shadow: 0 10px 24px rgba(30, 2, 24, 0.35);
+}
+.tag small {
+  margin-left: 6px;
+  font:
+    500 13px 'DM Sans',
+    sans-serif;
+  color: var(--red);
+}
+
+/* Bottom: every object as a button */
+.objects {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 5;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(30, 2, 24, 0.3);
+}
+.objects button {
+  flex: none;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font:
+    500 14px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+.objects button:hover,
+.objects button[aria-current='true'] {
+  background: var(--red);
+  color: #fff;
+}
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  z-index: 4;
+  transform: translateX(-50%);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.hint.gone {
+  opacity: 0;
+}
+
+/* The panel for an object: a sheet on the right (on phones, from the bottom) */
+.sheet {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 7;
+  width: min(420px, calc(100vw - 32px));
+  overflow-y: auto;
+  padding: 22px 24px 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px rgba(30, 2, 24, 0.4);
+  animation: slide 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet[hidden] {
+  display: none;
+}
+@keyframes slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+.back {
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ice);
+  color: var(--ink);
+  font:
+    600 14px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+}
+.sheet .kicker {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 14px;
+}
+.sheet h2 {
+  margin: 4px 0 10px;
+  font-size: 36px;
+}
+.sheet p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.sheet .btn.ghost {
+  margin: 0 8px 10px 0;
+  background: none;
+  color: var(--red);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.sheet .sub {
+  margin: 4px 0 10px;
+  font:
+    600 13px 'DM Sans',
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.thumbs a {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ice);
+}
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.thumbs a:hover img {
+  transform: scale(1.06);
+}
+.thumbs.books img {
+  object-fit: contain;
+  padding: 6px;
+}
+.places-list {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.places-list li {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--ice);
+}
+.places-list b {
+  font-family: 'Fredoka Expanded', sans-serif;
+}
+
+/* When the browser can't do 3D */
+.no3d {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  text-align: center;
+  color: #fff;
+  background: #1a0a18;
+}
+.no3d[hidden] {
+  display: none;
+}
+
+/* With a panel open, the list of objects moves out from under it */
+@media (min-width: 761px) {
+  .open .objects {
+    left: calc((100% - 452px) / 2);
+    max-width: calc(100vw - 480px);
+  }
+}
+
+@media (max-width: 760px) {
+  .open .objects {
+    display: none;
+  }
+  .sheet {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: 62vh;
+    animation-name: rise;
+  }
+  .hint {
+    bottom: 76px;
+  }
+  .room-top .logo {
+    font-size: 12px;
+    padding: 9px 13px;
+  }
+  .room-top .skip {
+    font-size: 13px;
+    padding: 9px 13px;
+    white-space: nowrap;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}
