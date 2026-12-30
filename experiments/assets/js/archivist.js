@@ -1712,6 +1712,8 @@
     card.classList.remove('more');
     $('piece-more').textContent = 'More';
     books.want = 0; // the books sink back into the chest
+    scroll.want = 0; // and the scroll rolls up
+    document.body.classList.remove('reading');
     document.body.classList.remove('open');
   };
   function choose(key) {
@@ -1723,7 +1725,9 @@
         ? enterCorridor(corridors.find((c) => c.door === p))
         : p.key === 'library'
           ? openChest()
-          : openNiche(p);
+          : p.key === 'engineering'
+            ? openScroll()
+            : openNiche(p);
     if (state === 'hall' || state === 'niche') return go();
     // from somewhere else: back to the hall first
     backToHall(go);
@@ -2079,7 +2083,7 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (state === 'piece') return backToGallery();
-      if (['niche', 'corridor', 'square', 'books'].includes(state)) return backToHall();
+      if (['niche', 'corridor', 'square', 'books', 'scroll'].includes(state)) return backToHall();
     }
     if (state === 'painting' && ['Enter', 'ArrowDown', ' '].includes(e.key)) return enter();
     if ((state === 'piece' || state === 'books') && e.key === 'ArrowRight') return step(1);
@@ -2135,6 +2139,143 @@
     }
   });
 
+  // ---- The engineering scroll ---------------------------------------------------------
+  // Opening Engineering pulls a scroll out of its niche and unrolls it in front of you; once
+  // it faces you, the real engineering page (engineering.html) is laid over the paper, so you
+  // can scroll it, click its links and go on to other pages, all inside the hall.
+  const engPlace = places.find((p) => p.key === 'engineering');
+  const scrollG = new T.Group(); // the niche's directions: x along the wall, z out into the hall
+  scrollG.position.copy(engPlace.group.position).setY(0);
+  scrollG.rotation.y = engPlace.group.rotation.y;
+  scene.add(scrollG);
+  const scroll = { t: 0, want: 0, w: 1.9, h: 1.75 }; // t: 0 rolled up in the niche, 1 open
+  const roll = new T.Group(); // the whole scroll: moves out of the niche, then unrolls
+  scrollG.add(roll);
+  const paper = new T.Mesh(
+    new T.PlaneGeometry(1, 1),
+    new T.MeshStandardMaterial({ color: '#f3ede2', emissive: '#f3ede2', emissiveIntensity: 0.35 }),
+  );
+  roll.add(paper);
+  const roller = () => {
+    const r = new T.Group();
+    const rod = new T.Mesh(
+      new T.CylinderGeometry(0.05, 0.05, 1, 16).rotateZ(Math.PI / 2),
+      new T.MeshStandardMaterial({ color: '#6b3a1f', roughness: 0.6 }),
+    );
+    r.add(rod);
+    for (const side of [-1, 1]) {
+      const cap = new T.Mesh(
+        new T.SphereGeometry(0.07, 12, 8),
+        new T.MeshStandardMaterial({ color: '#d9b45a', metalness: 0.5, roughness: 0.4 }),
+      );
+      cap.userData.side = side;
+      r.add(cap);
+    }
+    r.userData.rod = rod;
+    roll.add(r);
+    return r;
+  };
+  const rollTop = roller();
+  const rollBottom = roller();
+  for (const m of [paper, rollTop.userData.rod]) {
+    m.userData.place = 'engineering'; // clicking the rolled-up scroll opens it too
+    targets.push(m);
+  }
+  // Lays the scroll out for how open it is (t) and how wide it is on this screen
+  const shapeScroll = () => {
+    const o = ease(Math.min(1, Math.max(0, scroll.t)));
+    const out = Math.min(1, o / 0.4); // first it comes out of the niche...
+    const open = Math.max(0, (o - 0.4) / 0.6); // ...then it unrolls
+    const y = lerp(NICHE.y - 0.32, 1.55, out);
+    roll.position.set(0, y, lerp(-0.2, 0.9, out));
+    roll.scale.setScalar(lerp(0.62, 1, out));
+    const h = Math.max(0.001, scroll.h * open);
+    paper.scale.set(scroll.w, h, 1);
+    rollTop.position.y = h / 2 + 0.05;
+    rollBottom.position.y = -h / 2 - 0.05;
+    for (const r of [rollTop, rollBottom]) {
+      r.userData.rod.scale.x = scroll.w + 0.1;
+      for (const c of r.children)
+        if (c.userData.side) c.position.x = (c.userData.side * (scroll.w + 0.16)) / 2;
+    }
+    roll.updateMatrixWorld(true);
+  };
+  requestAnimationFrame(shapeScroll); // (once everything below is set up)
+  // where you stand to read it (it fills most of the screen)
+  const scrollPose = () => {
+    const phone = innerWidth <= 760;
+    const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(scrollG.matrixWorld);
+    return { pos: at(0, 1.55, phone ? 2.85 : 2.75), look: at(0, 1.55, 0.9) };
+  };
+  const reader = $('reader');
+  let readerFrame = null;
+  function openScroll() {
+    closePanels();
+    current = null;
+    hallZ = hallGoal = clampHall(engPlace.z + 0.3);
+    facing = facingGoal = 0;
+    const phone = innerWidth <= 760;
+    scroll.w = phone ? 1.3 : 1.9;
+    scroll.want = 1;
+    leave.hidden = false;
+    document.body.classList.add('reading');
+    goTo(
+      scrollPose(),
+      () => {
+        state = 'scroll';
+        if (!readerFrame) {
+          // the page itself, made once and kept, so it remembers where you'd scrolled to
+          readerFrame = document.createElement('iframe');
+          readerFrame.title = 'Engineering';
+          readerFrame.src = 'engineering.html';
+          readerFrame.addEventListener('load', () => {
+            // inside the scroll the page doesn't need its own speaker button
+            try {
+              const st = readerFrame.contentDocument.createElement('style');
+              st.textContent = '.sound{display:none!important}';
+              readerFrame.contentDocument.head.appendChild(st);
+            } catch (e) {} // (not allowed when the page is opened straight from the folder)
+          });
+          reader.appendChild(readerFrame);
+        }
+      },
+      1.6,
+    );
+  }
+  // Keeps the page laid exactly over the paper (the paper faces you square on, so a flat
+  // rectangle fits). The page is drawn 1000 px wide on a computer (390 on a phone) and
+  // shrunk to fit.
+  const corner = new T.Vector3();
+  const placeReader = () => {
+    const show = state === 'scroll' && scroll.t > 0.97;
+    reader.classList.toggle('on', show);
+    if (!show) return;
+    const pt = (x, y) => {
+      corner.set(x, y, 0).applyMatrix4(paper.matrixWorld).project(camera);
+      return [((corner.x + 1) / 2) * innerWidth, ((1 - corner.y) / 2) * innerHeight];
+    };
+    const [x0, y0] = pt(-0.5, 0.5);
+    const [x1, y1] = pt(0.5, -0.5);
+    const left = Math.min(x0, x1);
+    const top = Math.min(y0, y1);
+    const w = Math.abs(x1 - x0);
+    const h = Math.abs(y1 - y0);
+    Object.assign(reader.style, {
+      left: `${left}px`,
+      top: `${top}px`,
+      width: `${w}px`,
+      height: `${h}px`,
+    });
+    if (readerFrame) {
+      const k = Math.min(1, w / (innerWidth <= 760 ? 390 : 1000)); // drawn as on a phone
+      Object.assign(readerFrame.style, {
+        width: `${w / k}px`,
+        height: `${h / k}px`,
+        transform: `scale(${k})`,
+      });
+    }
+  };
+
   // ---- On phones ------------------------------------------------------------------------
   // A button for what's in front of you (so you don't have to hit small things), a button to
   // turn around, and a card the first time that shows how to move. Not used with a mouse.
@@ -2153,7 +2294,9 @@
             : `Enter ${p.name}`
           : p.key === 'library'
             ? 'Open the book chest'
-            : `Open ${p.name}`,
+            : p.key === 'engineering'
+              ? 'Read the engineering scroll'
+              : `Open ${p.name}`,
         () => choose(p.key),
       ),
     ),
@@ -2527,6 +2670,11 @@
       lanternWant = state === 'piece' ? SETTINGS.lanternUpClose : SETTINGS.lantern;
       lanternPower += (lanternWant - lanternPower) * Math.min(1, dt * 3);
     }
+    // the scroll comes out and unrolls (or rolls back up)
+    if (Math.abs(scroll.want - scroll.t) > 0.001) {
+      scroll.t += (scroll.want - scroll.t) * Math.min(1, dt * (scroll.want ? 2.2 : 3));
+      shapeScroll();
+    }
     // the chest: the lid lifts, the books rise and the ring turns
     books.open += (books.want - books.open) * Math.min(1, dt * 2.5);
     if (books.open > 0.002 || books.want) {
@@ -2545,7 +2693,9 @@
 
     // the lantern goes where the pointer points (or ahead, before you've moved it)
     if (state !== 'painting') {
-      if (state === 'books' || books.want) {
+      if (state === 'scroll' || scroll.want) {
+        lanternGoal.copy(scrollPose().pos).add(new T.Vector3(0, 0.7, 0));
+      } else if (state === 'books' || books.want) {
         // over your shoulder, lighting the books
         lanternGoal.copy(ringCenter).addScaledVector(libPlace.out, 1.1).setY(2.1);
       } else if (current && current.out) {
@@ -2604,6 +2754,7 @@
     }
 
     renderer.render(scene, camera);
+    placeReader();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

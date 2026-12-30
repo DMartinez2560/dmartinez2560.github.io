@@ -174,6 +174,36 @@ body {
   font-size: 14px;
 }
 
+/* The engineering page on the scroll: placed over the paper by archivist.js */
+.reader {
+  position: fixed;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #edf2f6;
+  box-shadow: 0 0 0 1px rgba(90, 46, 20, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.reader.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.reader iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}
+/* while reading: just the page and the way back */
+.reading .found,
+.reading .pad,
+.reading .go,
+.reading .hint,
+.reading .map {
+  display: none !important;
+}
+
 /* A book's note (in the card, under the details) */
 .piece .piece-note {
   max-height: 32vh;
