@@ -450,6 +450,9 @@ body[data-page='wander'] .to-q {
   max-width: 1200px;
   width: 100%;
   max-height: 92vh;
+  /* on phones, the height you can actually see (vh counts the space behind the browser's
+     address bar, which pushed the top buttons off the screen) */
+  max-height: 92dvh;
   overflow: auto;
   display: flex;
   flex-wrap: wrap;
@@ -548,6 +551,7 @@ body[data-page='wander'] .to-q {
   grid-template-columns: 1fr auto 1fr;
   /* The painting's row always fills the screen except for one line of the card below */
   grid-template-rows: calc(92vh - var(--peek)) auto;
+  grid-template-rows: calc(92dvh - var(--peek)) auto;
   --peek: 112px;
   gap: 16px 14px;
 }
@@ -579,6 +583,7 @@ body[data-page='wander'] .to-q {
      limits it works to */
   max-width: calc(96vw - 190px);
   max-height: calc(92vh - var(--peek) - 20px);
+  max-height: calc(92dvh - var(--peek) - 20px);
   border-radius: 9px;
 }
 .pnav {
@@ -667,6 +672,7 @@ body[data-page='wander'] .to-q {
     grid-template-columns: 1fr;
     /* buttons, then the painting (filling the screen down to one line of the card) */
     grid-template-rows: 48px calc(92vh - var(--peek) - 80px) auto;
+    grid-template-rows: 48px calc(92dvh - var(--peek) - 80px) auto;
   }
   .ppop > .pnav {
     grid-column: 1;
@@ -685,6 +691,7 @@ body[data-page='wander'] .to-q {
   .pframe img {
     max-width: 100%;
     max-height: calc(92vh - var(--peek) - 100px);
+    max-height: calc(92dvh - var(--peek) - 100px);
   }
 }
 /* Photos in two columns (Lightbox.photos): painting story cards and journal entries */
