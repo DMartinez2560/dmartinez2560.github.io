@@ -850,7 +850,9 @@ body[data-page='wander'] .to-q {
     padding: 8px;
   }
   .lbox {
-    max-height: 94vh;
+    /* all of the space .lb leaves free (94vh was taller than the screen on phones, because
+       vh counts the space behind the browser's address bar, so the top went off screen) */
+    max-height: 100%;
     padding-bottom: 72px; /* room for the buttons at the bottom */
   }
   .lctl {
