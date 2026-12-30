@@ -667,6 +667,14 @@ body[data-page='wander'] .to-q {
   border-top-color: rgba(255, 255, 255, 0.12);
 }
 @media (max-width: 860px) {
+  /* Phones: the pop-out never taller than the space the browser leaves free (100% of .lb),
+     and if it ever is, it grows downwards so the buttons at its top stay on screen */
+  .lb {
+    align-items: safe center;
+  }
+  .lbox {
+    max-height: 100%;
+  }
   /* Phones: one column; the buttons in a row at the top, still following as you scroll */
   .ppop {
     grid-template-columns: 1fr;
