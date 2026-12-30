@@ -75,7 +75,7 @@
         <button type="button" id="piece-next" aria-label="Next">→</button>
         <!-- on phones the card starts small; this opens the rest -->
         <button type="button" class="piece-more" id="piece-more" aria-expanded="false">More</button>
-        <a class="btn" id="piece-open" href="paintings.html">See it on the paintings page</a>
+        <button type="button" class="btn" id="piece-beyond" hidden>Beyond the canvas</button>
         <button type="button" id="piece-close">Step back</button>
       </div>
     </div>
@@ -89,7 +89,6 @@
         <button type="button" id="detail-prev" aria-label="Previous">←</button>
         <button type="button" id="detail-next" aria-label="Next">→</button>
         <button type="button" id="detail-more" hidden>Read more</button>
-        <button type="button" id="detail-close">Back to the hall</button>
       </div>
       <!-- (the buttons come first, so long notes can't push them out of sight) -->
       <div class="detail-body" id="detail-body"></div>
@@ -171,9 +170,6 @@
 
     <!-- The panel that opens for a niche (filled in by archivist.js) -->
     <aside class="sheet" id="sheet" aria-live="polite" hidden>
-      <button class="back" id="back" type="button" aria-label="Back to the hall">
-        ← Back to the hall
-      </button>
       <div id="sheet-body"></div>
     </aside>
 
@@ -187,6 +183,8 @@
     <script src="assets/js/photos-data.js"></script>
     <script src="assets/js/journal-data.js"></script>
     <script src="assets/js/library-data.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/app.js"></script>
     <script src="experiments/assets/js/room-art.js"></script>
     <script src="experiments/assets/js/archivist-art.js"></script>
     <script src="experiments/assets/js/vendor/three.min.js"></script>

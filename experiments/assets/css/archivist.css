@@ -99,11 +99,13 @@ body {
   opacity: 1;
 }
 
-/* Back out of the painting gallery */
+/* The way back to the hall, the same everywhere: top left on phones, top centre on computers
+   (easier to reach on a wide screen) */
 .leave {
   position: fixed;
   top: 16px;
-  left: 16px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 5;
   padding: 9px 16px;
   border: 0;
@@ -117,6 +119,10 @@ body {
 }
 .leave[hidden] {
   display: none;
+}
+.touch .leave {
+  left: 16px;
+  transform: none;
 }
 
 /* The card for the painting you're looking at */
@@ -891,7 +897,7 @@ body:not(.touch) .pad #turn:hover {
     text-overflow: ellipsis;
   }
   .touch .piece:not(.more) #piece-where,
-  .touch .piece:not(.more) #piece-open {
+  .touch #piece-beyond {
     display: none;
   }
   .touch .piece-buttons {
@@ -903,8 +909,7 @@ body:not(.touch) .pad #turn:hover {
   /* while looking at something up close: nothing else on screen but the way back */
   .touch.up-close .found,
   .touch.up-close .go,
-  .touch.up-close .sound,
-  .touch.up-close .leave {
+  .touch.up-close .sound {
     display: none;
   }
   .touch.bare .piece,

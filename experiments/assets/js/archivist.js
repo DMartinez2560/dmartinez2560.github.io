@@ -2171,7 +2171,8 @@
     sheetBody.innerHTML = PANELS[p.key]();
     sheet.hidden = false;
     document.body.classList.add('open');
-    $('back').focus({ preventScroll: true });
+    leave.hidden = false;
+    leave.focus({ preventScroll: true });
   }
   // Into a corridor: from the hall, turn to face the doorway first; from another corridor or
   // the branching room, walk straight in
@@ -2258,10 +2259,7 @@
     $('piece-where').textContent = [...where, when(k.date, true)].filter(Boolean).join(' · ');
     const list = k.holder.pieces;
     $('piece-count').textContent = `${list.indexOf(k) + 1} of ${list.length}`;
-    $('piece-open').href = k.photo ? 'photography.html' : `paintings.html#p=${k.id}`;
-    $('piece-open').textContent = k.photo
-      ? 'See it on the photography page'
-      : 'See it on the paintings page';
+    $('piece-beyond').hidden = !!k.photo; // paintings only
   }
   const step = (n) => {
     if (state === 'books' || state === 'journal') return detailStep(n);
@@ -2275,6 +2273,7 @@
     hallZ = hallGoal = clampHall(libPlace.z + 0.2);
     facing = facingGoal = 0;
     lidWant = 1;
+    leave.hidden = false;
     document.body.classList.add('reading');
     goTo(
       chestPose(),
@@ -2300,6 +2299,7 @@
     hallZ = hallGoal = clampHall(jPlace.z + 0.3);
     facing = facingGoal = 0;
     journal.want = 1;
+    leave.hidden = false;
     document.body.classList.add('reading');
     buildSpread(1).then(showSpread);
     goTo(
@@ -2393,7 +2393,6 @@
   const detailStep = (n) => (state === 'journal' ? turnPage(n) : libStep(n));
   $('detail-prev').addEventListener('click', () => detailStep(-1));
   $('detail-next').addEventListener('click', () => detailStep(1));
-  $('detail-close').addEventListener('click', () => backToHall());
 
   const backToGallery = () => {
     card.hidden = true;
@@ -2495,7 +2494,6 @@
     backToHall();
   });
 
-  $('back').addEventListener('click', () => backToHall());
   leave.addEventListener('click', () => backToHall());
   $('piece-close').addEventListener('click', backToGallery);
   $('piece-prev').addEventListener('click', () => step(-1));
@@ -2595,6 +2593,7 @@
   canvas.addEventListener('touchend', touchEnd);
   canvas.addEventListener('touchcancel', touchEnd);
   addEventListener('keydown', (e) => {
+    if (document.querySelector('.lb:not([hidden])')) return; // the pop-out has its own keys
     if (!jentry.hidden) {
       if (e.key === 'Escape') closeEntry();
       if (e.key === 'ArrowRight') openEntry(popAt + 1);
@@ -2952,6 +2951,15 @@
     try {
       localStorage.setItem('archivist-howto', '1');
     } catch (e) {}
+  });
+  // "Beyond the canvas" (on a computer): the same pop-out as the Paintings page, with the
+  // details, journal posts and behind-the-scenes photos (app.js). Its arrows step through
+  // the paintings in this gallery.
+  $('piece-beyond').addEventListener('click', () => {
+    const list = current.holder.pieces
+      .map((x) => (window.PAINTINGS || []).find((p) => p.id === x.id))
+      .filter(Boolean);
+    if (window.openPainting) openPainting(current.id, list);
   });
   $('piece-more').addEventListener('click', () => {
     const more = card.classList.toggle('more');

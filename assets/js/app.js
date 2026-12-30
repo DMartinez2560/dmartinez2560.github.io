@@ -134,6 +134,16 @@
     return openId;
   };
 
+  // Other pages (the 3D archive) open the same pop-out with openPainting(id, list): the arrows
+  // step through `list`, all paintings if left out.
+  let shownList = P;
+  let openShared;
+  window.openPainting = (id, list = P) => {
+    shownList = list;
+    openShared = openShared || popOut(document.createElement('div'), () => shownList);
+    openShared(id);
+  };
+
   /* ---------- Home (home.html): newest paintings, as many as fit in one row ---------- */
   if (page === 'home') {
     const recent = P.filter((p) => p.image).slice(0, 8);
