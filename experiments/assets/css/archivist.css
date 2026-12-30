@@ -210,11 +210,12 @@ body {
   display: none;
 }
 
-/* At the computer: the way to the real site, big and easy to hit */
+/* At the computer, on a phone: the way to the real site, big and easy to hit (on a computer
+   the site is easy enough to browse on the monitor) */
 .full-site {
   display: none;
 }
-.at-computer .full-site {
+.touch.at-computer .full-site {
   position: fixed;
   left: 50%;
   bottom: 22px;
@@ -232,10 +233,10 @@ body {
   transform: translateX(-50%);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
-.at-computer .full-site:hover {
+.touch.at-computer .full-site:hover {
   filter: brightness(1.1);
 }
-.at-computer .room-top .skip {
+.touch.at-computer .room-top .skip {
   display: none; /* (the big button does its job here) */
 }
 
@@ -283,11 +284,14 @@ body {
 .detail .text:empty {
   display: none;
 }
-/* the journal: the two pages side by side */
-.detail.two .detail-body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+/* the journal's: just where you are and the buttons */
+.detail.slim {
+  width: auto;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+}
+.detail.slim .detail-buttons {
+  margin-top: 6px;
 }
 .detail-buttons {
   display: flex;
@@ -323,12 +327,6 @@ body {
   }
   .detail h2 {
     font-size: 16px;
-  }
-  .detail.two .detail-body {
-    gap: 10px;
-  }
-  .detail.two .text {
-    display: none;
   }
 }
 
@@ -630,15 +628,19 @@ body[data-page='archivist'] .sound {
 .hold button:active {
   background: rgba(215, 38, 30, 0.75);
 }
-/* Turning around, and how to move */
-.touch.inside .pad {
+/* Turning around (and, on phones, how to move): bottom left */
+.inside .pad {
   position: fixed;
-  left: 14px;
-  bottom: 74px;
+  left: 16px;
+  bottom: 18px;
   z-index: 5;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.touch.inside .pad {
+  left: 14px;
+  bottom: 74px;
 }
 .pad button {
   width: 50px;
@@ -653,12 +655,16 @@ body[data-page='archivist'] .sound {
     sans-serif;
 }
 .pad .help {
+  display: none;
+}
+.touch .pad .help {
+  display: block;
   width: 34px;
   height: 34px;
   font-size: 16px;
 }
-.touch.open .pad,
-.touch.up-close .pad,
+.open .pad,
+.up-close .pad,
 .touch.open .hold,
 .touch.up-close .hold {
   display: none;

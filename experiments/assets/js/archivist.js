@@ -616,7 +616,7 @@
     monitor.position.set(0, 1.22, -0.17);
     g.add(monitor);
     box(0.88, 0.56, 0.04, '#151515', 0, 0, 0, monitor);
-    // the keyboard: click it at the computer to go to the full site
+    // the keyboard: on a phone, tap it at the computer to go to the full site
     const keys = box(0.45, 0.02, 0.15, '#d8d2c8', 0, 0.795, 0.12, g);
     keys.userData.keyboard = true;
     targets.push(keys);
@@ -1079,12 +1079,14 @@
   };
 
   // ---- The journal ------------------------------------------------------------------------
-  // Opening the Journal takes a book off its shelf; it comes to you and opens. Each page holds
-  // one journal entry's picture (newest first), and the box below tells you about the two you
-  // can see. Scroll, swipe, the arrows or a click on a page turn the pages.
+  // Opening the Journal takes a book off its shelf; it comes to you and opens. Each spread is
+  // one entry, newest first: its picture on the left page, its words on the right. Only the
+  // Journal page's entries (window.JOURNAL_TYPES: sketchbooks and notebooks), not Chronicles.
+  // Scroll, swipe, the arrows or a click on a page turn the pages.
   const jPlace = places.find((p) => p.key === 'journal');
+  const journalTypes = window.JOURNAL_TYPES || ['Sketchbook', 'Notebooks and ideas'];
   const entries = [...(window.JOURNAL || [])]
-    .filter((e) => e.images && e.images.length)
+    .filter((e) => journalTypes.includes(e.type) && e.images && e.images.length)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
   const JB = { w: 0.42, h: 0.56 }; // one page, in metres
   const jg = new T.Group(); // the niche's directions: x along the wall, z out into the hall
@@ -1130,38 +1132,96 @@
   jbook.add(jhit);
   targets.push(jhit);
   const journal = { t: 0, want: 0, spread: 0, flip: null, swipe: 0 };
-  // One page: the entry's first picture on paper, with its date (made once, then kept)
+  // Page i: entry i ÷ 2, its picture (even pages) or its words (odd pages), drawn on paper
+  // (made once, then kept)
   const pageTex = new Map();
+  const PAGE = { w: 768, h: 1024, pad: 60 }; // the page's picture size, in pixels
+  const wrap = (x, text, maxW) => {
+    const lines = [];
+    let line = '';
+    for (const word of String(text).split(/\s+/)) {
+      const next = line ? `${line} ${word}` : word;
+      if (x.measureText(next).width > maxW && line) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
   const texFor = (i) => {
-    if (i < 0 || i >= entries.length) return null;
+    if (i < 0 || i >= entries.length * 2) return null;
     if (pageTex.has(i)) return pageTex.get(i);
-    const e = entries[i];
+    const e = entries[Math.floor(i / 2)];
     const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 683;
+    c.width = PAGE.w;
+    c.height = PAGE.h;
     const x = c.getContext('2d');
-    x.fillStyle = '#f6efe2';
-    x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = '#7a3a5a';
-    x.font = '400 22px "DM Sans", sans-serif';
-    x.fillText(when(e.date, true), 40, 640);
     const t = new T.CanvasTexture(c);
     t.colorSpace = T.SRGBColorSpace;
-    if (fromFolder) {
-      x.fillStyle = '#330428';
-      x.font = '700 30px "DM Sans", sans-serif';
-      x.fillText((e.title || e.type || '').slice(0, 28), 40, 80);
+    const P = PAGE.pad;
+    const paper = () => {
+      x.fillStyle = '#f6efe2';
+      x.fillRect(0, 0, PAGE.w, PAGE.h);
+    };
+    paper();
+    if (i % 2 === 0) {
+      // the picture, fitted inside the margins
+      if (!fromFolder) {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min((PAGE.w - 2 * P) / img.width, (PAGE.h - 2 * P) / img.height);
+          const w = img.width * k;
+          const h = img.height * k;
+          x.drawImage(img, (PAGE.w - w) / 2, (PAGE.h - h) / 2, w, h);
+          t.needsUpdate = true;
+        };
+        img.src = `assets/img/journal/${e.images[0]}`;
+      }
     } else {
-      const img = new Image();
-      img.onload = () => {
-        // fitted inside the margins
-        const k = Math.min(432 / img.width, 540 / img.height);
-        const w = img.width * k;
-        const h = img.height * k;
-        x.drawImage(img, (c.width - w) / 2, 40 + (540 - h) / 2, w, h);
+      // the words: when and where, the title, then the caption
+      const draw = () => {
+        paper();
+        let y = P + 20;
+        x.fillStyle = '#2a4fd6';
+        x.font = '600 30px "DM Sans", sans-serif';
+        for (const l of wrap(
+          x,
+          [when(e.date, true), e.type].join(' · ').toUpperCase(),
+          PAGE.w - 2 * P,
+        )) {
+          x.fillText(l, P, y);
+          y += 40;
+        }
+        if (e.location) {
+          x.fillStyle = '#7a3a5a';
+          x.font = '400 30px "DM Sans", sans-serif';
+          x.fillText(e.location, P, y);
+          y += 40;
+        }
+        y += 30;
+        x.fillStyle = '#330428';
+        x.font = '700 52px "Fredoka Expanded", "DM Sans", sans-serif';
+        for (const l of wrap(x, e.title || e.type, PAGE.w - 2 * P).slice(0, 4)) {
+          x.fillText(l, P, y);
+          y += 64;
+        }
+        const words = e.caption && e.caption !== e.title ? e.caption : '';
+        if (words) {
+          y += 24;
+          x.fillStyle = '#4a2a3e';
+          x.font = '400 36px "DM Sans", sans-serif';
+          const lines = wrap(x, words, PAGE.w - 2 * P);
+          const room = Math.floor((PAGE.h - P - y) / 50);
+          for (const [k, l] of lines.slice(0, room).entries()) {
+            x.fillText(k === room - 1 && lines.length > room ? `${l}…` : l, P, y);
+            y += 50;
+          }
+        }
         t.needsUpdate = true;
       };
-      img.src = `assets/img/journal/${e.images[0]}`;
+      draw();
+      document.fonts.ready.then(draw); // again once the site's fonts have loaded
     }
     pageTex.set(i, t);
     return t;
@@ -1169,7 +1229,7 @@
   const blank = null; // (a page with nothing on it)
   const showPage = (mesh, i) => {
     mesh.material.map = texFor(i) || blank;
-    mesh.material.color.set(i < 0 || i >= entries.length ? '#f6efe2' : '#ffffff');
+    mesh.material.color.set(i < 0 || i >= entries.length * 2 ? '#f6efe2' : '#ffffff');
     mesh.material.needsUpdate = true;
   };
   const showSpread = () => {
@@ -1183,7 +1243,7 @@
         pageTex.delete(i);
       }
   };
-  const lastSpread = () => Math.ceil(entries.length / 2) - 1;
+  const lastSpread = () => entries.length - 1; // one entry per spread
   // Turns one page forward (n = 1) or back (n = −1)
   const turnPage = (n) => {
     if (journal.flip) return;
@@ -1211,7 +1271,7 @@
     const open = Math.max(0, (o - 0.45) / 0.55);
     const phone = innerWidth <= 760;
     jbook.position.set(lerp(0, 0, out), lerp(NICHE.y - 0.12, 1.55, out), lerp(-0.2, 1.2, out));
-    jbook.scale.setScalar(lerp(0.55, phone ? 1 : 1.15, out));
+    jbook.scale.setScalar(lerp(0.55, phone ? 1.17 : 1.5, out));
     jbook.rotation.x = lerp(0, -0.12, out); // tipped back a little, like holding it
     leftHalf.rotation.y = lerp(Math.PI, 0, open);
     jbook.updateMatrixWorld(true);
@@ -1220,8 +1280,8 @@
     const phone = innerWidth <= 760;
     const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(jg.matrixWorld);
     return phone
-      ? { pos: at(0, 1.6, 3.1), look: at(0, 1.22, 1.2) }
-      : { pos: at(0, 1.62, 2.55), look: at(0, 1.38, 1.2) };
+      ? { pos: at(0, 1.6, 3.1), look: at(0, 1.3, 1.2) }
+      : { pos: at(0, 1.6, 2.6), look: at(0, 1.42, 1.2) };
   };
 
   // ---- Corridors -----------------------------------------------------------------------
@@ -1999,7 +2059,7 @@
   const hints = {
     hall: touch
       ? 'Swipe up to walk · drag sideways to look'
-      : 'Scroll to walk · move your light over the shelves',
+      : 'Scroll to walk · ↻ turns you around · move your light over the shelves',
     gallery: touch ? 'Swipe to walk · tap a painting' : 'Scroll to walk · click a painting',
     photos: touch ? 'Swipe to walk · tap a photograph' : 'Scroll to walk · click a photograph',
     rooms: 'Choose a room',
@@ -2212,22 +2272,13 @@
     $('detail-prev').disabled = lib.at === 0;
     $('detail-next').disabled = lib.at === shelf.length - 1;
   }
-  // ...or the two journal pages you can see
+  // ...or, for the journal, just where you are and the buttons (the words are on the page)
   function showJournalDetail() {
     const s = journal.spread;
     detail.hidden = false;
-    detail.className = 'detail two';
-    $('detail-count').textContent =
-      `Pages ${2 * s + 1}–${Math.min(entries.length, 2 * s + 2)} of ${entries.length}`;
-    $('detail-body').innerHTML = [entries[2 * s], entries[2 * s + 1]]
-      .filter(Boolean)
-      .map(
-        (e) =>
-          `<div><p class="meta">${esc([when(e.date, true), e.type, e.location].filter(Boolean).join(' · '))}</p><h2>${esc(
-            e.title || e.type,
-          )}</h2><p class="text">${esc(e.caption && e.caption !== e.title ? e.caption : '')}</p></div>`,
-      )
-      .join('');
+    detail.className = 'detail slim';
+    $('detail-count').textContent = `${s + 1} of ${entries.length}`;
+    $('detail-body').innerHTML = '';
     $('detail-open').href = 'journal.html';
     $('detail-open').textContent = 'Open the journal';
     $('detail-prev').disabled = s === 0;
@@ -2344,22 +2395,20 @@
   $('piece-prev').addEventListener('click', () => step(-1));
   $('piece-next').addEventListener('click', () => step(1));
 
-  // Walking: the wheel, a swipe or the keys move you along the hall or a corridor, and turn
-  // you to face the way you're walking
+  // Walking: the wheel, a swipe or the keys move you forward or back the way you're facing
+  // (↻ turns you round)
   let turnedOnce = false;
   const walk = (d) => {
-    const way = touch && facingGoal > 1.5 ? -1 : 1; // on a phone: the way you're facing
-    if (state === 'hall' && touch) hallGoal = clampHall(hallGoal - d * way);
-    else if (state === 'hall') {
-      hallGoal = clampHall(hallGoal - d);
-      facingGoal = d < 0 ? Math.PI : 0;
-      if (d < 0 && !turnedOnce && hallGoal > START_Z - 3) {
+    const way = facingGoal > 1.5 ? -1 : 1;
+    if (state === 'hall') {
+      hallGoal = clampHall(hallGoal - d * way);
+      // backing up to the start: there's something behind you
+      if (d < 0 && way > 0 && !turnedOnce && hallGoal >= BACK_Z - 0.05) {
         turnedOnce = true;
-        say('Behind you: a computer with the whole website on it', 3500);
+        say('Turn around (↻): there’s a computer behind you', 3500);
       }
     } else if (state === 'corridor') {
       alongGoal += d * 0.5 * way; // slower in the galleries
-      if (!touch) facingGoal = d < 0 ? Math.PI : 0;
       if (alongGoal < 0.5) return exitCorridor();
       alongGoal = Math.min(maxAlong(cur), alongGoal);
       if (cur.square && alongGoal > cur.length - 0.3) return enterSquare();
@@ -2414,7 +2463,12 @@
         touchAt.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
       }
       if (state === 'books' || state === 'journal')
-        walk((touchAt.axis === 'x' ? touchAt.x - t.clientX : touchAt.y - t.clientY) * 0.012);
+        // (the library: swipe right and the book goes right, onto the stacks you've seen)
+        walk(
+          (touchAt.axis === 'x'
+            ? (state === 'books' ? -1 : 1) * (touchAt.x - t.clientX)
+            : touchAt.y - t.clientY) * 0.008, // about one book (or page) per swipe
+        );
       else if (touchAt.axis === 'y') walk((touchAt.y - t.clientY) * 0.03);
       else touchLook = Math.max(-1, Math.min(1, (touchAt.x0 - t.clientX) * 0.004)); // drag right, look right
       touchAt.x = t.clientX;
@@ -2477,7 +2531,7 @@
       return document.body.classList.toggle('bare');
     if (u.place && state === 'hall') choose(u.place);
     else if (u.desk && state === 'hall') openDesk();
-    else if (u.keyboard && state === 'computer') location.href = fullSite.href;
+    else if (u.keyboard && touch && state === 'computer') location.href = fullSite.href;
     else if (u.turn && state === 'journal') turnPage(u.turn);
     else if (u.corridor && state === 'corridor') enterCorridor(u.corridor);
     else if (u.piece && ['corridor', 'piece', 'square'].includes(state)) openPiece(u.piece);
@@ -3063,7 +3117,7 @@
       // walking eases toward where you're heading
       hallZ += (hallGoal - hallZ) * Math.min(1, dt * 4);
       along += (alongGoal - along) * Math.min(1, dt * 4);
-      facing += (facingGoal - facing) * Math.min(1, dt * (touch ? 2 : 3.5)); // gentler on a phone
+      facing += (facingGoal - facing) * Math.min(1, dt * 2.2);
       if (state === 'hall') hallPose(view);
       if (state === 'corridor') corridorPose(cur, along, view);
       if (state === 'square') {
