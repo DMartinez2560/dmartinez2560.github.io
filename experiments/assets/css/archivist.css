@@ -246,9 +246,10 @@ body {
   left: 50%;
   bottom: 18px;
   z-index: 5;
+  display: flex;
+  flex-direction: column;
   width: min(620px, calc(100vw - 24px));
   max-height: 38vh;
-  overflow-y: auto;
   padding: 14px 18px;
   border: 2px solid #2a4fd6;
   border-radius: 18px;
@@ -287,18 +288,27 @@ body {
 /* the journal's: just where you are and the buttons */
 .detail.slim {
   width: auto;
-  max-width: calc(100vw - 24px);
+  max-width: min(720px, calc(100vw - 24px));
   padding: 10px 14px;
+}
+.detail.slim .detail-count {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .detail.slim .detail-buttons {
   margin-top: 6px;
+}
+.detail-body {
+  min-height: 0;
+  overflow-y: auto; /* the text scrolls; the buttons above it stay put */
 }
 .detail-buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin: 10px 0 6px;
 }
 .detail-buttons button {
   padding: 8px 14px;
@@ -327,6 +337,123 @@ body {
   }
   .detail h2 {
     font-size: 16px;
+  }
+}
+
+/* A journal entry, popped out: its picture large on the left, the words on the right (on a
+   phone: the picture on top, the words under it) */
+.jentry {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(11, 6, 4, 0.82);
+}
+.jentry[hidden] {
+  display: none;
+}
+.jentry-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  width: min(1180px, 100%);
+  height: min(84vh, 820px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff8f2;
+  color: #330428;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
+}
+.jentry-img {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 18px;
+  background: #1a0f0a;
+}
+.jentry-img img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+}
+.jentry-text {
+  overflow-y: auto;
+  padding: 34px 30px 28px;
+}
+/* (the site's own .meta has a border; not here) */
+.jentry-text .meta,
+.detail .meta {
+  display: block;
+  padding-top: 0;
+  border-top: 0;
+}
+.jentry-text article + article {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(51, 4, 40, 0.15);
+}
+.jentry-text .meta {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #2a4fd6;
+}
+.jentry-text h2 {
+  margin: 8px 0 10px;
+  font-size: 24px;
+}
+.jentry-text .words {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.jentry-text .words:empty {
+  display: none;
+}
+.jentry-text .btn {
+  font-size: 14px;
+  padding: 9px 16px;
+}
+.jentry-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 248, 242, 0.92);
+  color: #330428;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .jentry {
+    padding: 0;
+  }
+  .jentry-box {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+  .jentry-img {
+    max-height: 42vh;
+    padding: 12px;
+  }
+  .jentry-img img {
+    max-height: calc(42vh - 24px);
+  }
+  .jentry-text {
+    padding: 22px 20px 30px;
   }
 }
 
@@ -628,11 +755,13 @@ body[data-page='archivist'] .sound {
 .hold button:active {
   background: rgba(215, 38, 30, 0.75);
 }
-/* Turning around (and, on phones, how to move): bottom left */
+/* Turning around (and, on phones, how to move): on a computer, a pill just above the bar at
+   the bottom; on a phone, a round button at the bottom left */
 .inside .pad {
   position: fixed;
-  left: 16px;
-  bottom: 18px;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
   z-index: 5;
   display: flex;
   align-items: center;
@@ -641,6 +770,28 @@ body[data-page='archivist'] .sound {
 .touch.inside .pad {
   left: 14px;
   bottom: 74px;
+  transform: none;
+}
+.pad .turn-label {
+  margin-left: 6px;
+  font-size: 15px;
+}
+body:not(.touch) .pad #turn {
+  width: auto;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 18px;
+  cursor: pointer;
+}
+body:not(.touch).inside .hint {
+  bottom: 128px; /* above the Turn around pill */
+}
+body:not(.touch) .pad #turn:hover {
+  background: rgba(215, 38, 30, 0.75);
+}
+.touch .pad .turn-label {
+  display: none;
 }
 .pad button {
   width: 50px;

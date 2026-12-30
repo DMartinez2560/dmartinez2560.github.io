@@ -1004,7 +1004,7 @@
   };
   // Where every book should be for the book in the middle (lib.at): the ones still to come in
   // stacks on the left (the nearest stack on top), the ones you've seen in stacks on the right
-  const LIB_MID = new T.Vector3(0, 1.75, -2.4);
+  const LIB_MID = new T.Vector3(0, 1.72, -2.4);
   const lying = new T.Quaternion().setFromEuler(new T.Euler(-Math.PI / 2, 0, 0));
   const upright = new T.Quaternion();
   const libLayout = (instant) => {
@@ -1028,7 +1028,7 @@
       if (k === lib.at) {
         pos = LIB_MID.clone();
         rot = upright;
-        scale = innerWidth <= 760 ? 1.6 : 2.1;
+        scale = innerWidth <= 760 ? 2.3 : 2.9; // the book in the middle, large
       } else {
         const [side, s] = want[k];
         const key = side + s;
@@ -1079,16 +1079,18 @@
   };
 
   // ---- The journal ------------------------------------------------------------------------
-  // Opening the Journal takes a book off its shelf; it comes to you and opens. Each spread is
-  // one entry, newest first: its picture on the left page, its words on the right. Only the
-  // Journal page's entries (window.JOURNAL_TYPES: sketchbooks and notebooks), not Chronicles.
-  // Scroll, swipe, the arrows or a click on a page turn the pages.
+  // Opening the Journal takes a book off its shelf; it comes to you and opens. The pages hold
+  // the pictures from the Journal page's entries (window.JOURNAL_TYPES: sketchbooks and
+  // notebooks, not Chronicles), newest first: an upright picture on each page, a wide one
+  // across both. Click a picture (or "Read more") for the entry's words. Scroll, swipe or the
+  // arrows turn the pages.
   const jPlace = places.find((p) => p.key === 'journal');
   const journalTypes = window.JOURNAL_TYPES || ['Sketchbook', 'Notebooks and ideas'];
   const entries = [...(window.JOURNAL || [])]
     .filter((e) => journalTypes.includes(e.type) && e.images && e.images.length)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
-  const JB = { w: 0.42, h: 0.56 }; // one page, in metres
+  const items = entries.flatMap((e) => e.images.map((src) => ({ e, src }))); // every picture
+  const JB = { w: 0.46, h: 0.6, r: 0.035 }; // one page, in metres (r: its rounded corners)
   const jg = new T.Group(); // the niche's directions: x along the wall, z out into the hall
   jg.position.copy(jPlace.group.position).setY(0);
   jg.rotation.y = jPlace.group.rotation.y;
@@ -1097,167 +1099,218 @@
   jg.add(jbook);
   const leftHalf = new T.Group(); // folds over the right half to close
   jbook.add(leftHalf);
-  const pageMat = () => new T.MeshBasicMaterial({ color: '#ffffff', fog: false });
-  const pagePlane = (mat, x, parent, back) => {
-    const m = new T.Mesh(new T.PlaneGeometry(JB.w - 0.02, JB.h - 0.02), mat);
+  // a flat board with rounded corners, w × h, d thick
+  const board = (w, h, d, color, x, z, parent) => {
+    const r = JB.r;
+    const sh = new T.Shape();
+    sh.moveTo(-w / 2 + r, -h / 2);
+    sh.lineTo(w / 2 - r, -h / 2);
+    sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+    sh.lineTo(w / 2, h / 2 - r);
+    sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+    sh.lineTo(-w / 2 + r, h / 2);
+    sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+    sh.lineTo(-w / 2, -h / 2 + r);
+    sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+    const m = new T.Mesh(
+      new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 6 }).translate(
+        0,
+        0,
+        -d / 2,
+      ),
+      new T.MeshStandardMaterial({ color, roughness: 0.8 }),
+    );
+    m.position.set(x, 0, z);
+    parent.add(m);
+    return m;
+  };
+  const pageMat = () =>
+    new T.MeshBasicMaterial({ color: '#ffffff', fog: false, transparent: true, alphaTest: 0.5 });
+  const pagePlane = (x, parent, back) => {
+    const m = new T.Mesh(new T.PlaneGeometry(JB.w - 0.01, JB.h - 0.01), pageMat());
     m.position.set(x, 0, back ? -0.001 : 0.001);
     if (back) m.rotation.y = Math.PI;
     parent.add(m);
     return m;
   };
   const coverCol = '#7a2234';
-  box(JB.w + 0.02, JB.h + 0.03, 0.012, coverCol, JB.w / 2, 0, -0.034, jbook); // right cover
-  box(JB.w, JB.h, 0.026, '#f3ead8', JB.w / 2, 0, -0.014, jbook); // right pages
-  box(JB.w + 0.02, JB.h + 0.03, 0.012, coverCol, -JB.w / 2, 0, -0.034, leftHalf); // left cover
-  box(JB.w, JB.h, 0.026, '#f3ead8', -JB.w / 2, 0, -0.014, leftHalf); // left pages
+  board(JB.w + 0.03, JB.h + 0.04, 0.012, coverCol, JB.w / 2, -0.034, jbook); // right cover
+  board(JB.w, JB.h, 0.026, '#f3ead8', JB.w / 2, -0.014, jbook); // right pages
+  board(JB.w + 0.03, JB.h + 0.04, 0.012, coverCol, -JB.w / 2, -0.034, leftHalf); // left cover
+  board(JB.w, JB.h, 0.026, '#f3ead8', -JB.w / 2, -0.014, leftHalf); // left pages
   box(0.03, JB.h + 0.03, 0.05, '#5a1626', 0, 0, -0.03, jbook); // the spine
-  const rightPage = pagePlane(pageMat(), JB.w / 2, jbook);
-  const leftPage = pagePlane(pageMat(), -JB.w / 2, leftHalf);
-  rightPage.userData.turn = 1; // clicking a page turns it
-  leftPage.userData.turn = -1;
+  const rightPage = pagePlane(JB.w / 2, jbook);
+  const leftPage = pagePlane(-JB.w / 2, leftHalf);
+  rightPage.userData.jpage = 'R'; // clicking a picture opens its entry
+  leftPage.userData.jpage = 'L';
+  for (const m of [rightPage, leftPage]) targets.push(m);
   // the page being turned: its front is the right page now, its back the next left page
   const flipper = new T.Group();
   flipper.position.z = 0.002; // just above the pages
   jbook.add(flipper);
-  const flipFront = pagePlane(pageMat(), JB.w / 2, flipper);
-  const flipBack = pagePlane(pageMat(), JB.w / 2, flipper, true);
+  const flipFront = pagePlane(JB.w / 2, flipper);
+  const flipBack = pagePlane(JB.w / 2, flipper, true);
   flipper.visible = false;
-  // and closed, it sits on the shelf: clicking it opens the Journal too
-  for (const m of [rightPage, leftPage]) targets.push(m);
+  // closed, it sits on the shelf: clicking it opens the Journal too (behind the pages, so
+  // once it's open the pictures get the clicks)
   const jhit = new T.Mesh(
-    new T.BoxGeometry(JB.w * 2, JB.h, 0.08),
+    new T.BoxGeometry(JB.w * 2, JB.h, 0.02),
     new T.MeshBasicMaterial({ visible: false }),
   );
+  jhit.position.z = -0.05;
   jhit.userData.place = 'journal';
   jbook.add(jhit);
   targets.push(jhit);
   const journal = { t: 0, want: 0, spread: 0, flip: null, swipe: 0 };
-  // Page i: entry i ÷ 2, its picture (even pages) or its words (odd pages), drawn on paper
-  // (made once, then kept)
-  const pageTex = new Map();
-  const PAGE = { w: 768, h: 1024, pad: 60 }; // the page's picture size, in pixels
-  const wrap = (x, text, maxW) => {
-    const lines = [];
-    let line = '';
-    for (const word of String(text).split(/\s+/)) {
-      const next = line ? `${line} ${word}` : word;
-      if (x.measureText(next).width > maxW && line) {
-        lines.push(line);
-        line = word;
-      } else line = next;
-    }
-    if (line) lines.push(line);
-    return lines;
+
+  // The pictures, loaded as they're needed (their shape decides how they're laid out)
+  const pics = new Map();
+  const loadPic = (i) => {
+    if (!pics.has(i))
+      pics.set(
+        i,
+        new Promise((done) => {
+          const img = new Image();
+          img.onload = () => done(img);
+          img.onerror = () => done(null);
+          img.src = `assets/img/journal/${items[i].src}`;
+        }),
+      );
+    return pics.get(i);
   };
-  const texFor = (i) => {
-    if (i < 0 || i >= entries.length * 2) return null;
-    if (pageTex.has(i)) return pageTex.get(i);
-    const e = entries[Math.floor(i / 2)];
-    const c = document.createElement('canvas');
-    c.width = PAGE.w;
-    c.height = PAGE.h;
-    const x = c.getContext('2d');
-    const t = new T.CanvasTexture(c);
-    t.colorSpace = T.SRGBColorSpace;
-    const P = PAGE.pad;
-    const paper = () => {
-      x.fillStyle = '#f6efe2';
-      x.fillRect(0, 0, PAGE.w, PAGE.h);
+  const isWide = (img) => img && img.width > img.height * 1.15;
+  // The spreads, worked out as you go: each is one wide picture, or two upright ones side by
+  // side (an upright one with no partner nearby gets the left page to itself)
+  const spreads = [];
+  const used = new Set();
+  const buildSpread = async (n) => {
+    while (spreads.length <= n) {
+      let a = 0;
+      while (used.has(a)) a++;
+      if (a >= items.length) return false;
+      used.add(a);
+      const imgA = await loadPic(a);
+      if (isWide(imgA)) {
+        spreads.push({ wide: true, at: [a] });
+        continue;
+      }
+      // the next upright picture, within the next few
+      let b = -1;
+      for (let k = a + 1, seen = 0; k < items.length && seen < 4; k++) {
+        if (used.has(k)) continue;
+        seen++;
+        if (!isWide(await loadPic(k))) {
+          b = k;
+          break;
+        }
+      }
+      if (b >= 0) used.add(b);
+      spreads.push({ wide: false, at: b >= 0 ? [a, b] : [a] });
+    }
+    return true;
+  };
+  // A spread drawn on paper, as two page pictures (left, right), each picture in a white
+  // border with a soft shadow. Kept for spreads near the one you're on.
+  const PAGE = { w: 768, h: 1004, pad: 46, round: 58 };
+  const spreadTex = new Map();
+  const texFor = (n) => {
+    if (!spreads[n]) return null;
+    if (spreadTex.has(n)) return spreadTex.get(n);
+    const sp = spreads[n];
+    const W = PAGE.w;
+    const H = PAGE.h;
+    const make = (left) => {
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const t = new T.CanvasTexture(c);
+      t.colorSpace = T.SRGBColorSpace;
+      t.anisotropy = 4;
+      return { c, x: c.getContext('2d'), t, left };
     };
-    paper();
-    if (i % 2 === 0) {
-      // the picture, fitted inside the margins
-      if (!fromFolder) {
-        const img = new Image();
-        img.onload = () => {
-          const k = Math.min((PAGE.w - 2 * P) / img.width, (PAGE.h - 2 * P) / img.height);
+    const pages = [make(true), make(false)];
+    const draw = async () => {
+      const imgs = await Promise.all(sp.at.map(loadPic));
+      for (const pg of pages) {
+        const { x, left } = pg;
+        x.clearRect(0, 0, W, H);
+        x.fillStyle = '#f6efe2';
+        x.beginPath();
+        // rounded on the outside corners only
+        const R = PAGE.round;
+        x.roundRect(0, 0, W, H, left ? [R, 0, 0, R] : [0, R, R, 0]);
+        x.fill();
+        x.save();
+        x.translate(left ? 0 : -W, 0); // the spread is 2W wide; this page is one half of it
+        const P = PAGE.pad;
+        const frame = (img, bx, by, bw, bh) => {
+          if (!img) return;
+          const B = 16; // the white border
+          const k = Math.min((bw - 2 * B) / img.width, (bh - 2 * B) / img.height);
           const w = img.width * k;
           const h = img.height * k;
-          x.drawImage(img, (PAGE.w - w) / 2, (PAGE.h - h) / 2, w, h);
-          t.needsUpdate = true;
+          const ix = bx + (bw - w) / 2;
+          const iy = by + (bh - h) / 2;
+          x.save();
+          x.shadowColor = 'rgba(40, 20, 10, 0.35)';
+          x.shadowBlur = 24;
+          x.shadowOffsetY = 6;
+          x.fillStyle = '#ffffff';
+          x.fillRect(ix - B, iy - B, w + 2 * B, h + 2 * B);
+          x.restore();
+          x.drawImage(img, ix, iy, w, h);
         };
-        img.src = `assets/img/journal/${e.images[0]}`;
+        if (sp.wide) frame(imgs[0], P, P, 2 * W - 2 * P, H - 2 * P);
+        else {
+          frame(imgs[0], P, P, W - 2 * P, H - 2 * P);
+          if (imgs[1]) frame(imgs[1], W + P, P, W - 2 * P, H - 2 * P);
+        }
+        x.restore();
+        pg.t.needsUpdate = true;
       }
-    } else {
-      // the words: when and where, the title, then the caption
-      const draw = () => {
-        paper();
-        let y = P + 20;
-        x.fillStyle = '#2a4fd6';
-        x.font = '600 30px "DM Sans", sans-serif';
-        for (const l of wrap(
-          x,
-          [when(e.date, true), e.type].join(' · ').toUpperCase(),
-          PAGE.w - 2 * P,
-        )) {
-          x.fillText(l, P, y);
-          y += 40;
-        }
-        if (e.location) {
-          x.fillStyle = '#7a3a5a';
-          x.font = '400 30px "DM Sans", sans-serif';
-          x.fillText(e.location, P, y);
-          y += 40;
-        }
-        y += 30;
-        x.fillStyle = '#330428';
-        x.font = '700 52px "Fredoka Expanded", "DM Sans", sans-serif';
-        for (const l of wrap(x, e.title || e.type, PAGE.w - 2 * P).slice(0, 4)) {
-          x.fillText(l, P, y);
-          y += 64;
-        }
-        const words = e.caption && e.caption !== e.title ? e.caption : '';
-        if (words) {
-          y += 24;
-          x.fillStyle = '#4a2a3e';
-          x.font = '400 36px "DM Sans", sans-serif';
-          const lines = wrap(x, words, PAGE.w - 2 * P);
-          const room = Math.floor((PAGE.h - P - y) / 50);
-          for (const [k, l] of lines.slice(0, room).entries()) {
-            x.fillText(k === room - 1 && lines.length > room ? `${l}…` : l, P, y);
-            y += 50;
-          }
-        }
-        t.needsUpdate = true;
-      };
-      draw();
-      document.fonts.ready.then(draw); // again once the site's fonts have loaded
-    }
-    pageTex.set(i, t);
-    return t;
+    };
+    if (!fromFolder) draw(); // (pictures can't go on pages opened straight from the folder)
+    const pair = { left: pages[0].t, right: pages[1].t };
+    spreadTex.set(n, pair);
+    return pair;
   };
-  const blank = null; // (a page with nothing on it)
-  const showPage = (mesh, i) => {
-    mesh.material.map = texFor(i) || blank;
-    mesh.material.color.set(i < 0 || i >= entries.length * 2 ? '#f6efe2' : '#ffffff');
+  const showPage = (mesh, n, side) => {
+    const pair = texFor(n);
+    mesh.material.map = pair ? pair[side] : null;
+    mesh.material.color.set(pair ? '#ffffff' : '#f6efe2');
     mesh.material.needsUpdate = true;
   };
   const showSpread = () => {
     const s = journal.spread;
-    showPage(leftPage, 2 * s);
-    showPage(rightPage, 2 * s + 1);
-    // let go of pages far away
-    for (const [i, t] of pageTex)
-      if (Math.abs(i - 2 * s) > 6) {
-        t.dispose();
-        pageTex.delete(i);
+    showPage(leftPage, s, 'left');
+    showPage(rightPage, s, 'right');
+    // let go of spreads far away
+    for (const [n, pair] of spreadTex)
+      if (Math.abs(n - s) > 3) {
+        pair.left.dispose();
+        pair.right.dispose();
+        spreadTex.delete(n);
       }
+    buildSpread(s + 2); // and work out the next ones ahead of time
   };
-  const lastSpread = () => entries.length - 1; // one entry per spread
   // Turns one page forward (n = 1) or back (n = −1)
-  const turnPage = (n) => {
-    if (journal.flip) return;
+  const turnPage = async (n) => {
+    if (journal.flip || journal.busy) return;
     const s = journal.spread;
     const to = s + n;
-    if (to < 0 || to > lastSpread()) return;
+    if (to < 0) return;
+    journal.busy = true;
+    const ok = await buildSpread(to);
+    journal.busy = false;
+    if (!ok || state !== 'journal' || journal.flip) return;
     if (n > 0) {
-      showPage(flipFront, 2 * s + 1);
-      showPage(flipBack, 2 * to);
-      showPage(rightPage, 2 * to + 1);
+      showPage(flipFront, s, 'right');
+      showPage(flipBack, to, 'left');
+      showPage(rightPage, to, 'right');
     } else {
-      showPage(flipFront, 2 * to + 1);
-      showPage(flipBack, 2 * s);
-      showPage(leftPage, 2 * to);
+      showPage(flipFront, to, 'right');
+      showPage(flipBack, s, 'left');
+      showPage(leftPage, to, 'left');
     }
     flipper.visible = true;
     journal.flip = { n, t: 0, to };
@@ -1270,9 +1323,9 @@
     const out = Math.min(1, o / 0.45);
     const open = Math.max(0, (o - 0.45) / 0.55);
     const phone = innerWidth <= 760;
-    jbook.position.set(lerp(0, 0, out), lerp(NICHE.y - 0.12, 1.55, out), lerp(-0.2, 1.2, out));
-    jbook.scale.setScalar(lerp(0.55, phone ? 1.17 : 1.5, out));
-    jbook.rotation.x = lerp(0, -0.12, out); // tipped back a little, like holding it
+    jbook.position.set(0, lerp(NICHE.y - 0.12, 1.55, out), lerp(-0.2, 1.2, out));
+    jbook.scale.setScalar(lerp(0.5, phone ? 1.06 : 1.65, out));
+    jbook.rotation.x = lerp(0, -0.08, out); // tipped back a little, like holding it
     leftHalf.rotation.y = lerp(Math.PI, 0, open);
     jbook.updateMatrixWorld(true);
   };
@@ -1280,8 +1333,8 @@
     const phone = innerWidth <= 760;
     const at = (x, y, z) => new T.Vector3(x, y, z).applyMatrix4(jg.matrixWorld);
     return phone
-      ? { pos: at(0, 1.6, 3.1), look: at(0, 1.3, 1.2) }
-      : { pos: at(0, 1.6, 2.6), look: at(0, 1.42, 1.2) };
+      ? { pos: at(0, 1.6, 3.1), look: at(0, 1.32, 1.2) }
+      : { pos: at(0, 1.6, 2.6), look: at(0, 1.45, 1.2) };
   };
 
   // ---- Corridors -----------------------------------------------------------------------
@@ -2080,6 +2133,7 @@
     sheet.hidden = true;
     card.hidden = true;
     detail.hidden = true;
+    jentry.hidden = true;
     card.classList.remove('more');
     $('piece-more').textContent = 'More';
     lidWant = 0; // the chest closes
@@ -2247,7 +2301,7 @@
     facing = facingGoal = 0;
     journal.want = 1;
     document.body.classList.add('reading');
-    showSpread();
+    buildSpread(1).then(showSpread);
     goTo(
       journalPose(),
       () => {
@@ -2269,21 +2323,55 @@
     )}</p><p class="text">${esc(b.note || 'No note for this one yet.')}</p>`;
     $('detail-open').href = 'library.html';
     $('detail-open').textContent = 'See it in the library';
+    $('detail-open').hidden = false;
+    $('detail-more').hidden = true;
     $('detail-prev').disabled = lib.at === 0;
     $('detail-next').disabled = lib.at === shelf.length - 1;
   }
-  // ...or, for the journal, just where you are and the buttons (the words are on the page)
+  // ...or, for the journal, the entries you're looking at and the buttons
   function showJournalDetail() {
     const s = journal.spread;
+    const sp = spreads[s];
     detail.hidden = false;
     detail.className = 'detail slim';
-    $('detail-count').textContent = `${s + 1} of ${entries.length}`;
+    const here = sp ? [...new Set(sp.at.map((i) => items[i].e))] : [];
+    $('detail-count').textContent = here
+      .map((e) => `${when(e.date, true)} · ${e.title || e.type}`)
+      .join('   ·   ');
     $('detail-body').innerHTML = '';
-    $('detail-open').href = 'journal.html';
-    $('detail-open').textContent = 'Open the journal';
+    $('detail-open').hidden = true;
+    $('detail-more').hidden = !sp;
     $('detail-prev').disabled = s === 0;
-    $('detail-next').disabled = s === lastSpread();
+    $('detail-next').disabled = !!sp && spreads.length === s + 1 && used.size >= items.length;
   }
+  // The pop-out with an entry's words (and, on a computer, its picture large beside them)
+  const jentry = $('jentry');
+  const openEntry = (i) => {
+    const sp = spreads[journal.spread];
+    if (!sp) return;
+    const at = i === undefined ? sp.at[0] : i;
+    const shown = [...new Set([at, ...sp.at].map((k) => items[k].e))];
+    $('jentry-img').src = `assets/img/journal/${items[at].src}`;
+    $('jentry-img').alt = items[at].e.title || items[at].e.type;
+    $('jentry-text').innerHTML = shown
+      .map(
+        (e) =>
+          `<article><p class="meta">${esc(
+            [when(e.date, true), e.type, e.location].filter(Boolean).join(' · '),
+          )}</p><h2>${esc(e.title || e.type)}</h2><p class="words">${esc(
+            e.caption && e.caption !== e.title ? e.caption : '',
+          )}</p><a class="btn" href="${esc(
+            window.entryUrl ? window.entryUrl(e) : 'journal.html',
+          )}">See it in the journal</a></article>`,
+      )
+      .join('');
+    jentry.hidden = false;
+    $('jentry-close').focus({ preventScroll: true });
+  };
+  const closeEntry = () => (jentry.hidden = true);
+  $('jentry-close').addEventListener('click', closeEntry);
+  jentry.addEventListener('click', (e) => e.target === jentry && closeEntry());
+  $('detail-more').addEventListener('click', () => openEntry());
   const detailStep = (n) => (state === 'journal' ? turnPage(n) : libStep(n));
   $('detail-prev').addEventListener('click', () => detailStep(-1));
   $('detail-next').addEventListener('click', () => detailStep(1));
@@ -2434,7 +2522,13 @@
         if (e.deltaY > 0) enter();
         return;
       }
-      if (sheet.contains(e.target) || card.contains(e.target) || mapBox.contains(e.target)) return;
+      if (
+        sheet.contains(e.target) ||
+        card.contains(e.target) ||
+        mapBox.contains(e.target) ||
+        !jentry.hidden
+      )
+        return;
       walk(e.deltaY * 0.012);
     },
     { passive: true },
@@ -2483,6 +2577,10 @@
   canvas.addEventListener('touchend', touchEnd);
   canvas.addEventListener('touchcancel', touchEnd);
   addEventListener('keydown', (e) => {
+    if (!jentry.hidden) {
+      if (e.key === 'Escape') closeEntry();
+      return;
+    }
     if (e.key === 'Escape') {
       if (state === 'piece') return backToGallery();
       if (['niche', 'corridor', 'square', 'books', 'journal', 'scroll', 'computer'].includes(state))
@@ -2532,8 +2630,10 @@
     if (u.place && state === 'hall') choose(u.place);
     else if (u.desk && state === 'hall') openDesk();
     else if (u.keyboard && touch && state === 'computer') location.href = fullSite.href;
-    else if (u.turn && state === 'journal') turnPage(u.turn);
-    else if (u.corridor && state === 'corridor') enterCorridor(u.corridor);
+    else if (u.jpage && state === 'journal') {
+      const sp = spreads[journal.spread];
+      if (sp) openEntry(sp.wide || u.jpage === 'L' ? sp.at[0] : sp.at[1]);
+    } else if (u.corridor && state === 'corridor') enterCorridor(u.corridor);
     else if (u.piece && ['corridor', 'piece', 'square'].includes(state)) openPiece(u.piece);
     else if (u.window && state === 'corridor') toStudio();
     else if (u.floor && state === 'square') {

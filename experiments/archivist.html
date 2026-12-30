@@ -85,12 +85,31 @@
     <!-- The box below the library's book in the middle, or the journal's open pages -->
     <div class="detail" id="detail" hidden>
       <p class="detail-count" id="detail-count"></p>
-      <div class="detail-body" id="detail-body"></div>
       <div class="detail-buttons">
         <button type="button" id="detail-prev" aria-label="Previous">←</button>
         <button type="button" id="detail-next" aria-label="Next">→</button>
         <a class="btn" id="detail-open" href="library.html">See it in the library</a>
+        <button type="button" id="detail-more" hidden>Read more</button>
         <button type="button" id="detail-close">Back to the hall</button>
+      </div>
+      <!-- (the buttons come first, so long notes can't push them out of sight) -->
+      <div class="detail-body" id="detail-body"></div>
+    </div>
+    <!-- A journal entry's words (and, on a computer, its picture large beside them) -->
+    <div
+      class="jentry"
+      id="jentry"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Journal entry"
+      hidden
+    >
+      <div class="jentry-box">
+        <figure class="jentry-img">
+          <img id="jentry-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" />
+        </figure>
+        <div class="jentry-text" id="jentry-text"></div>
+        <button type="button" class="jentry-close" id="jentry-close" aria-label="Close">×</button>
       </div>
     </div>
     <!-- What you've found so far; found collections can be clicked to go straight there -->
@@ -114,7 +133,9 @@
          phones, how to move) -->
     <button class="go" id="go" type="button" hidden></button>
     <div class="pad" id="pad">
-      <button type="button" id="turn" aria-label="Turn around">↻</button>
+      <button type="button" id="turn" aria-label="Turn around">
+        ↻<span class="turn-label" aria-hidden="true">Turn around</span>
+      </button>
       <button type="button" class="help" id="help" aria-label="How to move around">?</button>
     </div>
     <div class="hold">
